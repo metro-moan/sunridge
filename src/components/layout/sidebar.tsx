@@ -12,7 +12,7 @@ import {
   Settings,
   Leaf,
 } from "lucide-react";
-
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
@@ -32,9 +32,14 @@ const navItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
-    <aside className="group fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background transition-all duration-300 ease-in-out hover:w-56 sm:flex">
+    <aside className="group fixed left-0 top-14 z-10 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background transition-all duration-300 ease-in-out hover:w-56 sm:flex">
       <TooltipProvider delayDuration={0}>
         <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
           <Link
@@ -57,9 +62,11 @@ export function Sidebar() {
                   )}
                 >
                   <item.icon className="h-5 w-5 shrink-0" />
-                  <span className="ml-4 hidden group-hover:inline">
-                    {item.label}
-                  </span>
+                  {isClient && (
+                    <span className="ml-4 hidden group-hover:inline">
+                      {item.label}
+                    </span>
+                  )}
                   <span className="sr-only group-hover:hidden">{item.label}</span>
                 </Link>
               </TooltipTrigger>
@@ -81,9 +88,11 @@ export function Sidebar() {
                 )}
               >
                 <Settings className="h-5 w-5 shrink-0" />
-                <span className="ml-4 hidden group-hover:inline">
-                  Settings
-                </span>
+                {isClient && (
+                    <span className="ml-4 hidden group-hover:inline">
+                      Settings
+                    </span>
+                  )}
                 <span className="sr-only group-hover:hidden">Settings</span>
               </Link>
             </TooltipTrigger>
