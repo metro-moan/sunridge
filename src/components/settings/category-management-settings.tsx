@@ -2,7 +2,6 @@
 'use client';
 
 import { useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -24,15 +23,7 @@ import {
   MoreHorizontal,
   PlusCircle,
   Trash2,
-  Fuel,
-  Sprout,
-  Beef,
-  Tractor,
-  Building,
-  MapPin,
-  Briefcase,
   Package, // Default icon for new categories
-  FerrisWheel, // Placeholder icon
 } from 'lucide-react';
 import {
   Dialog,
@@ -46,45 +37,14 @@ import { Input } from '../ui/input';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
-type Category = {
-  id: string;
-  name: string;
-  icon: LucideIcon;
-};
-
-type CategoryType = 'Inventory' | 'Assets' | 'Locations' | 'Ventures';
-
-// This is mock data to simulate dynamic category management.
-// In a real application, this data would be fetched from and managed in a Firestore database.
-// The `icon` property uses lucide-react icons, which are used throughout the app.
-const initialCategories: Record<CategoryType, Category[]> = {
-  Inventory: [
-    { id: 'inv1', name: 'Fuel Supplies', icon: Fuel },
-    { id: 'inv2', name: 'Fertilizers', icon: Sprout },
-    { id: 'inv3', name: 'Animal Feed', icon: Beef },
-  ],
-  Assets: [
-    { id: 'ast1', name: 'Heavy Machinery', icon: Tractor },
-    { id: 'ast2', name: 'Irrigation Equipment', icon: FerrisWheel },
-    { id: 'ast3', name: 'Farm Buildings', icon: Building },
-  ],
-  Locations: [
-    { id: 'loc1', name: 'North Field', icon: MapPin },
-    { id: 'loc2', name: 'Dairy Barn', icon: MapPin },
-    { id: 'loc3', name: 'Cold Storage 1', icon: MapPin },
-  ],
-  Ventures: [
-    { id: 'ven1', name: 'Poultry Operations', icon: Briefcase },
-    { id: 'ven2', name: 'Crop Production', icon: Sprout },
-    { id: 'ven3', name: 'Apiary', icon: Briefcase },
-  ],
-};
-
-const categoryTypes: CategoryType[] = ['Inventory', 'Assets', 'Locations', 'Ventures'];
+// Import the centralized mock data and types from lib/data
+import { mockCategories, categoryTypes } from '@/lib/data';
+import type { Category, CategoryType } from '@/lib/data';
 
 export default function CategoryManagementSettings() {
-  // State to hold all categories, mimicking a database.
-  const [categories, setCategories] = useState(initialCategories);
+  // State to hold all categories, initialized from the centralized mock data.
+  // This state is local to the component, so changes here won't persist or affect navigation until real database integration.
+  const [categories, setCategories] = useState(mockCategories);
   
   // State for controlling the Add/Edit dialog.
   const [isDialogOpen, setIsDialogOpen] = useState(false);
