@@ -60,7 +60,7 @@ export function Sidebar() {
                   <span className="ml-4 hidden group-hover:inline">
                     {item.label}
                   </span>
-                  <span className="sr-only">{item.label}</span>
+                  <span className="sr-only group-hover:hidden">{item.label}</span>
                 </Link>
               </TooltipTrigger>
               <TooltipContent side="right" className="group-hover:hidden">
@@ -84,7 +84,7 @@ export function Sidebar() {
                 <span className="ml-4 hidden group-hover:inline">
                   Settings
                 </span>
-                <span className="sr-only">Settings</span>
+                <span className="sr-only group-hover:hidden">Settings</span>
               </Link>
             </TooltipTrigger>
             <TooltipContent side="right" className="group-hover:hidden">
