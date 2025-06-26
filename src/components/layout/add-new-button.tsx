@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Plus } from "lucide-react";
@@ -27,10 +26,9 @@ export function AddNewButton() {
           )}
         >
           <Plus className="h-5 w-5 shrink-0 transition-transform group-hover/add-new:rotate-90" />
-          <span className="ml-2 hidden whitespace-nowrap text-base font-medium group-hover:inline">
+          <span className="ml-2 whitespace-nowrap text-base font-medium sr-only group-hover:not-sr-only">
             Add New
           </span>
-          <span className="sr-only group-hover:hidden">Add New</span>
         </Button>
       </TooltipTrigger>
       <TooltipContent side="right" className="group-hover:hidden">
