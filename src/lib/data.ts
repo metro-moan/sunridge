@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { DollarSign, Tractor, Sheep, Package } from "lucide-react";
+import { DollarSign, Tractor, UsersRound, Package } from "lucide-react";
 
 export type StatCard = {
   title: string;
@@ -19,7 +19,7 @@ export const statCards: StatCard[] = [
     title: "Total Livestock",
     value: "5,723",
     change: "+180 since last month",
-    icon: Sheep,
+    icon: UsersRound,
   },
   {
     title: "Recent Sales",
