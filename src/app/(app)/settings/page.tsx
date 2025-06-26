@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { SettingsSidebar } from '@/components/settings/settings-sidebar';
 import ProfileSettings from '@/components/settings/profile-settings';
 import SecuritySettings from '@/components/settings/security-settings';
@@ -11,8 +12,15 @@ import SettingsPlaceholder from '@/components/settings/placeholder';
 
 type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | null;
 
-export default function SettingsPage() {
-  const [activeComponent, setActiveComponent] = useState<SettingsComponent>(null);
+function SettingsPageContent() {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab') as SettingsComponent;
+  
+  const [activeComponent, setActiveComponent] = useState<SettingsComponent>(tab || null);
+
+  useEffect(() => {
+    setActiveComponent(tab || null);
+  }, [tab]);
 
   const renderComponent = () => {
     switch (activeComponent) {
@@ -33,10 +41,18 @@ export default function SettingsPage() {
 
   return (
     <div className="flex flex-col md:flex-row gap-8 lg:gap-12">
-      <SettingsSidebar activeComponent={activeComponent} setActiveComponent={setActiveComponent} />
+      <SettingsSidebar activeComponent={activeComponent} />
       <div className="flex-1">
         {renderComponent()}
       </div>
     </div>
   );
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<div>Loading settings...</div>}>
+      <SettingsPageContent />
+    </Suspense>
+  )
 }

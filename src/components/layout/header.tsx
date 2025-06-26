@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import {
+  Bell,
   Home,
   LineChart,
+  Mail,
   Package,
   PanelLeft,
   Search,
@@ -68,10 +70,10 @@ export function Header() {
           <nav className="grid gap-6 text-lg font-medium">
             <Link
               href="/dashboard"
-              className="group flex h-10 shrink-0 items-center justify-start gap-2 text-lg font-semibold"
+              className="group flex h-10 shrink-0 items-center justify-start gap-2"
             >
-              <Leaf className="h-6 w-6 text-primary transition-all group-hover:scale-110" />
-              <span>Sunridge Pro</span>
+              <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110" />
+              <span className="text-xl font-bold font-headline">Sunridge Pro</span>
             </Link>
             {navItems.map((item) => (
               <Link
@@ -96,8 +98,8 @@ export function Header() {
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
               <Link href="/dashboard" className="flex items-center gap-2">
-                <Leaf className="h-5 w-5 text-primary" />
-                <span className="font-semibold">Sunridge Pro</span>
+                <Leaf className="h-7 w-7 text-primary" />
+                <span className="text-xl font-bold font-headline">Sunridge Pro</span>
               </Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -109,25 +111,35 @@ export function Header() {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <div className="relative ml-auto flex-1 md:grow-0">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-        <Input
-          type="search"
-          placeholder="Search..."
-          className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[336px]"
-        />
+      <div className="relative ml-auto flex items-center gap-x-2">
+        <div className="relative flex-1 md:grow-0">
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input
+            type="search"
+            placeholder="Search..."
+            className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[250px] transition-all duration-300 ease-in-out focus:md:w-[336px]"
+          />
+        </div>
+        <Button variant="ghost" size="icon" className="shrink-0">
+          <Mail className="h-5 w-5" />
+          <span className="sr-only">Messages</span>
+        </Button>
+        <Button variant="ghost" size="icon" className="shrink-0">
+          <Bell className="h-5 w-5" />
+          <span className="sr-only">Notifications</span>
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleTheme}
+          className="shrink-0"
+        >
+          <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+          <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+        <UserNav />
       </div>
-      <Button
-        variant="outline"
-        size="icon"
-        onClick={toggleTheme}
-        className="shrink-0"
-      >
-        <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-        <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-      <UserNav />
     </header>
   );
 }

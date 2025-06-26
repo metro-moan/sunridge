@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { User, Shield, Users, Bell, Puzzle } from 'lucide-react';
@@ -8,7 +9,6 @@ type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notificati
 
 interface SettingsSidebarProps {
   activeComponent: SettingsComponent;
-  setActiveComponent: (component: SettingsComponent) => void;
 }
 
 const navItems = [
@@ -19,24 +19,24 @@ const navItems = [
   { id: 'integrations', label: 'Integrations', icon: Puzzle },
 ];
 
-export function SettingsSidebar({ activeComponent, setActiveComponent }: SettingsSidebarProps) {
+export function SettingsSidebar({ activeComponent }: SettingsSidebarProps) {
   return (
     <aside className="w-full md:w-1/4 lg:w-1/5">
       <h2 className="mb-4 text-lg font-semibold tracking-tight">Settings</h2>
       <nav className="flex flex-col gap-1">
         {navItems.map((item) => (
-          <Button
-            key={item.id}
-            variant="ghost"
-            onClick={() => setActiveComponent(item.id as SettingsComponent)}
-            className={cn(
-              'justify-start',
-              activeComponent === item.id && 'bg-accent text-accent-foreground'
-            )}
-          >
-            <item.icon className="mr-2 h-4 w-4" />
-            {item.label}
-          </Button>
+            <Link key={item.id} href={`/settings?tab=${item.id}`} passHref>
+                <Button
+                    variant="ghost"
+                    className={cn(
+                    'justify-start',
+                    activeComponent === item.id && 'bg-accent text-accent-foreground'
+                    )}
+                >
+                    <item.icon className="mr-2 h-4 w-4" />
+                    {item.label}
+                </Button>
+            </Link>
         ))}
       </nav>
     </aside>
