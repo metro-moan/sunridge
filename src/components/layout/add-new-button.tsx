@@ -30,12 +30,12 @@ export function AddNewButton() {
           onClick={handleClick}
           aria-label="Add New"
           className={cn(
-            "group/add-new mb-2 flex h-9 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary text-lg font-semibold text-primary-foreground transition-all duration-300 ease-in-out hover:bg-primary/90 group-hover:justify-start group-hover:pl-3 md:h-8"
+            "group/add-new mb-4 flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary text-lg font-semibold text-primary-foreground transition-all duration-300 ease-in-out hover:bg-primary/90 group-hover:justify-start group-hover:px-4 md:h-12"
           )}
         >
-          <Plus className="h-4 w-4 shrink-0 transition-transform group-hover/add-new:rotate-90" />
+          <Plus className="h-5 w-5 shrink-0 transition-transform group-hover/add-new:rotate-90" />
           {isClient && (
-            <span className="ml-2 hidden whitespace-nowrap text-sm font-medium group-hover:inline">
+            <span className="ml-2 hidden whitespace-nowrap text-base font-medium group-hover:inline">
               Add New
             </span>
           )}
