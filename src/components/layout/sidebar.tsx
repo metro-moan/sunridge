@@ -7,7 +7,7 @@ import {
   ChevronDown,
   Settings,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
@@ -24,11 +24,6 @@ import { Button } from "../ui/button";
 const SidebarLink = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
   const isActive = pathname === item.href;
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
   
   return (
     <Tooltip>
@@ -41,11 +36,9 @@ const SidebarLink = ({ item }: { item: NavItem }) => {
           )}
         >
           <item.icon className="h-5 w-5 shrink-0" />
-          {isClient ? (
-            <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
-              {item.label}
-            </span>
-          ) : null}
+          <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+            {item.label}
+          </span>
           <span className="sr-only group-hover:hidden">{item.label}</span>
         </Link>
       </TooltipTrigger>
@@ -59,11 +52,6 @@ const SidebarLink = ({ item }: { item: NavItem }) => {
 const SidebarCollapsible = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
   const isActive = item.subItems?.some(sub => pathname === sub.href) || pathname.startsWith(item.href);
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   return (
     <Collapsible>
@@ -72,12 +60,8 @@ const SidebarCollapsible = ({ item }: { item: NavItem }) => {
             <CollapsibleTrigger asChild>
                 <Button variant="ghost" className={cn("flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8 p-0", isActive && "bg-accent text-accent-foreground")}>
                     <item.icon className="h-5 w-5 shrink-0" />
-                    {isClient ? (
-                      <>
-                        <span className="ml-4 hidden whitespace-nowrap group-hover:inline">{item.label}</span>
-                        <ChevronDown className="ml-auto mr-2 h-4 w-4 shrink-0 hidden group-hover:inline" />
-                      </>
-                    ) : null}
+                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">{item.label}</span>
+                    <ChevronDown className="ml-auto mr-2 h-4 w-4 shrink-0 hidden group-hover:inline" />
                     <span className="sr-only group-hover:hidden">{item.label}</span>
                 </Button>
             </CollapsibleTrigger>
@@ -94,11 +78,6 @@ const SidebarCollapsible = ({ item }: { item: NavItem }) => {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   return (
     <aside className="group fixed left-0 top-14 z-20 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background/80 backdrop-blur-sm transition-all duration-300 ease-in-out hover:w-56 sm:flex">
@@ -124,11 +103,9 @@ export function Sidebar() {
                 )}
               >
                 <Settings className="h-5 w-5 shrink-0" />
-                {isClient ? (
-                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
-                      Settings
-                    </span>
-                  ) : null}
+                <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+                    Settings
+                </span>
                 <span className="sr-only group-hover:hidden">Settings</span>
               </Link>
             </TooltipTrigger>

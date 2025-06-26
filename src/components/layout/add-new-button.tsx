@@ -8,16 +8,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export function AddNewButton() {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   // This is a placeholder for a dropdown menu or dialog
   const handleClick = () => {
     console.log("Add New clicked");
@@ -34,11 +27,9 @@ export function AddNewButton() {
           )}
         >
           <Plus className="h-5 w-5 shrink-0 transition-transform group-hover/add-new:rotate-90" />
-          {isClient && (
-            <span className="ml-2 hidden whitespace-nowrap text-base font-medium group-hover:inline">
-              Add New
-            </span>
-          )}
+          <span className="ml-2 hidden whitespace-nowrap text-base font-medium group-hover:inline">
+            Add New
+          </span>
           <span className="sr-only group-hover:hidden">Add New</span>
         </Button>
       </TooltipTrigger>
