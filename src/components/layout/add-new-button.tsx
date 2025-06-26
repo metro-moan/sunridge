@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Plus } from "lucide-react";
@@ -29,7 +30,7 @@ export function AddNewButton() {
           onClick={handleClick}
           aria-label="Add New"
           className={cn(
-            "group/add-new mb-2 flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground transition-all duration-300 ease-in-out hover:bg-primary/90 group-hover:w-full group-hover:justify-start group-hover:rounded-lg group-hover:pl-3 md:h-8 md:w-8"
+            "group/add-new mb-2 flex h-9 w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-primary text-lg font-semibold text-primary-foreground transition-all duration-300 ease-in-out hover:bg-primary/90 group-hover:justify-start group-hover:pl-3 md:h-8"
           )}
         >
           <Plus className="h-4 w-4 shrink-0 transition-transform group-hover/add-new:rotate-90" />

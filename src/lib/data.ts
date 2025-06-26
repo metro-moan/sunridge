@@ -153,7 +153,6 @@ const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replac
 // --- Dynamically Generated Navigation Items ---
 // This builds the navigation structure based on the mockCategories data.
 export const navItems: NavItem[] = [
-  { href: "/dashboard", icon: Home, label: "Dashboard" },
   {
     href: "/ventures",
     icon: Briefcase,
