@@ -12,7 +12,7 @@ import SettingsPlaceholder from '@/components/settings/placeholder';
 type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | null;
 
 export default function SettingsPage() {
-  const [activeComponent, setActiveComponent] = useState<SettingsComponent>('profile');
+  const [activeComponent, setActiveComponent] = useState<SettingsComponent>(null);
 
   const renderComponent = () => {
     switch (activeComponent) {
