@@ -10,7 +10,6 @@ import {
   Users,
   LineChart,
   Settings,
-  Leaf,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -20,6 +19,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { AddNewButton } from "./add-new-button";
 
 const navItems = [
   { href: "/dashboard", icon: Home, label: "Dashboard" },
@@ -39,16 +39,10 @@ export function Sidebar() {
   }, []);
 
   return (
-    <aside className="group fixed left-0 top-14 z-10 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background transition-all duration-300 ease-in-out hover:w-56 sm:flex">
+    <aside className="group fixed left-0 top-14 z-20 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background/80 backdrop-blur-sm transition-all duration-300 ease-in-out hover:w-56 sm:flex">
       <TooltipProvider delayDuration={0}>
         <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
-          <Link
-            href="/dashboard"
-            className="group/logo mb-2 flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
-          >
-            <Leaf className="h-4 w-4 transition-all group-hover/logo:scale-110" />
-            <span className="sr-only">Sunridge Pro</span>
-          </Link>
+          <AddNewButton />
 
           {navItems.map((item) => (
             <Tooltip key={item.href}>

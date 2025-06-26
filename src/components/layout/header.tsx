@@ -14,6 +14,7 @@ import {
   MapPin,
   Moon,
   Sun,
+  Leaf,
 } from "lucide-react";
 import {
   Breadcrumb,
@@ -61,6 +62,13 @@ export function Header() {
         </SheetTrigger>
         <SheetContent side="left" className="sm:max-w-xs">
           <nav className="grid gap-6 text-lg font-medium">
+            <Link
+              href="/dashboard"
+              className="group flex h-10 shrink-0 items-center justify-start gap-2 text-lg font-semibold"
+            >
+              <Leaf className="h-6 w-6 text-primary transition-all group-hover:scale-110" />
+              <span>Sunridge Pro</span>
+            </Link>
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -83,7 +91,10 @@ export function Header() {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href="/">Sunridge Pro</Link>
+              <Link href="/dashboard" className="flex items-center gap-2">
+                <Leaf className="h-5 w-5 text-primary" />
+                <span className="font-semibold">Sunridge Pro</span>
+              </Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
