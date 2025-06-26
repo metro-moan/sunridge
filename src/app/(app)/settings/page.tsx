@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Suspense, useEffect, useState } from 'react';
@@ -9,8 +10,9 @@ import UserManagementSettings from '@/components/settings/user-management-settin
 import NotificationsSettings from '@/components/settings/notifications-settings';
 import IntegrationsSettings from '@/components/settings/integrations-settings';
 import SettingsPlaceholder from '@/components/settings/placeholder';
+import CategoryManagementSettings from '@/components/settings/category-management-settings';
 
-type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | null;
+type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | 'categoryManagement' | null;
 
 function SettingsPageContent() {
   const searchParams = useSearchParams();
@@ -34,6 +36,8 @@ function SettingsPageContent() {
         return <NotificationsSettings />;
       case 'integrations':
         return <IntegrationsSettings />;
+      case 'categoryManagement':
+        return <CategoryManagementSettings />;
       default:
         return <SettingsPlaceholder />;
     }

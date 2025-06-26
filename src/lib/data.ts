@@ -1,5 +1,22 @@
+
 import type { LucideIcon } from "lucide-react";
-import { DollarSign, Tractor, UsersRound, Package } from "lucide-react";
+import {
+  DollarSign,
+  Tractor,
+  UsersRound,
+  Package,
+  Home,
+  Briefcase,
+  Store,
+  MapPin,
+  Users,
+  LineChart,
+  Sprout,
+  Building,
+  Fuel,
+  FerrisWheel,
+  Beef,
+} from "lucide-react";
 
 export type StatCard = {
   title: string;
@@ -85,4 +102,60 @@ export const recentSales: Sale[] = [
     product: "Fresh Milk",
     date: "2023-10-05",
   },
+];
+
+export type NavItem = {
+  href: string;
+  icon: LucideIcon;
+  label: string;
+  subItems?: NavItem[];
+};
+
+// This data is mocked. In a real application, it would be fetched from Firestore
+// based on the categories defined in the Settings module.
+export const navItems: NavItem[] = [
+  { href: "/dashboard", icon: Home, label: "Dashboard" },
+  {
+    href: "/ventures",
+    icon: Briefcase,
+    label: "Ventures",
+    subItems: [
+      {
+        href: "/ventures/poultry",
+        icon: FerrisWheel, // Using as placeholder
+        label: "Poultry Operations",
+      },
+      { href: "/ventures/crops", icon: Sprout, label: "Crop Production" },
+    ],
+  },
+  { href: "/store", icon: Store, label: "Store" },
+  {
+    href: "/inventory",
+    icon: Package,
+    label: "Inventory",
+    subItems: [
+      { href: "/inventory/fuel", icon: Fuel, label: "Fuel Supplies" },
+      { href: "/inventory/feed", icon: Beef, label: "Animal Feed" },
+    ],
+  },
+  {
+    href: "/assets",
+    icon: Tractor,
+    label: "Assets",
+    subItems: [
+      { href: "/assets/machinery", icon: Tractor, label: "Heavy Machinery" },
+      { href: "/assets/buildings", icon: Building, label: "Farm Buildings" },
+    ],
+  },
+  {
+    href: "/locations",
+    icon: MapPin,
+    label: "Locations",
+    subItems: [
+      { href: "/locations/north-field", icon: MapPin, label: "North Field" },
+      { href: "/locations/dairy-barn", icon: MapPin, label: "Dairy Barn" },
+    ],
+  },
+  { href: "/people", icon: Users, label: "People" },
+  { href: "/reports", icon: LineChart, label: "Reports" },
 ];

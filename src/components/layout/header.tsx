@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -19,6 +20,7 @@ import {
   Leaf,
   Briefcase,
   Store,
+  ChevronDown,
 } from "lucide-react";
 import {
   Breadcrumb,
@@ -34,18 +36,52 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { UserNav } from "@/components/layout/user-nav";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import type { NavItem } from "@/lib/data";
+import { navItems } from "@/lib/data";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import React from "react";
 
-const navItems = [
-  { href: "/dashboard", icon: Home, label: "Dashboard" },
-  { href: "/ventures", icon: Briefcase, label: "Ventures" },
-  { href: "/store", icon: Store, label: "Store" },
-  { href: "/inventory", icon: Package, label: "Inventory" },
-  { href: "/assets", icon: Tractor, label: "Assets" },
-  { href: "/locations", icon: MapPin, label: "Locations" },
-  { href: "/people", icon: Users, label: "People" },
-  { href: "/reports", icon: LineChart, label: "Reports" },
-  { href: "/settings", icon: Settings, label: "Settings" },
-];
+const MobileNavLink = ({ item }: { item: NavItem }) => {
+  const pathname = usePathname();
+  const isActive = pathname === item.href;
+
+  if (item.subItems) {
+    return (
+      <Collapsible>
+        <CollapsibleTrigger className="flex w-full items-center justify-between text-muted-foreground hover:text-foreground">
+          <span className="flex items-center gap-4">
+            <item.icon className="h-5 w-5" />
+            {item.label}
+          </span>
+          <ChevronDown className="h-4 w-4" />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="pl-8 pt-2">
+          <nav className="grid gap-4 text-lg font-medium">
+            {item.subItems.map((subItem) => (
+              <MobileNavLink key={subItem.href} item={subItem} />
+            ))}
+          </nav>
+        </CollapsibleContent>
+      </Collapsible>
+    );
+  }
+
+  return (
+    <Link
+      href={item.href}
+      className={cn(
+        "flex items-center gap-4",
+        isActive
+          ? "text-foreground"
+          : "text-muted-foreground hover:text-foreground"
+      )}
+    >
+      <item.icon className="h-5 w-5" />
+      {item.label}
+    </Link>
+  );
+};
+
 
 export function Header() {
   const { setTheme, theme } = useTheme();
@@ -56,6 +92,8 @@ export function Header() {
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
+
+  const allNavItems = [...navItems, { href: "/settings", icon: Settings, label: "Settings" }];
 
   return (
     <header className="sticky top-0 z-30 flex h-14 animate-pulse-glow items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
@@ -75,20 +113,8 @@ export function Header() {
               <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110" />
               <span className="text-xl font-bold font-headline">Sunridge Pro</span>
             </Link>
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-4 px-2.5",
-                  pathname === item.href
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <item.icon className="h-5 w-5" />
-                {item.label}
-              </Link>
+            {allNavItems.map((item) => (
+              <MobileNavLink key={item.label} item={item} />
             ))}
           </nav>
         </SheetContent>

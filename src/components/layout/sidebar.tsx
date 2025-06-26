@@ -1,19 +1,13 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Package,
-  Home,
-  Tractor,
-  MapPin,
-  Users,
-  LineChart,
+  ChevronDown,
   Settings,
-  Briefcase,
-  Store,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
@@ -22,17 +16,65 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { AddNewButton } from "./add-new-button";
+import type { NavItem } from "@/lib/data";
+import { navItems } from "@/lib/data";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Button } from "../ui/button";
 
-const navItems = [
-  { href: "/dashboard", icon: Home, label: "Dashboard" },
-  { href: "/ventures", icon: Briefcase, label: "Ventures" },
-  { href: "/store", icon: Store, label: "Store" },
-  { href: "/inventory", icon: Package, label: "Inventory" },
-  { href: "/assets", icon: Tractor, label: "Assets" },
-  { href: "/locations", icon: MapPin, label: "Locations" },
-  { href: "/people", icon: Users, label: "People" },
-  { href: "/reports", icon: LineChart, label: "Reports" },
-];
+const SidebarLink = ({ item }: { item: NavItem }) => {
+  const pathname = usePathname();
+  const isActive = pathname === item.href;
+  
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Link
+          href={item.href}
+          className={cn(
+            "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8",
+            isActive && "bg-accent text-accent-foreground"
+          )}
+        >
+          <item.icon className="h-5 w-5 shrink-0" />
+          <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+            {item.label}
+          </span>
+          <span className="sr-only group-hover:hidden">{item.label}</span>
+        </Link>
+      </TooltipTrigger>
+      <TooltipContent side="right" className="group-hover:hidden">
+        {item.label}
+      </TooltipContent>
+    </Tooltip>
+  );
+};
+
+const SidebarCollapsible = ({ item }: { item: NavItem }) => {
+  const pathname = usePathname();
+  const isActive = item.subItems?.some(sub => pathname === sub.href) || pathname.startsWith(item.href);
+
+  return (
+    <Collapsible>
+      <Tooltip>
+        <TooltipTrigger asChild>
+            <CollapsibleTrigger asChild>
+                <Button variant="ghost" className={cn("flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8 p-0", isActive && "bg-accent text-accent-foreground")}>
+                    <item.icon className="h-5 w-5 shrink-0" />
+                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">{item.label}</span>
+                    <ChevronDown className="ml-auto h-4 w-4 shrink-0 hidden group-hover:inline" />
+                    <span className="sr-only group-hover:hidden">{item.label}</span>
+                </Button>
+            </CollapsibleTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="right" className="group-hover:hidden">{item.label}</TooltipContent>
+      </Tooltip>
+      <CollapsibleContent className="hidden group-hover:block pl-8 pt-1 space-y-1">
+        {item.subItems?.map(subItem => <SidebarLink key={subItem.label} item={subItem}/>)}
+      </CollapsibleContent>
+    </Collapsible>
+  )
+}
+
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -45,33 +87,13 @@ export function Sidebar() {
   return (
     <aside className="group fixed left-0 top-14 z-20 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background/80 backdrop-blur-sm transition-all duration-300 ease-in-out hover:w-56 sm:flex">
       <TooltipProvider delayDuration={0}>
-        <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
+        <nav className="flex flex-col items-stretch gap-4 px-2 sm:py-5">
           <AddNewButton />
 
           {navItems.map((item) => (
-            <Tooltip key={item.href}>
-              <TooltipTrigger asChild>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8",
-                    pathname === item.href &&
-                      "bg-accent text-accent-foreground"
-                  )}
-                >
-                  <item.icon className="h-5 w-5 shrink-0" />
-                  {isClient && (
-                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
-                      {item.label}
-                    </span>
-                  )}
-                  <span className="sr-only group-hover:hidden">{item.label}</span>
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent side="right" className="group-hover:hidden">
-                {item.label}
-              </TooltipContent>
-            </Tooltip>
+            item.subItems 
+              ? <SidebarCollapsible key={item.label} item={item} /> 
+              : <SidebarLink key={item.label} item={item} />
           ))}
         </nav>
         <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
@@ -81,7 +103,7 @@ export function Sidebar() {
                 href="/settings"
                 className={cn(
                   "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8",
-                  pathname === "/settings" &&
+                  pathname.startsWith("/settings") &&
                     "bg-accent text-accent-foreground"
                 )}
               >
