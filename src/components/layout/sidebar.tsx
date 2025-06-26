@@ -10,6 +10,8 @@ import {
   Users,
   LineChart,
   Settings,
+  Briefcase,
+  Store,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -23,6 +25,8 @@ import { AddNewButton } from "./add-new-button";
 
 const navItems = [
   { href: "/dashboard", icon: Home, label: "Dashboard" },
+  { href: "/ventures", icon: Briefcase, label: "Ventures" },
+  { href: "/store", icon: Store, label: "Store" },
   { href: "/inventory", icon: Package, label: "Inventory" },
   { href: "/assets", icon: Tractor, label: "Assets" },
   { href: "/locations", icon: MapPin, label: "Locations" },
@@ -57,7 +61,7 @@ export function Sidebar() {
                 >
                   <item.icon className="h-5 w-5 shrink-0" />
                   {isClient && (
-                    <span className="ml-4 hidden group-hover:inline">
+                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
                       {item.label}
                     </span>
                   )}
@@ -83,7 +87,7 @@ export function Sidebar() {
               >
                 <Settings className="h-5 w-5 shrink-0" />
                 {isClient && (
-                    <span className="ml-4 hidden group-hover:inline">
+                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
                       Settings
                     </span>
                   )}

@@ -15,6 +15,8 @@ import {
   Moon,
   Sun,
   Leaf,
+  Briefcase,
+  Store,
 } from "lucide-react";
 import {
   Breadcrumb,
@@ -33,6 +35,8 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: Home, label: "Dashboard" },
+  { href: "/ventures", icon: Briefcase, label: "Ventures" },
+  { href: "/store", icon: Store, label: "Store" },
   { href: "/inventory", icon: Package, label: "Inventory" },
   { href: "/assets", icon: Tractor, label: "Assets" },
   { href: "/locations", icon: MapPin, label: "Locations" },
