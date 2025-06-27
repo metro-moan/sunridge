@@ -98,16 +98,7 @@ export const navItems: NavItem[] = [
       label: category.name,
     })),
   },
-  {
-    href: "/locations",
-    icon: MapPin,
-    label: "Locations",
-    subItems: mockCategories.Locations.map(category => ({
-      href: `/locations/${slugify(category.name)}`,
-      icon: category.icon,
-      label: category.name,
-    })),
-  },
+  { href: "/locations", icon: MapPin, label: "Locations" },
   { href: "/people", icon: Users, label: "People" },
   { href: "/reports", icon: LineChart, label: "Reports" },
 ];
