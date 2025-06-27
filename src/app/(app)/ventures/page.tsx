@@ -42,7 +42,7 @@ function VentureDetailView({ venture, onBack }: { venture: Category; onBack: () 
 }
 
 export default function VenturesPage() {
-  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
+  const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
   const [selectedVenture, setSelectedVenture] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(ventureNotes);
   const [newNote, setNewNote] = useState('');
@@ -52,13 +52,17 @@ export default function VenturesPage() {
     const newText = `Add New ${selectedVenture ? singularize(selectedVenture.name) : baseName}`;
     setAddNewButtonText(newText);
 
-    setIsDetailView(false);
+    // The overlay button is active on overview pages, but not in the detail drill-down.
+    setIsOverviewPage(!isDetailView);
 
+    // Cleanup function to reset on unmount
     return () => {
+      setIsOverviewPage(false);
       setAddNewButtonText('Add New');
+      // Reset detail view as well upon leaving the page entirely
       setIsDetailView(false);
     };
-  }, [selectedVenture, setAddNewButtonText, setIsDetailView]);
+  }, [selectedVenture, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
 
   const handleAddNote = () => {
     if (selectedVenture && newNote.trim()) {

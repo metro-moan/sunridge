@@ -7,6 +7,8 @@ interface AppContextType {
   setAddNewButtonText: Dispatch<SetStateAction<string>>;
   isDetailView: boolean;
   setIsDetailView: Dispatch<SetStateAction<boolean>>;
+  isOverviewPage: boolean;
+  setIsOverviewPage: Dispatch<SetStateAction<boolean>>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -14,9 +16,10 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [addNewButtonText, setAddNewButtonText] = useState('Add New');
   const [isDetailView, setIsDetailView] = useState(false);
+  const [isOverviewPage, setIsOverviewPage] = useState(false);
 
   return (
-    <AppContext.Provider value={{ addNewButtonText, setAddNewButtonText, isDetailView, setIsDetailView }}>
+    <AppContext.Provider value={{ addNewButtonText, setAddNewButtonText, isDetailView, setIsDetailView, isOverviewPage, setIsOverviewPage }}>
       {children}
     </AppContext.Provider>
   );

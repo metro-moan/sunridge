@@ -16,7 +16,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { AddNewButton } from "./add-new-button";
 import type { NavItem } from "@/lib/data";
 import { navItems } from "@/lib/data";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -84,7 +83,8 @@ export function Sidebar() {
     <aside className="group fixed left-0 top-14 z-20 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background/80 backdrop-blur-sm transition-all duration-300 ease-in-out hover:w-56 sm:flex">
       <TooltipProvider delayDuration={0}>
         <nav className="flex flex-col items-stretch gap-4 px-2 sm:py-5">
-          <AddNewButton />
+          {/* Placeholder for the AddNewButton, occupies same space */}
+          <div className="h-12 w-full mb-4 shrink-0" />
 
           {navItems.map((item) => (
             item.subItems 

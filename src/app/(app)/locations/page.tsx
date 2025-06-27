@@ -41,7 +41,7 @@ function LocationDetailView({ location, onBack }: { location: Category; onBack: 
 }
 
 export default function LocationsPage() {
-  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
+  const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
   const [selectedLocation, setSelectedLocation] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(locationNotes);
   const [newNote, setNewNote] = useState('');
@@ -51,13 +51,17 @@ export default function LocationsPage() {
     const newText = `Add New ${selectedLocation ? singularize(selectedLocation.name) : baseName}`;
     setAddNewButtonText(newText);
 
-    setIsDetailView(false);
+    // The overlay button is active on overview pages, but not in the detail drill-down.
+    setIsOverviewPage(!isDetailView);
 
+    // Cleanup function to reset on unmount
     return () => {
+      setIsOverviewPage(false);
       setAddNewButtonText('Add New');
+      // Reset detail view as well upon leaving the page entirely
       setIsDetailView(false);
     };
-  }, [selectedLocation, setAddNewButtonText, setIsDetailView]);
+  }, [selectedLocation, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
 
   const handleAddNote = () => {
     if (selectedLocation && newNote.trim()) {

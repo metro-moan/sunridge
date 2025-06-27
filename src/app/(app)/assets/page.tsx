@@ -42,7 +42,7 @@ function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => voi
 }
 
 export default function AssetsPage() {
-  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
+  const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
   const [selectedAsset, setSelectedAsset] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(assetNotes);
   const [newNote, setNewNote] = useState('');
@@ -52,16 +52,19 @@ export default function AssetsPage() {
     const baseName = 'Asset';
     const newText = `Add New ${selectedAsset ? singularize(selectedAsset.name) : baseName}`;
     setAddNewButtonText(newText);
-
-    // Reset detail view when selection changes
-    setIsDetailView(false);
+    
+    // The overlay button is active on overview pages, but not in the detail drill-down.
+    setIsOverviewPage(!isDetailView);
 
     // Cleanup function to reset on unmount
     return () => {
+      setIsOverviewPage(false);
       setAddNewButtonText('Add New');
+      // Reset detail view as well upon leaving the page entirely
       setIsDetailView(false);
     };
-  }, [selectedAsset, setAddNewButtonText, setIsDetailView]);
+  }, [selectedAsset, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
+
 
   const handleAddNote = () => {
     if (selectedAsset && newNote.trim()) {
