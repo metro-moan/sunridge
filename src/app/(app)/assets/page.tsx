@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Category } from '@/lib/data';
 import { mockCategories } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
+import { cn, singularize } from '@/lib/utils';
 import { Tractor, ArrowLeft } from 'lucide-react';
+import { useAppContext } from '@/contexts/app-context';
 
 // A simple in-memory store for notes, keyed by asset id.
 // In a real app, this would come from a database.
@@ -41,10 +42,26 @@ function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => voi
 }
 
 export default function AssetsPage() {
+  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
   const [selectedAsset, setSelectedAsset] = useState<Category | null>(mockCategories.Assets[0] || null);
   const [notes, setNotes] = useState<Record<string, string[]>>(assetNotes);
   const [newNote, setNewNote] = useState('');
-  const [isDetailView, setIsDetailView] = useState(false);
+
+  useEffect(() => {
+    // Set the button text when the component mounts or selection changes
+    const baseName = 'Asset';
+    const newText = `Add New ${selectedAsset ? singularize(selectedAsset.name) : baseName}`;
+    setAddNewButtonText(newText);
+
+    // Reset detail view when selection changes
+    setIsDetailView(false);
+
+    // Cleanup function to reset on unmount
+    return () => {
+      setAddNewButtonText('Add New');
+      setIsDetailView(false);
+    };
+  }, [selectedAsset, setAddNewButtonText, setIsDetailView]);
 
   const handleAddNote = () => {
     if (selectedAsset && newNote.trim()) {
@@ -57,6 +74,16 @@ export default function AssetsPage() {
       setNewNote('');
     }
   };
+
+  const handleAssetSelection = (asset: Category) => {
+    if (isDetailView && selectedAsset?.id !== asset.id) {
+        setSelectedAsset(asset);
+        // The detail view will remain active, just for the new asset
+    } else {
+        setSelectedAsset(asset);
+        setIsDetailView(false); // Default to overview when selection changes from overview
+    }
+  }
 
   return (
     <div className={cn(
@@ -75,9 +102,7 @@ export default function AssetsPage() {
                 selectedAsset?.id === asset.id && 'bg-accent text-accent-foreground',
                 isDetailView && 'justify-center'
               )}
-              onClick={() => {
-                setSelectedAsset(asset);
-              }}
+              onClick={() => handleAssetSelection(asset)}
             >
               <asset.icon className="h-5 w-5 text-muted-foreground" />
               <span className={cn(isDetailView && "sr-only")}>{asset.name}</span>

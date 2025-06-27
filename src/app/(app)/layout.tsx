@@ -1,5 +1,6 @@
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
+import { AppProvider } from "@/contexts/app-context";
 
 export default function AppLayout({
   children,
@@ -7,12 +8,14 @@ export default function AppLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="w-full bg-muted/40">
-      <Header />
-      <Sidebar />
-      <main className="min-h-screen p-6 pt-20 sm:pl-20">
-        {children}
-      </main>
-    </div>
+    <AppProvider>
+        <div className="w-full bg-muted/40">
+        <Header />
+        <Sidebar />
+        <main className="min-h-screen p-6 pt-20 sm:pl-20">
+            {children}
+        </main>
+        </div>
+    </AppProvider>
   );
 }

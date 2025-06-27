@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Category } from '@/lib/data';
 import { mockCategories } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
+import { cn, singularize } from '@/lib/utils';
 import { Package, ArrowLeft } from 'lucide-react';
+import { useAppContext } from '@/contexts/app-context';
 
 // A simple in-memory store for notes, keyed by inventory id.
 const inventoryNotes: Record<string, string[]> = {
@@ -40,10 +41,23 @@ function InventoryDetailView({ item, onBack }: { item: Category; onBack: () => v
 }
 
 export default function InventoryPage() {
+  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
   const [selectedInventory, setSelectedInventory] = useState<Category | null>(mockCategories.Inventory[0] || null);
   const [notes, setNotes] = useState<Record<string, string[]>>(inventoryNotes);
   const [newNote, setNewNote] = useState('');
-  const [isDetailView, setIsDetailView] = useState(false);
+
+  useEffect(() => {
+    const baseName = 'Inventory Item';
+    const newText = `Add New ${selectedInventory ? singularize(selectedInventory.name) : baseName}`;
+    setAddNewButtonText(newText);
+
+    setIsDetailView(false);
+
+    return () => {
+      setAddNewButtonText('Add New');
+      setIsDetailView(false);
+    };
+  }, [selectedInventory, setAddNewButtonText, setIsDetailView]);
 
   const handleAddNote = () => {
     if (selectedInventory && newNote.trim()) {
@@ -56,6 +70,15 @@ export default function InventoryPage() {
       setNewNote('');
     }
   };
+  
+  const handleInventorySelection = (item: Category) => {
+    if (isDetailView && selectedInventory?.id !== item.id) {
+        setSelectedInventory(item);
+    } else {
+        setSelectedInventory(item);
+        setIsDetailView(false);
+    }
+  }
 
   return (
     <div className={cn(
@@ -74,9 +97,7 @@ export default function InventoryPage() {
                 selectedInventory?.id === item.id && 'bg-accent text-accent-foreground',
                 isDetailView && 'justify-center'
               )}
-              onClick={() => {
-                setSelectedInventory(item);
-              }}
+              onClick={() => handleInventorySelection(item)}
             >
               <item.icon className="h-5 w-5 text-muted-foreground" />
               <span className={cn(isDetailView && "sr-only")}>{item.name}</span>

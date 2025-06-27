@@ -1,14 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Category } from '@/lib/data';
 import { mockCategories } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
+import { cn, singularize } from '@/lib/utils';
 import { MapPin, ArrowLeft } from 'lucide-react';
+import { useAppContext } from '@/contexts/app-context';
 
 // A simple in-memory store for notes, keyed by location id.
 const locationNotes: Record<string, string[]> = {
@@ -40,10 +41,23 @@ function LocationDetailView({ location, onBack }: { location: Category; onBack: 
 }
 
 export default function LocationsPage() {
+  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
   const [selectedLocation, setSelectedLocation] = useState<Category | null>(mockCategories.Locations[0] || null);
   const [notes, setNotes] = useState<Record<string, string[]>>(locationNotes);
   const [newNote, setNewNote] = useState('');
-  const [isDetailView, setIsDetailView] = useState(false);
+
+  useEffect(() => {
+    const baseName = 'Location';
+    const newText = `Add New ${selectedLocation ? singularize(selectedLocation.name) : baseName}`;
+    setAddNewButtonText(newText);
+
+    setIsDetailView(false);
+
+    return () => {
+      setAddNewButtonText('Add New');
+      setIsDetailView(false);
+    };
+  }, [selectedLocation, setAddNewButtonText, setIsDetailView]);
 
   const handleAddNote = () => {
     if (selectedLocation && newNote.trim()) {
@@ -56,6 +70,15 @@ export default function LocationsPage() {
       setNewNote('');
     }
   };
+
+  const handleLocationSelection = (location: Category) => {
+    if (isDetailView && selectedLocation?.id !== location.id) {
+        setSelectedLocation(location);
+    } else {
+        setSelectedLocation(location);
+        setIsDetailView(false);
+    }
+  }
 
   return (
     <div className={cn(
@@ -74,9 +97,7 @@ export default function LocationsPage() {
                 selectedLocation?.id === location.id && 'bg-accent text-accent-foreground',
                 isDetailView && 'justify-center'
               )}
-              onClick={() => {
-                setSelectedLocation(location);
-              }}
+              onClick={() => handleLocationSelection(location)}
             >
               <location.icon className="h-5 w-5 text-muted-foreground" />
               <span className={cn(isDetailView && "sr-only")}>{location.name}</span>

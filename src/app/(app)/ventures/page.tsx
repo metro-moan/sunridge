@@ -1,14 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Category } from '@/lib/data';
 import { mockCategories } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { cn } from '@/lib/utils';
+import { cn, singularize } from '@/lib/utils';
 import { Briefcase, ArrowLeft } from 'lucide-react';
+import { useAppContext } from '@/contexts/app-context';
+
 
 // A simple in-memory store for notes, keyed by venture id.
 const ventureNotes: Record<string, string[]> = {
@@ -40,10 +42,23 @@ function VentureDetailView({ venture, onBack }: { venture: Category; onBack: () 
 }
 
 export default function VenturesPage() {
+  const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
   const [selectedVenture, setSelectedVenture] = useState<Category | null>(mockCategories.Ventures[0] || null);
   const [notes, setNotes] = useState<Record<string, string[]>>(ventureNotes);
   const [newNote, setNewNote] = useState('');
-  const [isDetailView, setIsDetailView] = useState(false);
+
+  useEffect(() => {
+    const baseName = 'Venture';
+    const newText = `Add New ${selectedVenture ? singularize(selectedVenture.name) : baseName}`;
+    setAddNewButtonText(newText);
+
+    setIsDetailView(false);
+
+    return () => {
+      setAddNewButtonText('Add New');
+      setIsDetailView(false);
+    };
+  }, [selectedVenture, setAddNewButtonText, setIsDetailView]);
 
   const handleAddNote = () => {
     if (selectedVenture && newNote.trim()) {
@@ -56,6 +71,15 @@ export default function VenturesPage() {
       setNewNote('');
     }
   };
+
+  const handleVentureSelection = (venture: Category) => {
+    if (isDetailView && selectedVenture?.id !== venture.id) {
+        setSelectedVenture(venture);
+    } else {
+        setSelectedVenture(venture);
+        setIsDetailView(false);
+    }
+  }
 
   return (
     <div className={cn(
@@ -74,9 +98,7 @@ export default function VenturesPage() {
                 selectedVenture?.id === venture.id && 'bg-accent text-accent-foreground',
                 isDetailView && 'justify-center'
               )}
-              onClick={() => {
-                setSelectedVenture(venture);
-              }}
+              onClick={() => handleVentureSelection(venture)}
             >
               <venture.icon className="h-5 w-5 text-muted-foreground" />
               <span className={cn(isDetailView && "sr-only")}>{venture.name}</span>
