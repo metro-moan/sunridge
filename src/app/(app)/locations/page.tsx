@@ -42,7 +42,7 @@ function LocationDetailView({ location, onBack }: { location: Category; onBack: 
 
 export default function LocationsPage() {
   const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
-  const [selectedLocation, setSelectedLocation] = useState<Category | null>(mockCategories.Locations[0] || null);
+  const [selectedLocation, setSelectedLocation] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(locationNotes);
   const [newNote, setNewNote] = useState('');
 

@@ -43,7 +43,7 @@ function VentureDetailView({ venture, onBack }: { venture: Category; onBack: () 
 
 export default function VenturesPage() {
   const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
-  const [selectedVenture, setSelectedVenture] = useState<Category | null>(mockCategories.Ventures[0] || null);
+  const [selectedVenture, setSelectedVenture] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(ventureNotes);
   const [newNote, setNewNote] = useState('');
 

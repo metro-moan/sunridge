@@ -43,7 +43,7 @@ function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => voi
 
 export default function AssetsPage() {
   const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
-  const [selectedAsset, setSelectedAsset] = useState<Category | null>(mockCategories.Assets[0] || null);
+  const [selectedAsset, setSelectedAsset] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(assetNotes);
   const [newNote, setNewNote] = useState('');
 

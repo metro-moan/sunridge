@@ -42,7 +42,7 @@ function InventoryDetailView({ item, onBack }: { item: Category; onBack: () => v
 
 export default function InventoryPage() {
   const { setAddNewButtonText, isDetailView, setIsDetailView } = useAppContext();
-  const [selectedInventory, setSelectedInventory] = useState<Category | null>(mockCategories.Inventory[0] || null);
+  const [selectedInventory, setSelectedInventory] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>(inventoryNotes);
   const [newNote, setNewNote] = useState('');
 
