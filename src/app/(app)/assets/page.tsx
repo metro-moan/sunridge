@@ -59,9 +59,12 @@ export default function AssetsPage() {
   };
 
   return (
-    <div className="grid md:grid-cols-[280px_1fr] gap-8">
+    <div className={cn(
+        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
+        isDetailView && "md:grid-cols-[100px_1fr]"
+      )}>
       <aside>
-        <h2 className="text-xl font-bold font-headline mb-4">All Asset Categories</h2>
+        <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Asset Categories</h2>
         <div className="flex flex-col gap-1">
           {mockCategories.Assets.map((asset) => (
             <Button
@@ -69,7 +72,8 @@ export default function AssetsPage() {
               variant="ghost"
               className={cn(
                 'justify-start gap-3 px-3',
-                selectedAsset?.id === asset.id && 'bg-accent text-accent-foreground'
+                selectedAsset?.id === asset.id && 'bg-accent text-accent-foreground',
+                isDetailView && 'justify-center'
               )}
               onClick={() => {
                 setSelectedAsset(asset);
@@ -77,7 +81,7 @@ export default function AssetsPage() {
               }}
             >
               <asset.icon className="h-5 w-5 text-muted-foreground" />
-              {asset.name}
+              <span className={cn(isDetailView && "sr-only")}>{asset.name}</span>
             </Button>
           ))}
         </div>

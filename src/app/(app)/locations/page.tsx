@@ -58,9 +58,12 @@ export default function LocationsPage() {
   };
 
   return (
-    <div className="grid md:grid-cols-[280px_1fr] gap-8">
+    <div className={cn(
+        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
+        isDetailView && "md:grid-cols-[100px_1fr]"
+      )}>
       <aside>
-        <h2 className="text-xl font-bold font-headline mb-4">All Locations</h2>
+        <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Locations</h2>
         <div className="flex flex-col gap-1">
           {mockCategories.Locations.map((location) => (
             <Button
@@ -68,7 +71,8 @@ export default function LocationsPage() {
               variant="ghost"
               className={cn(
                 'justify-start gap-3 px-3',
-                selectedLocation?.id === location.id && 'bg-accent text-accent-foreground'
+                selectedLocation?.id === location.id && 'bg-accent text-accent-foreground',
+                isDetailView && 'justify-center'
               )}
               onClick={() => {
                 setSelectedLocation(location);
@@ -76,7 +80,7 @@ export default function LocationsPage() {
               }}
             >
               <location.icon className="h-5 w-5 text-muted-foreground" />
-              {location.name}
+              <span className={cn(isDetailView && "sr-only")}>{location.name}</span>
             </Button>
           ))}
         </div>
