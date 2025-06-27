@@ -77,7 +77,6 @@ export default function AssetsPage() {
               )}
               onClick={() => {
                 setSelectedAsset(asset);
-                setIsDetailView(false);
               }}
             >
               <asset.icon className="h-5 w-5 text-muted-foreground" />

@@ -76,7 +76,6 @@ export default function VenturesPage() {
               )}
               onClick={() => {
                 setSelectedVenture(venture);
-                setIsDetailView(false);
               }}
             >
               <venture.icon className="h-5 w-5 text-muted-foreground" />

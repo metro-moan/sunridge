@@ -76,7 +76,6 @@ export default function LocationsPage() {
               )}
               onClick={() => {
                 setSelectedLocation(location);
-                setIsDetailView(false);
               }}
             >
               <location.icon className="h-5 w-5 text-muted-foreground" />
