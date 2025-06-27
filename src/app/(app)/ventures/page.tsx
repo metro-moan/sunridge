@@ -1,14 +1,121 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { mockCategories } from '@/lib/data';
+import type { Category } from '@/lib/data';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
+import { Briefcase } from 'lucide-react';
+
+// A simple in-memory store for notes, keyed by venture id.
+// In a real app, this would come from a database.
+const ventureNotes: Record<string, string[]> = {
+  ven1: ['Planning for Q3 expansion.', 'Review weekly output reports.'],
+  ven2: ['Soil samples sent for analysis.'],
+};
+
 
 export default function VenturesPage() {
+  const [selectedVenture, setSelectedVenture] = useState<Category | null>(mockCategories.Ventures[0] || null);
+  const [notes, setNotes] = useState<Record<string, string[]>>(ventureNotes);
+  const [newNote, setNewNote] = useState('');
+
+  const handleAddNote = () => {
+    if (selectedVenture && newNote.trim()) {
+      const ventureId = selectedVenture.id;
+      const updatedNotes = {
+        ...notes,
+        [ventureId]: [...(notes[ventureId] || []), newNote.trim()],
+      };
+      setNotes(updatedNotes);
+      setNewNote('');
+    }
+  };
+  
+  const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
+
+
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">Ventures</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>Ventures management content will go here.</p>
-      </CardContent>
-    </Card>
+    <div className="grid md:grid-cols-[280px_1fr] gap-8">
+      <aside>
+        <h2 className="text-xl font-bold font-headline mb-4">All Venture Categories</h2>
+        <div className="flex flex-col gap-1">
+          {mockCategories.Ventures.map((venture) => (
+            <Button
+              key={venture.id}
+              variant="ghost"
+              className={cn(
+                'justify-start gap-3 px-3',
+                selectedVenture?.id === venture.id && 'bg-accent text-accent-foreground'
+              )}
+              onClick={() => setSelectedVenture(venture)}
+            >
+              <venture.icon className="h-5 w-5 text-muted-foreground" />
+              {venture.name}
+            </Button>
+          ))}
+        </div>
+      </aside>
+
+      <main>
+        {selectedVenture ? (
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline flex items-center gap-3">
+                 <selectedVenture.icon className="h-6 w-6" />
+                 {selectedVenture.name}
+              </CardTitle>
+              <CardDescription>
+                View details and notes for this venture category. For full details, <Link href={`/ventures/${slugify(selectedVenture.name)}`} className="underline">go to the dedicated page</Link>.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-semibold mb-2">Notes</h3>
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="new-note">Add a new note</Label>
+                        <Textarea 
+                            id="new-note"
+                            placeholder="Type your note here..."
+                            value={newNote}
+                            onChange={(e) => setNewNote(e.target.value)}
+                        />
+                        <Button onClick={handleAddNote} disabled={!newNote.trim()}>Add Note</Button>
+                    </div>
+
+                    <div className="space-y-3">
+                        <h4 className="font-medium text-sm">History</h4>
+                        <div className="border rounded-lg p-3 min-h-[100px] space-y-2 bg-muted/50">
+                            {(notes[selectedVenture.id] || []).length > 0 ? (
+                                notes[selectedVenture.id].map((note, index) => (
+                                    <p key={index} className="text-sm border-b pb-2 mb-2">{note}</p>
+                                ))
+                            ) : (
+                                <p className="text-sm text-muted-foreground">No notes yet for this venture category.</p>
+                            )}
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="flex h-full items-center justify-center min-h-[400px]">
+            <CardContent className="text-center text-muted-foreground">
+              <Briefcase className="mx-auto h-12 w-12 mb-4" />
+              <h2 className="text-xl font-semibold">Select a Venture Category</h2>
+              <p>Choose a venture category from the list to view its details and notes.</p>
+            </CardContent>
+          </Card>
+        )}
+      </main>
+    </div>
   );
 }

@@ -72,11 +72,6 @@ export const navItems: NavItem[] = [
     href: "/ventures",
     icon: Briefcase,
     label: "Ventures",
-    subItems: mockCategories.Ventures.map(category => ({
-      href: `/ventures/${slugify(category.name)}`,
-      icon: category.icon,
-      label: category.name,
-    })),
   },
   {
     href: "/inventory",
