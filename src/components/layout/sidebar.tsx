@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   Settings,
+  Trash2,
 } from "lucide-react";
 import React from "react";
 import { cn } from "@/lib/utils";
@@ -92,6 +93,27 @@ export function Sidebar() {
           ))}
         </nav>
         <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                href="/trash"
+                className={cn(
+                  "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8",
+                  pathname.startsWith("/trash") &&
+                    "bg-accent text-accent-foreground"
+                )}
+              >
+                <Trash2 className="h-5 w-5 shrink-0" />
+                <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+                    Trash
+                </span>
+                <span className="sr-only group-hover:hidden">Trash</span>
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent side="right" className="group-hover:hidden">
+              Trash
+            </TooltipContent>
+          </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Link
