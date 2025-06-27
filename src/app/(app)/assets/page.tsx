@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { Category } from '@/lib/data';
 import { mockCategories } from '@/lib/data';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -90,10 +90,13 @@ export default function AssetsPage() {
           ) : (
             <Card>
               <CardHeader>
-                <CardTitle className="font-headline flex items-center gap-3">
-                  <selectedAsset.icon className="h-6 w-6" />
-                  {selectedAsset.name}
-                </CardTitle>
+                <div className="flex items-center justify-between">
+                    <CardTitle className="font-headline flex items-center gap-3">
+                    <selectedAsset.icon className="h-6 w-6" />
+                    {selectedAsset.name}
+                    </CardTitle>
+                    <Button onClick={() => setIsDetailView(true)}>View Full Details</Button>
+                </div>
                 <CardDescription>
                   View details and notes for this asset category.
                 </CardDescription>
@@ -130,9 +133,6 @@ export default function AssetsPage() {
                   </div>
                 </div>
               </CardContent>
-              <CardFooter>
-                <Button onClick={() => setIsDetailView(true)}>View Full Details</Button>
-              </CardFooter>
             </Card>
           )
         ) : (
