@@ -80,7 +80,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="group fixed left-0 top-14 z-20 hidden h-[calc(100vh-3.5rem)] w-14 flex-col border-r bg-background/80 backdrop-blur-sm transition-all duration-300 ease-in-out hover:w-56 sm:flex">
+    <aside className="group fixed left-0 top-14 z-20 hidden h-[calc(100vh-3.5rem)] w-14 flex-col bg-background/80 shadow-md backdrop-blur-sm transition-all duration-300 ease-in-out hover:w-56 sm:flex">
       <TooltipProvider delayDuration={0}>
         <nav className="flex flex-col items-stretch gap-4 px-2 sm:py-5">
           {/* Placeholder for the AddNewButton, occupies same space */}
