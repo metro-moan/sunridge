@@ -38,9 +38,10 @@ function VentureDetailView({ venture, onBack }: { venture: Category; onBack: () 
 
 // This is the main page component.
 export default function VenturesPage() {
-  const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
+  const { setAddNewButtonText, setIsOverviewPage } = useAppContext();
+  const [isDetailView, setIsDetailView] = useState(false);
   const [selectedVenture, setSelectedVenture] = useState<Category | null>(null);
-  const [notes, setNotes] = useState<Record<string, string[]>>({}); // A simple in-memory store for notes
+  const [notes, setNotes] = useState<Record<string, string[]>>({});
   const [newNote, setNewNote] = useState('');
 
   // Update context based on selection and view state
@@ -48,15 +49,13 @@ export default function VenturesPage() {
     const baseName = 'Venture';
     const newText = `Add New ${selectedVenture ? singularize(selectedVenture.name) : baseName}`;
     setAddNewButtonText(newText);
-
     setIsOverviewPage(!isDetailView);
 
     return () => {
       setIsOverviewPage(false);
       setAddNewButtonText('Add New');
-      setIsDetailView(false);
     };
-  }, [selectedVenture, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
+  }, [selectedVenture, setAddNewButtonText, isDetailView, setIsOverviewPage]);
 
   const handleAddNote = () => {
     if (selectedVenture && newNote.trim()) {
@@ -83,7 +82,7 @@ export default function VenturesPage() {
   return (
     <div className={cn(
         "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
-        isDetailView && "md:grid-cols-[100px_1fr]" // This class shrinks the sidebar column
+        isDetailView && "md:grid-cols-[100px_1fr]"
       )}>
       <aside>
         <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Venture Categories</h2>
@@ -94,8 +93,8 @@ export default function VenturesPage() {
               variant="ghost"
               className={cn(
                 'justify-start gap-3 px-3',
-                selectedVenture?.id === venture.id && 'bg-accent text-accent-foreground',
-                isDetailView && 'justify-center' // Center icon when shrunk
+                selectedVenture?.id === venture.id && !isDetailView && 'bg-accent text-accent-foreground',
+                isDetailView && 'justify-center'
               )}
               onClick={() => handleVentureSelection(venture)}
             >
@@ -109,10 +108,8 @@ export default function VenturesPage() {
       <main>
         {selectedVenture ? (
           isDetailView ? (
-            // If in detail view, show the detail component
             <VentureDetailView venture={selectedVenture} onBack={() => setIsDetailView(false)} />
           ) : (
-            // Otherwise, show the overview card with notes
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -141,7 +138,6 @@ export default function VenturesPage() {
                         />
                         <Button onClick={handleAddNote} disabled={!newNote.trim()}>Add Note</Button>
                       </div>
-
                       <div className="space-y-3">
                         <h4 className="font-medium text-sm">History</h4>
                         <div className="border rounded-lg p-3 min-h-[100px] space-y-2 bg-muted/50">
@@ -161,7 +157,6 @@ export default function VenturesPage() {
             </Card>
           )
         ) : (
-          // The placeholder to show when no item is selected
           <Card className="flex h-full items-center justify-center min-h-[400px]">
             <CardContent className="text-center text-muted-foreground">
               <Briefcase className="mx-auto h-12 w-12 mb-4" />

@@ -38,9 +38,10 @@ function LocationDetailView({ location, onBack }: { location: Category; onBack: 
 
 // This is the main page component.
 export default function LocationsPage() {
-  const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
+  const { setAddNewButtonText, setIsOverviewPage } = useAppContext();
+  const [isDetailView, setIsDetailView] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState<Category | null>(null);
-  const [notes, setNotes] = useState<Record<string, string[]>>({}); // A simple in-memory store for notes
+  const [notes, setNotes] = useState<Record<string, string[]>>({});
   const [newNote, setNewNote] = useState('');
 
   // Update context based on selection and view state
@@ -48,15 +49,13 @@ export default function LocationsPage() {
     const baseName = 'Location';
     const newText = `Add New ${selectedLocation ? singularize(selectedLocation.name) : baseName}`;
     setAddNewButtonText(newText);
-
     setIsOverviewPage(!isDetailView);
 
     return () => {
       setIsOverviewPage(false);
       setAddNewButtonText('Add New');
-      setIsDetailView(false);
     };
-  }, [selectedLocation, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
+  }, [selectedLocation, setAddNewButtonText, isDetailView, setIsOverviewPage]);
 
   const handleAddNote = () => {
     if (selectedLocation && newNote.trim()) {
@@ -83,7 +82,7 @@ export default function LocationsPage() {
   return (
     <div className={cn(
         "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
-        isDetailView && "md:grid-cols-[100px_1fr]" // This class shrinks the sidebar column
+        isDetailView && "md:grid-cols-[100px_1fr]"
       )}>
       <aside>
         <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Locations</h2>
@@ -94,8 +93,8 @@ export default function LocationsPage() {
               variant="ghost"
               className={cn(
                 'justify-start gap-3 px-3',
-                selectedLocation?.id === location.id && 'bg-accent text-accent-foreground',
-                isDetailView && 'justify-center' // Center icon when shrunk
+                selectedLocation?.id === location.id && !isDetailView && 'bg-accent text-accent-foreground',
+                isDetailView && 'justify-center'
               )}
               onClick={() => handleLocationSelection(location)}
             >
@@ -109,10 +108,8 @@ export default function LocationsPage() {
       <main>
         {selectedLocation ? (
           isDetailView ? (
-            // If in detail view, show the detail component
             <LocationDetailView location={selectedLocation} onBack={() => setIsDetailView(false)} />
           ) : (
-            // Otherwise, show the overview card with notes
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -141,7 +138,6 @@ export default function LocationsPage() {
                         />
                         <Button onClick={handleAddNote} disabled={!newNote.trim()}>Add Note</Button>
                       </div>
-
                       <div className="space-y-3">
                         <h4 className="font-medium text-sm">History</h4>
                         <div className="border rounded-lg p-3 min-h-[100px] space-y-2 bg-muted/50">
@@ -161,7 +157,6 @@ export default function LocationsPage() {
             </Card>
           )
         ) : (
-          // The placeholder to show when no item is selected
           <Card className="flex h-full items-center justify-center min-h-[400px]">
             <CardContent className="text-center text-muted-foreground">
               <MapPin className="mx-auto h-12 w-12 mb-4" />

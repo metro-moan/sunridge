@@ -12,7 +12,7 @@ import { cn, singularize } from '@/lib/utils';
 import { Tractor, ArrowLeft } from 'lucide-react';
 import { useAppContext } from '@/contexts/app-context';
 
-// This is the "dedicated page" view.
+// This is the "dedicated page" view, displayed when isDetailView is true.
 function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => void }) {
   return (
     <Card>
@@ -22,6 +22,8 @@ function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => voi
             <asset.icon className="h-6 w-6" />
             {asset.name}
           </CardTitle>
+          {/* This is the "Back to Overview" button. */}
+          {/* Its onClick handler resets the isDetailView state in the parent component. */}
           <Button variant="outline" size="sm" onClick={onBack}>
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Overview
@@ -38,9 +40,13 @@ function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => voi
 
 // This is the main page component.
 export default function AssetsPage() {
-  const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
+  const { setAddNewButtonText, setIsOverviewPage } = useAppContext();
+
+  // --- State Variables ---
+  // This state now controls the view locally, making it more reliable.
+  const [isDetailView, setIsDetailView] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState<Category | null>(null);
-  const [notes, setNotes] = useState<Record<string, string[]>>({}); // A simple in-memory store for notes
+  const [notes, setNotes] = useState<Record<string, string[]>>({});
   const [newNote, setNewNote] = useState('');
 
   // Update context based on selection and view state
@@ -49,17 +55,15 @@ export default function AssetsPage() {
     const newText = `Add New ${selectedAsset ? singularize(selectedAsset.name) : baseName}`;
     setAddNewButtonText(newText);
     
-    // Let the context know if we are on an overview page
+    // This correctly updates the global context based on the local isDetailView state.
     setIsOverviewPage(!isDetailView);
 
     // Cleanup function to reset context on unmount
     return () => {
       setIsOverviewPage(false);
       setAddNewButtonText('Add New');
-      setIsDetailView(false); // Reset detail view on page change
     };
-  }, [selectedAsset, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
-
+  }, [selectedAsset, setAddNewButtonText, isDetailView, setIsOverviewPage]);
 
   const handleAddNote = () => {
     if (selectedAsset && newNote.trim()) {
@@ -73,22 +77,22 @@ export default function AssetsPage() {
     }
   };
 
-  // This function handles switching between items
+  // This function handles switching between items.
   const handleAssetSelection = (asset: Category) => {
     if (isDetailView && selectedAsset?.id !== asset.id) {
-        // If we are already in the detail view, just switch the selected asset
         setSelectedAsset(asset);
     } else {
-        // Otherwise, set the asset and ensure we're back in the overview mode
         setSelectedAsset(asset);
+        // Always reset to overview when a new item is selected from the sidebar.
         setIsDetailView(false);
     }
   }
 
   return (
+    // The className here correctly shrinks the grid when isDetailView is true.
     <div className={cn(
         "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
-        isDetailView && "md:grid-cols-[100px_1fr]" // This class shrinks the sidebar column
+        isDetailView && "md:grid-cols-[100px_1fr]"
       )}>
       <aside>
         <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Asset Categories</h2>
@@ -99,8 +103,8 @@ export default function AssetsPage() {
               variant="ghost"
               className={cn(
                 'justify-start gap-3 px-3',
-                selectedAsset?.id === asset.id && 'bg-accent text-accent-foreground',
-                isDetailView && 'justify-center' // Center icon when shrunk
+                selectedAsset?.id === asset.id && !isDetailView && 'bg-accent text-accent-foreground',
+                isDetailView && 'justify-center'
               )}
               onClick={() => handleAssetSelection(asset)}
             >
@@ -112,12 +116,13 @@ export default function AssetsPage() {
       </aside>
 
       <main>
+        {/* --- Conditional Rendering Logic --- */}
         {selectedAsset ? (
           isDetailView ? (
-            // If in detail view, show the detail component
+            // If in detail view, show the detail component.
             <AssetDetailView asset={selectedAsset} onBack={() => setIsDetailView(false)} />
           ) : (
-            // Otherwise, show the overview card with notes
+            // Otherwise, show the overview card with notes.
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -125,7 +130,8 @@ export default function AssetsPage() {
                     <selectedAsset.icon className="h-6 w-6" />
                     {selectedAsset.name}
                     </CardTitle>
-                    {/* The button to trigger the detail view */}
+                    {/* This is the "View Full Details" button. */}
+                    {/* Its onClick handler sets the local isDetailView state to true. */}
                     <Button onClick={() => setIsDetailView(true)}>View Full Details</Button>
                 </div>
                 <CardDescription>
@@ -147,7 +153,6 @@ export default function AssetsPage() {
                         />
                         <Button onClick={handleAddNote} disabled={!newNote.trim()}>Add Note</Button>
                       </div>
-
                       <div className="space-y-3">
                         <h4 className="font-medium text-sm">History</h4>
                         <div className="border rounded-lg p-3 min-h-[100px] space-y-2 bg-muted/50">
@@ -167,7 +172,6 @@ export default function AssetsPage() {
             </Card>
           )
         ) : (
-          // The placeholder to show when no item is selected
           <Card className="flex h-full items-center justify-center min-h-[400px]">
             <CardContent className="text-center text-muted-foreground">
               <Tractor className="mx-auto h-12 w-12 mb-4" />
