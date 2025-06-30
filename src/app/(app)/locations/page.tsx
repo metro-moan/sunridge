@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -112,55 +111,57 @@ export default function LocationsPage() {
 
       <main className="overflow-y-auto">
         {selectedLocation ? (
-          isDetailView ? (
-            <LocationDetailView location={selectedLocation} onBack={() => setIsDetailView(false)} />
-          ) : (
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle className="font-headline flex items-center gap-3">
-                    <selectedLocation.icon className="h-6 w-6" />
-                    {selectedLocation.name}
-                  </CardTitle>
-                  <Button onClick={() => setIsDetailView(true)}>View Full Details</Button>
-                </div>
-                <CardDescription>
-                  View details and notes for this location.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="font-semibold mb-2">Notes</h3>
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="new-note">Add a new note</Label>
-                        <Textarea
-                          id="new-note"
-                          placeholder="Type your note here..."
-                          value={newNote}
-                          onChange={(e) => setNewNote(e.target.value)}
-                        />
-                        <Button onClick={handleAddNote} disabled={!newNote.trim()}>Add Note</Button>
-                      </div>
-                      <div className="space-y-3">
-                        <h4 className="font-medium text-sm">History</h4>
-                        <div className="border rounded-lg p-3 min-h-[100px] space-y-2 bg-muted/50">
-                          {(notes[selectedLocation.id] || []).length > 0 ? (
-                            notes[selectedLocation.id].map((note, index) => (
-                              <p key={index} className="text-sm border-b pb-2 mb-2">{note}</p>
-                            ))
-                          ) : (
-                            <p className="text-sm text-muted-foreground">No notes yet for this location.</p>
-                          )}
+          <>
+            {isDetailView ? (
+              <LocationDetailView location={selectedLocation} onBack={() => setIsDetailView(false)} />
+            ) : (
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="font-headline flex items-center gap-3">
+                      <selectedLocation.icon className="h-6 w-6" />
+                      {selectedLocation.name}
+                    </CardTitle>
+                    <Button onClick={() => setIsDetailView(true)}>View Full Details</Button>
+                  </div>
+                  <CardDescription>
+                    View details and notes for this location.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-6">
+                    <div>
+                      <h3 className="font-semibold mb-2">Notes</h3>
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="new-note">Add a new note</Label>
+                          <Textarea
+                            id="new-note"
+                            placeholder="Type your note here..."
+                            value={newNote}
+                            onChange={(e) => setNewNote(e.target.value)}
+                          />
+                          <Button onClick={handleAddNote} disabled={!newNote.trim()}>Add Note</Button>
+                        </div>
+                        <div className="space-y-3">
+                          <h4 className="font-medium text-sm">History</h4>
+                          <div className="border rounded-lg p-3 min-h-[100px] space-y-2 bg-muted/50">
+                            {(notes[selectedLocation.id] || []).length > 0 ? (
+                              notes[selectedLocation.id].map((note, index) => (
+                                <p key={index} className="text-sm border-b pb-2 mb-2">{note}</p>
+                              ))
+                            ) : (
+                              <p className="text-sm text-muted-foreground">No notes yet for this location.</p>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          )
+                </CardContent>
+              </Card>
+            )}
+          </>
         ) : (
           <Card className="flex h-full items-center justify-center min-h-[400px]">
             <CardContent className="text-center text-muted-foreground">
