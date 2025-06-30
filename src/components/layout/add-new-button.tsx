@@ -16,6 +16,8 @@ export function AddNewButton() {
   const { addNewButtonText, isOverviewPage } = useAppContext();
   
   const handleClick = () => {
+    // This is a placeholder for the actual "Add New" functionality.
+    // In a real application, this would open a dialog or navigate to a creation page.
     console.log("Add New clicked with context:", addNewButtonText);
   };
 
@@ -33,7 +35,7 @@ export function AddNewButton() {
                         onClick={handleClick}
                         aria-label={addNewButtonText}
                         className={cn(
-                            "group/add-new flex h-12 shrink-0 items-center justify-start gap-2 rounded-lg bg-primary text-lg font-semibold text-primary-foreground hover:bg-primary/90",
+                            "group/add-new flex h-12 shrink-0 items-center justify-start gap-2 rounded-lg bg-primary/80 backdrop-blur-sm text-lg font-semibold text-primary-foreground hover:bg-primary/90",
                             isOverviewPage ? "w-48 px-4" : "w-12",
                             "transition-all duration-300 ease-in-out"
                         )}
@@ -50,7 +52,7 @@ export function AddNewButton() {
                         </span>
                     </Button>
                 </TooltipTrigger>
-                <TooltipContent side="right">
+                <TooltipContent side="right" className={cn(isOverviewPage && "hidden")}>
                     {addNewButtonText}
                 </TooltipContent>
             </Tooltip>
