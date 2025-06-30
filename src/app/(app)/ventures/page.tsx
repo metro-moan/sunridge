@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -52,14 +53,11 @@ export default function VenturesPage() {
     const newText = `Add New ${selectedVenture ? singularize(selectedVenture.name) : baseName}`;
     setAddNewButtonText(newText);
 
-    // The overlay button is active on overview pages, but not in the detail drill-down.
     setIsOverviewPage(!isDetailView);
 
-    // Cleanup function to reset on unmount
     return () => {
       setIsOverviewPage(false);
       setAddNewButtonText('Add New');
-      // Reset detail view as well upon leaving the page entirely
       setIsDetailView(false);
     };
   }, [selectedVenture, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);

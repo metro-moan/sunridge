@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -12,7 +13,6 @@ import { Tractor, ArrowLeft } from 'lucide-react';
 import { useAppContext } from '@/contexts/app-context';
 
 // A simple in-memory store for notes, keyed by asset id.
-// In a real app, this would come from a database.
 const assetNotes: Record<string, string[]> = {
   ast1: ['Oil change due next month.', 'Check tire pressure.'],
   ast2: ['Filter cleaned on 5th June.'],
@@ -48,19 +48,15 @@ export default function AssetsPage() {
   const [newNote, setNewNote] = useState('');
 
   useEffect(() => {
-    // Set the button text when the component mounts or selection changes
     const baseName = 'Asset';
     const newText = `Add New ${selectedAsset ? singularize(selectedAsset.name) : baseName}`;
     setAddNewButtonText(newText);
     
-    // The overlay button is active on overview pages, but not in the detail drill-down.
     setIsOverviewPage(!isDetailView);
 
-    // Cleanup function to reset on unmount
     return () => {
       setIsOverviewPage(false);
       setAddNewButtonText('Add New');
-      // Reset detail view as well upon leaving the page entirely
       setIsDetailView(false);
     };
   }, [selectedAsset, setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage]);
@@ -81,10 +77,9 @@ export default function AssetsPage() {
   const handleAssetSelection = (asset: Category) => {
     if (isDetailView && selectedAsset?.id !== asset.id) {
         setSelectedAsset(asset);
-        // The detail view will remain active, just for the new asset
     } else {
         setSelectedAsset(asset);
-        setIsDetailView(false); // Default to overview when selection changes from overview
+        setIsDetailView(false);
     }
   }
 
