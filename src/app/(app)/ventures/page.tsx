@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -49,7 +50,9 @@ export default function VenturesPage() {
     const baseName = 'Venture';
     const newText = `Add New ${selectedVenture ? singularize(selectedVenture.name) : baseName}`;
     setAddNewButtonText(newText);
-    setIsOverviewPage(!isDetailView);
+
+    // Keep the "Add New" button expanded in both overview and detail views
+    setIsOverviewPage(true);
 
     return () => {
       setIsOverviewPage(false);

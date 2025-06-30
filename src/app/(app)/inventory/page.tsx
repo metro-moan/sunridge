@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -49,7 +50,9 @@ export default function InventoryPage() {
     const baseName = 'Inventory Item';
     const newText = `Add New ${selectedInventory ? singularize(selectedInventory.name) : baseName}`;
     setAddNewButtonText(newText);
-    setIsOverviewPage(!isDetailView);
+    
+    // Keep the "Add New" button expanded in both overview and detail views
+    setIsOverviewPage(true);
 
     return () => {
       setIsOverviewPage(false);

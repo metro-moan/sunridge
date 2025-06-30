@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -51,7 +52,8 @@ export default function AssetsPage() {
     const newText = `Add New ${selectedAsset ? singularize(selectedAsset.name) : baseName}`;
     setAddNewButtonText(newText);
     
-    setIsOverviewPage(!isDetailView);
+    // Keep the "Add New" button expanded in both overview and detail views
+    setIsOverviewPage(true);
 
     // Cleanup function to reset context on unmount
     return () => {
