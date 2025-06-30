@@ -84,7 +84,7 @@ export default function VenturesPage() {
         "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out h-[calc(100vh-104px)]",
         isDetailView && "md:grid-cols-[100px_1fr]"
       )}>
-      <aside className="flex flex-col">
+      <aside className="flex flex-col overflow-hidden">
         <div className="flex-shrink-0">
           <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Venture Categories</h2>
         </div>
