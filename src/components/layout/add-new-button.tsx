@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Plus } from "lucide-react";
@@ -40,7 +41,7 @@ export function AddNewButton() {
                         <Plus className="h-5 w-5 shrink-0 transition-transform group-hover/add-new:rotate-90" />
                         <span
                             className={cn(
-                                "ml-2 whitespace-nowrap text-base font-medium",
+                                "ml-2 whitespace-nowrap text-base font-medium truncate",
                                 "transition-opacity duration-200 ease-in-out",
                                 isOverviewPage ? "opacity-100 delay-200" : "opacity-0"
                             )}
@@ -49,10 +50,7 @@ export function AddNewButton() {
                         </span>
                     </Button>
                 </TooltipTrigger>
-                <TooltipContent
-                    side="right"
-                    className={cn(isOverviewPage && "hidden")}
-                >
+                <TooltipContent side="right">
                     {addNewButtonText}
                 </TooltipContent>
             </Tooltip>

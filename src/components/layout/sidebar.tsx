@@ -36,13 +36,13 @@ const SidebarLink = ({ item }: { item: NavItem }) => {
           )}
         >
           <item.icon className="h-5 w-5 shrink-0" />
-          <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+          <span className="ml-4 hidden whitespace-nowrap group-hover:inline truncate">
             {item.label}
           </span>
           <span className="sr-only group-hover:hidden">{item.label}</span>
         </Link>
       </TooltipTrigger>
-      <TooltipContent side="right" className="group-hover:hidden">
+      <TooltipContent side="right">
         {item.label}
       </TooltipContent>
     </Tooltip>
@@ -60,13 +60,13 @@ const SidebarCollapsible = ({ item }: { item: NavItem }) => {
             <CollapsibleTrigger asChild>
                 <Button variant="ghost" className={cn("flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground group-hover:w-full group-hover:justify-start group-hover:pl-3 md:h-8 md:w-8 p-0", isActive && "bg-accent text-accent-foreground")}>
                     <item.icon className="h-5 w-5 shrink-0" />
-                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline">{item.label}</span>
+                    <span className="ml-4 hidden whitespace-nowrap group-hover:inline truncate">{item.label}</span>
                     <ChevronDown className="ml-auto mr-2 h-4 w-4 shrink-0 hidden group-hover:inline" />
                     <span className="sr-only group-hover:hidden">{item.label}</span>
                 </Button>
             </CollapsibleTrigger>
         </TooltipTrigger>
-        <TooltipContent side="right" className="group-hover:hidden">{item.label}</TooltipContent>
+        <TooltipContent side="right">{item.label}</TooltipContent>
       </Tooltip>
       <CollapsibleContent className="hidden group-hover:block pl-8 pt-1 space-y-1">
         {item.subItems?.map(subItem => <SidebarLink key={subItem.label} item={subItem}/>)}
@@ -104,13 +104,13 @@ export function Sidebar() {
                 )}
               >
                 <Trash2 className="h-5 w-5 shrink-0" />
-                <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+                <span className="ml-4 hidden whitespace-nowrap group-hover:inline truncate">
                     Trash
                 </span>
                 <span className="sr-only group-hover:hidden">Trash</span>
               </Link>
             </TooltipTrigger>
-            <TooltipContent side="right" className="group-hover:hidden">
+            <TooltipContent side="right">
               Trash
             </TooltipContent>
           </Tooltip>
@@ -125,13 +125,13 @@ export function Sidebar() {
                 )}
               >
                 <Settings className="h-5 w-5 shrink-0" />
-                <span className="ml-4 hidden whitespace-nowrap group-hover:inline">
+                <span className="ml-4 hidden whitespace-nowrap group-hover:inline truncate">
                     Settings
                 </span>
                 <span className="sr-only group-hover:hidden">Settings</span>
               </Link>
             </TooltipTrigger>
-            <TooltipContent side="right" className="group-hover:hidden">
+            <TooltipContent side="right">
               Settings
             </TooltipContent>
           </Tooltip>
