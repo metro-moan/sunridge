@@ -4,65 +4,68 @@
 
 @layer base {
   :root {
-    --background: 33 27% 96%;
-    --foreground: 0 0% 18%;
+    /* --- COOL & CRISP MODERN PALETTE (LIGHT MODE) - ENHANCED VISIBILITY --- */
+    --background: 210 5% 97%;  /* Very subtle, cool white (remains same) */
+    --foreground: 0 0% 5%;    /* Pure black for crisp text */
 
-    --card: 38 14% 90%;
-    --card-foreground: 0 0% 18%;
+    /* Containers and Neutrals - Made slightly darker than background for clearer visibility */
+    --card: 210 5% 90%;        /* Distinctly darker cool gray for cards */
+    --card-foreground: 0 0% 5%;
 
-    --popover: 38 14% 90%;
-    --popover-foreground: 0 0% 18%;
+    --popover: 210 5% 90%;     /* Distinctly darker cool gray for popovers */
+    --popover-foreground: 0 0% 5%;
 
-    --primary: 102 20% 35%;
+    --primary: 190 60% 25%;    /* Deep Teal/Petrol Blue */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 17% 93%;
-    --secondary-foreground: 0 0% 18%;
+    --secondary: 210 5% 90%;   /* Distinctly darker cool gray for secondary elements */
+    --secondary-foreground: 0 0% 5%;
 
-    --muted: 38 17% 93%;
-    --muted-foreground: 0 0% 42%;
+    --muted: 210 5% 90%;       /* Distinctly darker cool gray for muted backgrounds */
+    --muted-foreground: 220 5% 50%;
 
-    --accent: 30 39% 47%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 240 10% 70%;
+    --accent-foreground: 0 0% 5%;
 
-    --destructive: 0 50% 52%;
+    --destructive: 350 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 38 17% 93%;
-    --input: 38 17% 93%;
-    --ring: 102 20% 35%;
-
+    --border: 210 5% 90%;      /* Harmonized cool gray border */
+    --input: 210 5% 90%;       /* Harmonized cool gray input */
+    --ring: 190 60% 25%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 25 10% 11%;
-    --foreground: 30 16% 92%;
+    /* --- COOL & CRISP MODERN PALETTE (DARK MODE) - ENHANCED VISIBILITY --- */
+    --background: 220 15% 10%; /* Deep, cool charcoal/navy (remains same) */
+    --foreground: 0 0% 98%;
 
-    --card: 28 9% 20%;
-    --card-foreground: 30 16% 92%;
+    /* Containers and Neutrals - Made distinctly lighter than background for clearer visibility */
+    --card: 220 10% 22%;       /* Distinctly lighter cool dark gray for cards */
+    --card-foreground: 0 0% 98%;
 
-    --popover: 28 9% 20%;
-    --popover-foreground: 30 16% 92%;
+    --popover: 220 10% 22%;    /* Distinctly lighter cool dark gray for popovers */
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 99 45% 70%;
-    --primary-foreground: 25 10% 11%;
+    --primary: 190 50% 50%;
+    --primary-foreground: 220 15% 10%;
 
-    --secondary: 29 7% 15%;
-    --secondary-foreground: 30 16% 92%;
+    --secondary: 220 10% 22%;  /* Distinctly lighter cool dark gray for secondary elements */
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 29 7% 15%;
-    --muted-foreground: 35 10% 60%;
+    --muted: 220 10% 22%;      /* Distinctly lighter cool dark gray for muted backgrounds */
+    --muted-foreground: 220 8% 70%;
 
-    --accent: 34 43% 71%;
-    --accent-foreground: 25 10% 11%;
+    --accent: 240 10% 30%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 10 71% 63%;
-    --destructive-foreground: 25 10% 11%;
+    --destructive: 350 70% 50%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 29 7% 15%;
-    --input: 29 7% 15%;
-    --ring: 99 45% 70%;
+    --border: 220 10% 22%;     /* Harmonized cool dark gray border */
+    --input: 220 10% 22%;      /* Harmonized cool dark gray input */
+    --ring: 190 50% 50%;
   }
 }
 
