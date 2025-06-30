@@ -12,12 +12,7 @@ import { cn, singularize } from '@/lib/utils';
 import { MapPin, ArrowLeft } from 'lucide-react';
 import { useAppContext } from '@/contexts/app-context';
 
-// A simple in-memory store for notes, keyed by location id.
-const locationNotes: Record<string, string[]> = {
-  loc1: ['First inspection completed.', 'Check for drainage issues after rain.'],
-  loc2: ['New milking machines installed.'],
-};
-
+// This is the "dedicated page" view.
 function LocationDetailView({ location, onBack }: { location: Category; onBack: () => void }) {
   return (
     <Card>
@@ -41,12 +36,14 @@ function LocationDetailView({ location, onBack }: { location: Category; onBack: 
   );
 }
 
+// This is the main page component.
 export default function LocationsPage() {
   const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
   const [selectedLocation, setSelectedLocation] = useState<Category | null>(null);
-  const [notes, setNotes] = useState<Record<string, string[]>>(locationNotes);
+  const [notes, setNotes] = useState<Record<string, string[]>>({}); // A simple in-memory store for notes
   const [newNote, setNewNote] = useState('');
 
+  // Update context based on selection and view state
   useEffect(() => {
     const baseName = 'Location';
     const newText = `Add New ${selectedLocation ? singularize(selectedLocation.name) : baseName}`;
@@ -73,6 +70,7 @@ export default function LocationsPage() {
     }
   };
 
+  // This function handles switching between items
   const handleLocationSelection = (location: Category) => {
     if (isDetailView && selectedLocation?.id !== location.id) {
         setSelectedLocation(location);
@@ -85,7 +83,7 @@ export default function LocationsPage() {
   return (
     <div className={cn(
         "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
-        isDetailView && "md:grid-cols-[100px_1fr]"
+        isDetailView && "md:grid-cols-[100px_1fr]" // This class shrinks the sidebar column
       )}>
       <aside>
         <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Locations</h2>
@@ -97,7 +95,7 @@ export default function LocationsPage() {
               className={cn(
                 'justify-start gap-3 px-3',
                 selectedLocation?.id === location.id && 'bg-accent text-accent-foreground',
-                isDetailView && 'justify-center'
+                isDetailView && 'justify-center' // Center icon when shrunk
               )}
               onClick={() => handleLocationSelection(location)}
             >
@@ -111,8 +109,10 @@ export default function LocationsPage() {
       <main>
         {selectedLocation ? (
           isDetailView ? (
+            // If in detail view, show the detail component
             <LocationDetailView location={selectedLocation} onBack={() => setIsDetailView(false)} />
           ) : (
+            // Otherwise, show the overview card with notes
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -161,6 +161,7 @@ export default function LocationsPage() {
             </Card>
           )
         ) : (
+          // The placeholder to show when no item is selected
           <Card className="flex h-full items-center justify-center min-h-[400px]">
             <CardContent className="text-center text-muted-foreground">
               <MapPin className="mx-auto h-12 w-12 mb-4" />

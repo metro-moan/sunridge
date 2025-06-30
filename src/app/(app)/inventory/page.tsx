@@ -12,12 +12,7 @@ import { cn, singularize } from '@/lib/utils';
 import { Package, ArrowLeft } from 'lucide-react';
 import { useAppContext } from '@/contexts/app-context';
 
-// A simple in-memory store for notes, keyed by inventory id.
-const inventoryNotes: Record<string, string[]> = {
-  inv1: ['Restocked on 10th July.', 'Check stock levels by end of week.'],
-  inv2: ['New supplier quote received.'],
-};
-
+// This is the "dedicated page" view.
 function InventoryDetailView({ item, onBack }: { item: Category; onBack: () => void }) {
   return (
     <Card>
@@ -41,12 +36,14 @@ function InventoryDetailView({ item, onBack }: { item: Category; onBack: () => v
   );
 }
 
+// This is the main page component.
 export default function InventoryPage() {
   const { setAddNewButtonText, isDetailView, setIsDetailView, setIsOverviewPage } = useAppContext();
   const [selectedInventory, setSelectedInventory] = useState<Category | null>(null);
-  const [notes, setNotes] = useState<Record<string, string[]>>(inventoryNotes);
+  const [notes, setNotes] = useState<Record<string, string[]>>({}); // A simple in-memory store for notes
   const [newNote, setNewNote] = useState('');
 
+  // Update context based on selection and view state
   useEffect(() => {
     const baseName = 'Inventory Item';
     const newText = `Add New ${selectedInventory ? singularize(selectedInventory.name) : baseName}`;
@@ -73,6 +70,7 @@ export default function InventoryPage() {
     }
   };
   
+  // This function handles switching between items
   const handleInventorySelection = (item: Category) => {
     if (isDetailView && selectedInventory?.id !== item.id) {
         setSelectedInventory(item);
@@ -85,7 +83,7 @@ export default function InventoryPage() {
   return (
     <div className={cn(
         "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
-        isDetailView && "md:grid-cols-[100px_1fr]"
+        isDetailView && "md:grid-cols-[100px_1fr]" // This class shrinks the sidebar column
       )}>
       <aside>
         <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Inventory Categories</h2>
@@ -97,7 +95,7 @@ export default function InventoryPage() {
               className={cn(
                 'justify-start gap-3 px-3',
                 selectedInventory?.id === item.id && 'bg-accent text-accent-foreground',
-                isDetailView && 'justify-center'
+                isDetailView && 'justify-center' // Center icon when shrunk
               )}
               onClick={() => handleInventorySelection(item)}
             >
@@ -111,8 +109,10 @@ export default function InventoryPage() {
       <main>
         {selectedInventory ? (
           isDetailView ? (
+            // If in detail view, show the detail component
             <InventoryDetailView item={selectedInventory} onBack={() => setIsDetailView(false)} />
           ) : (
+            // Otherwise, show the overview card with notes
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -161,6 +161,7 @@ export default function InventoryPage() {
             </Card>
           )
         ) : (
+          // The placeholder to show when no item is selected
           <Card className="flex h-full items-center justify-center min-h-[400px]">
             <CardContent className="text-center text-muted-foreground">
               <Package className="mx-auto h-12 w-12 mb-4" />
