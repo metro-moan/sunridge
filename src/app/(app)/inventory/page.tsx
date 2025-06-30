@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { cn, singularize } from '@/lib/utils';
 import { Package, ArrowLeft } from 'lucide-react';
 import { useAppContext } from '@/contexts/app-context';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 // This is the "dedicated page" view.
 function InventoryDetailView({ item, onBack }: { item: Category; onBack: () => void }) {
@@ -81,31 +82,35 @@ export default function InventoryPage() {
 
   return (
     <div className={cn(
-        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out",
+        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out h-[calc(100vh-104px)]",
         isDetailView && "md:grid-cols-[100px_1fr]"
       )}>
-      <aside>
-        <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Inventory Categories</h2>
-        <div className="flex flex-col gap-1">
-          {mockCategories.Inventory.map((item) => (
-            <Button
-              key={item.id}
-              variant="ghost"
-              className={cn(
-                'justify-start gap-3 px-3',
-                selectedInventory?.id === item.id && !isDetailView && 'bg-accent text-accent-foreground',
-                isDetailView && 'justify-center'
-              )}
-              onClick={() => handleInventorySelection(item)}
-            >
-              <item.icon className="h-5 w-5 text-muted-foreground" />
-              <span className={cn(isDetailView && "sr-only")}>{item.name}</span>
-            </Button>
-          ))}
+      <aside className="flex flex-col">
+        <div className="flex-shrink-0">
+          <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isDetailView && "sr-only")}>All Inventory Categories</h2>
         </div>
+        <ScrollArea className="flex-1">
+          <div className="flex flex-col gap-1 pr-4">
+            {mockCategories.Inventory.map((item) => (
+              <Button
+                key={item.id}
+                variant="ghost"
+                className={cn(
+                  'justify-start gap-3 px-3 w-full',
+                  selectedInventory?.id === item.id && !isDetailView && 'bg-accent text-accent-foreground',
+                  isDetailView && 'justify-center'
+                )}
+                onClick={() => handleInventorySelection(item)}
+              >
+                <item.icon className="h-5 w-5 text-muted-foreground" />
+                <span className={cn("truncate", isDetailView && "sr-only")}>{item.name}</span>
+              </Button>
+            ))}
+          </div>
+        </ScrollArea>
       </aside>
 
-      <main>
+      <main className="overflow-y-auto">
         {selectedInventory ? (
           isDetailView ? (
             <InventoryDetailView item={selectedInventory} onBack={() => setIsDetailView(false)} />
