@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { Users, ShieldCheck, UsersRound, Truck } from 'lucide-react';
+import { Users, UsersRound, Truck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 type PeopleNavItem = {
@@ -16,7 +16,6 @@ type PeopleNavItem = {
 
 const peopleNavItems: PeopleNavItem[] = [
   { href: '/people/team', label: 'Team Members', icon: Users },
-  { href: '/people/roles', label: 'Roles & Permissions', icon: ShieldCheck },
   { href: '/people/customers', label: 'Customers', icon: UsersRound },
   { href: '/people/suppliers', label: 'Suppliers', icon: Truck },
 ];

@@ -4,9 +4,9 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { User, Shield, Users, Bell, Puzzle, LayoutGrid } from 'lucide-react';
+import { User, Shield, Users, Bell, Puzzle, LayoutGrid, ShieldCheck } from 'lucide-react';
 
-type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | 'categoryManagement' | null;
+type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'roles' | 'notifications' | 'integrations' | 'categoryManagement' | null;
 
 interface SettingsSidebarProps {
   activeComponent: SettingsComponent;
@@ -16,6 +16,7 @@ const navItems = [
   { id: 'profile', label: 'Profile', icon: User },
   { id: 'security', label: 'Security', icon: Shield },
   { id: 'userManagement', label: 'User Management', icon: Users },
+  { id: 'roles', label: 'Roles & Permissions', icon: ShieldCheck },
   { id: 'categoryManagement', label: 'Category Management', icon: LayoutGrid },
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'integrations', label: 'Integrations', icon: Puzzle },

@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -18,7 +19,7 @@ export default function UserManagementSettings() {
         <div>
             <CardTitle>User Management</CardTitle>
             <CardDescription>
-            Manage your team members and their roles.
+            Invite new users, assign roles, and manage system access.
             </CardDescription>
         </div>
         <Button>

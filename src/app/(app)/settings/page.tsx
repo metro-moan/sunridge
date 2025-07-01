@@ -7,12 +7,13 @@ import { SettingsSidebar } from '@/components/settings/settings-sidebar';
 import ProfileSettings from '@/components/settings/profile-settings';
 import SecuritySettings from '@/components/settings/security-settings';
 import UserManagementSettings from '@/components/settings/user-management-settings';
+import RolesSettings from '@/components/settings/roles-settings';
 import NotificationsSettings from '@/components/settings/notifications-settings';
 import IntegrationsSettings from '@/components/settings/integrations-settings';
 import SettingsPlaceholder from '@/components/settings/placeholder';
 import CategoryManagementSettings from '@/components/settings/category-management-settings';
 
-type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | 'categoryManagement' | null;
+type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'roles' | 'notifications' | 'integrations' | 'categoryManagement' | null;
 
 function SettingsPageContent() {
   const searchParams = useSearchParams();
@@ -32,6 +33,8 @@ function SettingsPageContent() {
         return <SecuritySettings />;
       case 'userManagement':
         return <UserManagementSettings />;
+      case 'roles':
+        return <RolesSettings />;
       case 'notifications':
         return <NotificationsSettings />;
       case 'integrations':
