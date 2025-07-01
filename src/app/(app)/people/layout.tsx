@@ -7,17 +7,20 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Users, UsersRound, Truck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 type PeopleNavItem = {
   href: string;
   label: string;
   icon: LucideIcon;
+  count: number;
 };
 
+// In a real application, these counts would come from a data source.
 const peopleNavItems: PeopleNavItem[] = [
-  { href: '/people/team', label: 'Personnel', icon: Users },
-  { href: '/people/customers', label: 'Customers', icon: UsersRound },
-  { href: '/people/suppliers', label: 'Suppliers', icon: Truck },
+  { href: '/people/team', label: 'Personnel', icon: Users, count: 4 },
+  { href: '/people/customers', label: 'Customers', icon: UsersRound, count: 3 },
+  { href: '/people/suppliers', label: 'Suppliers', icon: Truck, count: 3 },
 ];
 
 export default function PeopleLayout({
@@ -45,6 +48,12 @@ export default function PeopleLayout({
               >
                 <item.icon className="mr-3 h-5 w-5" />
                 {item.label}
+                <Badge
+                  variant={pathname === item.href ? 'default' : 'secondary'}
+                  className="ml-auto"
+                >
+                  {item.count}
+                </Badge>
               </Button>
             </Link>
           ))}
