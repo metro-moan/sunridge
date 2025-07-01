@@ -31,7 +31,7 @@ const formSchema = z.object({
   currentQuantity: z.coerce.number().default(0),
   reorderLevel: z.coerce.number().optional(),
   lastPurchasePrice: z.coerce.number().optional(),
-  lastPurchaseDate: z.string().optional(), // Using string for date input
+  lastPurchaseDate: z.string().optional(),
 });
 
 export type AddItemFormValues = z.infer<typeof formSchema>;
@@ -41,22 +41,27 @@ interface AddItemDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const defaultFormValues: AddItemFormValues = {
+  itemName: '',
+  unitOfMeasure: '',
+  category: '',
+  currentQuantity: 0,
+  reorderLevel: undefined,
+  lastPurchasePrice: undefined,
+  lastPurchaseDate: '',
+};
+
 export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
   const form = useForm<AddItemFormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      itemName: '',
-      unitOfMeasure: '',
-      category: '',
-      currentQuantity: 0,
-    },
+    defaultValues: defaultFormValues,
   });
 
   function onSubmit(values: AddItemFormValues) {
     // In a real app, this would trigger a Firestore save operation.
     console.log('New Inventory Item Submitted:', values);
     onOpenChange(false); // Close the dialog on successful submission
-    form.reset(); // Reset form for next time
+    form.reset(defaultFormValues); // Reset form for next time
   }
 
   return (
@@ -132,7 +137,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
                         <FormItem>
                         <FormLabel>Reorder Level</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="Optional" {...field} />
+                            <Input type="number" placeholder="Optional" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -147,7 +152,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
                         <FormItem>
                         <FormLabel>Purchase Price</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="Optional" {...field} />
+                            <Input type="number" placeholder="Optional" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -160,7 +165,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
                         <FormItem>
                         <FormLabel>Purchase Date</FormLabel>
                         <FormControl>
-                            <Input type="date" {...field} />
+                            <Input type="date" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>

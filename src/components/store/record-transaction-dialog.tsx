@@ -32,8 +32,8 @@ import { cn } from '@/lib/utils';
 // Some fields are optional in the form and will be set programmatically (e.g., recordedById)
 const formSchema = z.object({
   timestamp: z.string().min(1, "Timestamp is required."),
-  transactionType: z.string({ required_error: "Transaction type is required." }),
-  linkedItemId: z.string({ required_error: "Item is required." }),
+  transactionType: z.string({ required_error: "Transaction type is required." }).min(1, "Transaction type is required."),
+  linkedItemId: z.string({ required_error: "Item is required." }).min(1, "Item is required."),
   quantity: z.coerce.number().min(0.01, "Quantity must be greater than 0."),
   recipientPersonnelId: z.string().optional(),
   costCenterId: z.string().optional(),
@@ -71,14 +71,21 @@ const transactionTypes = [
 ];
 const deductionStatuses = ["Pending", "Invoiced to Payroll", "Deducted", "Cancelled"];
 
+const defaultFormValues: Partial<RecordTransactionFormValues> = {
+    timestamp: new Date().toISOString().slice(0, 16),
+    transactionType: '',
+    linkedItemId: '',
+    quantity: undefined,
+    recipientPersonnelId: '',
+    costCenterId: '',
+    isCreditTransaction: false,
+    deductionStatus: '',
+};
 
 export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactionDialogProps) {
   const form = useForm<RecordTransactionFormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      timestamp: new Date().toISOString().slice(0, 16),
-      isCreditTransaction: false,
-    },
+    defaultValues: defaultFormValues,
   });
 
   const transactionType = form.watch('transactionType');
@@ -103,10 +110,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
     // In a real app, this would trigger a Firestore save operation.
     console.log('New Transaction Submitted:', values);
     onOpenChange(false); // Close the dialog on successful submission
-    form.reset({
-        timestamp: new Date().toISOString().slice(0, 16),
-        isCreditTransaction: false,
-    });
+    form.reset(defaultFormValues);
   }
 
   return (
@@ -140,7 +144,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Transaction Type</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value ?? ''}>
                     <FormControl>
                       <SelectTrigger><SelectValue placeholder="Select a transaction type..." /></SelectTrigger>
                     </FormControl>
@@ -160,7 +164,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
                 render={({ field }) => (
                     <FormItem>
                     <FormLabel>Item</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value ?? ''}>
                         <FormControl><SelectTrigger><SelectValue placeholder="Select an item..." /></SelectTrigger></FormControl>
                         <SelectContent>
                         {mockItems.map(item => <SelectItem key={item.id} value={item.id}>{item.name}</SelectItem>)}
@@ -177,7 +181,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
                         <FormItem>
                         <FormLabel>Quantity</FormLabel>
                         <FormControl>
-                            <Input type="number" placeholder="0.00" {...field} />
+                            <Input type="number" placeholder="0.00" {...field} value={field.value ?? ''} />
                         </FormControl>
                         <FormMessage />
                         </FormItem>
@@ -193,7 +197,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
                     render={({ field }) => (
                         <FormItem>
                         <FormLabel>Recipient</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value ?? ''}>
                             <FormControl><SelectTrigger><SelectValue placeholder="Select personnel..." /></SelectTrigger></FormControl>
                             <SelectContent>
                             {mockPersonnel.map(p => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}
@@ -212,7 +216,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
                     render={({ field }) => (
                         <FormItem>
                         <FormLabel>Cost Center</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} value={field.value ?? ''}>
                             <FormControl><SelectTrigger><SelectValue placeholder="Select a cost center..." /></SelectTrigger></FormControl>
                             <SelectContent>
                             {mockCostCenters.map(cc => <SelectItem key={cc.id} value={cc.id}>{cc.name}</SelectItem>)}
@@ -248,7 +252,7 @@ export function RecordTransactionDialog({ open, onOpenChange }: RecordTransactio
                     render={({ field }) => (
                         <FormItem>
                         <FormLabel>Deduction Status</FormLabel>
-                         <Select onValueChange={field.onChange} defaultValue={field.value}>
+                         <Select onValueChange={field.onChange} value={field.value ?? ''}>
                             <FormControl><SelectTrigger><SelectValue placeholder="Select a status..." /></SelectTrigger></FormControl>
                             <SelectContent>
                             {deductionStatuses.map(status => <SelectItem key={status} value={status}>{status}</SelectItem>)}
