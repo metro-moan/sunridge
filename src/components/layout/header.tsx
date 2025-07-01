@@ -160,14 +160,14 @@ export function Header() {
             <Tooltip>
                 <TooltipTrigger asChild>
                     <Button asChild variant="ghost" size="icon" className="shrink-0">
-                        <Link href="/operational-periods">
+                        <Link href="/system-definitions">
                             <Clock className="h-5 w-5" />
-                            <span className="sr-only">Operational Periods</span>
+                            <span className="sr-only">System Definitions</span>
                         </Link>
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent>
-                    <p>Operational Periods</p>
+                    <p>System Definitions</p>
                 </TooltipContent>
             </Tooltip>
         </TooltipProvider>

@@ -27,6 +27,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 // Schema for a single inventory item
 const itemSchema = z.object({
@@ -51,7 +52,7 @@ interface AddItemDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const defaultItemValues = {
+const defaultItemValues: z.infer<typeof itemSchema> = {
   itemName: '',
   unitOfMeasure: '',
   category: '',
@@ -170,9 +171,19 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>Unit of Measure</FormLabel>
-                          <FormControl>
-                            <Input placeholder="e.g., kg, L, Each" {...field} />
-                          </FormControl>
+                            <Select onValueChange={field.onChange} value={field.value ?? ''}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Select a unit" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                <SelectItem value="kg">kg</SelectItem>
+                                <SelectItem value="Liters">Liters</SelectItem>
+                                <SelectItem value="Units">Units</SelectItem>
+                                <SelectItem value="Loaves">Loaves</SelectItem>
+                                </SelectContent>
+                            </Select>
                           <FormMessage />
                         </FormItem>
                       )}

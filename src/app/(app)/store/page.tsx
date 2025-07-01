@@ -364,7 +364,7 @@ export default function StorePage() {
                             </SelectContent>
                         </Select>
                     </div>
-                     <Link href="/operational-periods" passHref>
+                     <Link href="/system-definitions" passHref>
                         <Button variant="outline">
                             <History className="mr-2 h-4 w-4" />
                             Manage Periods / Rollover
