@@ -70,81 +70,78 @@ const costCenters = [
 // --- Sub-components for Each Tab ---
 
 const StoreDashboard = ({ onRecordTransaction, onAddItem, onViewTransactions }: { onRecordTransaction: () => void; onAddItem: () => void; onViewTransactions: () => void; }) => (
-    <Card>
-        <CardHeader>
-            <CardTitle>Store Overview</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card>
-                    <CardHeader>
-                        <CardDescription>Total Unique Items</CardDescription>
-                        <CardTitle className="text-3xl">{dashboardMetrics.totalUniqueItems}</CardTitle>
-                    </CardHeader>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardDescription>Items Below Reorder Level</CardDescription>
-                        <CardTitle className="text-3xl text-destructive">{dashboardMetrics.itemsBelowReorder}</CardTitle>
-                    </CardHeader>
-                </Card>
-                <Card>
-                    <CardHeader>
-                        <CardDescription>Today's Transactions</CardDescription>
-                        <CardTitle className="text-3xl text-primary">{dashboardMetrics.todaysTransactions}</CardTitle>
-                    </CardHeader>
-                </Card>
+    <div className="space-y-8">
+        <h4 className="text-xl font-semibold text-foreground">Store Overview</h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card>
+                <CardHeader>
+                    <CardDescription>Total Unique Items</CardDescription>
+                    <CardTitle className="text-3xl">{dashboardMetrics.totalUniqueItems}</CardTitle>
+                </CardHeader>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardDescription>Items Below Reorder Level</CardDescription>
+                    <CardTitle className="text-3xl text-destructive">{dashboardMetrics.itemsBelowReorder}</CardTitle>
+                </CardHeader>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardDescription>Today's Transactions</CardDescription>
+                    <CardTitle className="text-3xl text-primary">{dashboardMetrics.todaysTransactions}</CardTitle>
+                </CardHeader>
+            </Card>
+        </div>
+        <div>
+            <h5 className="text-lg font-semibold text-foreground mb-3">Quick Actions</h5>
+            <div className="flex flex-wrap gap-4">
+                <Button onClick={onRecordTransaction}>Record New Issue</Button>
+                <Button variant="secondary" onClick={onAddItem}>Add New Item</Button>
+                <Button variant="outline" onClick={onViewTransactions}>View All Transactions</Button>
             </div>
-            <div>
-                <h5 className="text-lg font-semibold text-foreground mb-3">Quick Actions</h5>
-                <div className="flex flex-wrap gap-4">
-                    <Button onClick={onRecordTransaction}>Record New Issue</Button>
-                    <Button variant="secondary" onClick={onAddItem}>Add New Item</Button>
-                    <Button variant="outline" onClick={onViewTransactions}>View All Transactions</Button>
-                </div>
+        </div>
+        <div className="mt-8 pt-6 border-t border-border">
+            <h5 className="text-lg font-semibold text-foreground mb-3">Related Reports</h5>
+            <p className="text-muted-foreground text-sm mb-4">
+                Quickly access detailed reports generated from store data in the Reports Hub.
+            </p>
+            <div className="flex flex-col items-start gap-2">
+                <Link href="/reports?report=cost-center-summary" passHref>
+                    <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Cost Center Reports (Canteen, Creche, OVF)
+                    </Button>
+                </Link>
+                <Link href="/reports?report=payroll-deductions" passHref>
+                    <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Worker Payroll Deductions Report
+                    </Button>
+                </Link>
+                 <Link href="/reports?report=free-rations-tracking" passHref>
+                    <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Free Rations Tracking Report
+                    </Button>
+                </Link>
             </div>
-            <div className="mt-8 pt-6 border-t border-border">
-                <h5 className="text-lg font-semibold text-foreground mb-3">Related Reports</h5>
-                <p className="text-muted-foreground text-sm mb-4">
-                    Quickly access detailed reports generated from store data in the Reports Hub.
-                </p>
-                <div className="flex flex-col items-start gap-2">
-                    <Link href="/reports?report=cost-center-summary" passHref>
-                        <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
-                            <FileText className="mr-2 h-4 w-4" />
-                            Cost Center Reports (Canteen, Creche, OVF)
-                        </Button>
-                    </Link>
-                    <Link href="/reports?report=payroll-deductions" passHref>
-                        <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
-                            <FileText className="mr-2 h-4 w-4" />
-                            Worker Payroll Deductions Report
-                        </Button>
-                    </Link>
-                     <Link href="/reports?report=free-rations-tracking" passHref>
-                        <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
-                            <FileText className="mr-2 h-4 w-4" />
-                            Free Rations Tracking Report
-                        </Button>
-                    </Link>
-                </div>
-            </div>
-        </CardContent>
-    </Card>
+        </div>
+    </div>
 );
 
 const InventoryMasterView = ({ onAddItem }: { onAddItem: () => void; }) => (
-    <Card>
-        <CardHeader>
-            <div className="flex justify-between items-center">
-                <CardTitle>Inventory Master List</CardTitle>
-                <Button onClick={onAddItem}>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add New Item
-                </Button>
+    <div>
+        <div className="flex justify-between items-center mb-6">
+            <div>
+                <h4 className="text-xl font-semibold text-foreground">Inventory Master List</h4>
+                <p className="text-muted-foreground text-sm mt-1">Manage all items available in the store.</p>
             </div>
-        </CardHeader>
-        <CardContent>
+            <Button onClick={onAddItem}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add New Item
+            </Button>
+        </div>
+        <div className="border rounded-lg overflow-hidden">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -174,22 +171,23 @@ const InventoryMasterView = ({ onAddItem }: { onAddItem: () => void; }) => (
                     ))}
                 </TableBody>
             </Table>
-        </CardContent>
-    </Card>
+        </div>
+    </div>
 );
 
 const StockTransactionsView = ({ onRecordTransaction }: { onRecordTransaction: () => void; }) => (
-    <Card>
-        <CardHeader>
-            <div className="flex justify-between items-center">
-                <CardTitle>Stock Transactions Log</CardTitle>
-                <Button onClick={onRecordTransaction}>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Record New Transaction
-                </Button>
+    <div>
+        <div className="flex justify-between items-center mb-6">
+            <div>
+                <h4 className="text-xl font-semibold text-foreground">Stock Transactions Log</h4>
+                <p className="text-muted-foreground text-sm mt-1">A complete history of all inventory movements.</p>
             </div>
-        </CardHeader>
-        <CardContent>
+            <Button onClick={onRecordTransaction}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Record New Transaction
+            </Button>
+        </div>
+        <div className="border rounded-lg overflow-hidden">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -216,25 +214,25 @@ const StockTransactionsView = ({ onRecordTransaction }: { onRecordTransaction: (
                     ))}
                 </TableBody>
             </Table>
-            <div className="flex justify-end mt-4">
-                 <Link href="/reports?report=comprehensive-transaction-log" passHref>
-                    <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
-                        View Comprehensive Transaction Reports
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                </Link>
-            </div>
-        </CardContent>
-    </Card>
+        </div>
+        <div className="flex justify-end mt-4">
+             <Link href="/reports?report=comprehensive-transaction-log" passHref>
+                <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
+                    View Comprehensive Transaction Reports
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </Link>
+        </div>
+    </div>
 );
 
 const WorkerCreditView = () => (
-    <Card>
-        <CardHeader>
-            <CardTitle>Worker Credit Purchases</CardTitle>
-            <CardDescription>View and manage items issued to workers on credit.</CardDescription>
-        </CardHeader>
-        <CardContent>
+    <div>
+        <div className='mb-6'>
+            <h4 className="text-xl font-semibold text-foreground">Worker Credit Purchases</h4>
+            <p className="text-muted-foreground text-sm mt-1">View and manage items issued to workers on credit.</p>
+        </div>
+        <div className="border rounded-lg overflow-hidden">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -269,30 +267,31 @@ const WorkerCreditView = () => (
                     ))}
                 </TableBody>
             </Table>
-            <div className="flex justify-end mt-4">
-                 <Link href="/reports?report=payroll-deductions" passHref>
-                    <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
-                        Generate Worker Payroll Deductions Report
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                </Link>
-            </div>
-        </CardContent>
-    </Card>
+        </div>
+        <div className="flex justify-end mt-4">
+             <Link href="/reports?report=payroll-deductions" passHref>
+                <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
+                    Generate Worker Payroll Deductions Report
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </Link>
+        </div>
+    </div>
 );
 
 const CostCentersView = () => (
-    <Card>
-        <CardHeader>
-            <div className="flex justify-between items-center">
-                <CardTitle>Manage Cost Centers</CardTitle>
-                <Button onClick={() => alert('Action: Open form to add a new Cost Center')}>
-                    <PlusCircle className="mr-2 h-4 w-4" />
-                    Add New Cost Center
-                </Button>
+    <div>
+        <div className="flex justify-between items-center mb-6">
+            <div>
+                <h4 className="text-xl font-semibold text-foreground">Manage Cost Centers</h4>
+                <p className="text-muted-foreground text-sm mt-1">Define internal units for expense allocation.</p>
             </div>
-        </CardHeader>
-        <CardContent>
+            <Button onClick={() => alert('Action: Open form to add a new Cost Center')}>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add New Cost Center
+            </Button>
+        </div>
+        <div className="border rounded-lg overflow-hidden">
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -314,16 +313,16 @@ const CostCentersView = () => (
                     ))}
                 </TableBody>
             </Table>
-            <div className="flex justify-end mt-4">
-                 <Link href="/reports?report=cost-center-distribution" passHref>
-                    <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
-                        View Cost Center Distribution Reports
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                </Link>
-            </div>
-        </CardContent>
-    </Card>
+        </div>
+        <div className="flex justify-end mt-4">
+             <Link href="/reports?report=cost-center-distribution" passHref>
+                <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
+                    View Cost Center Distribution Reports
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </Link>
+        </div>
+    </div>
 );
 
 
@@ -373,37 +372,37 @@ export default function StorePage() {
                         </Button>
                     </Link>
                 </div>
-                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                    <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto rounded-none bg-transparent p-0">
-                        <TabsTrigger value="dashboard" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Dashboard</TabsTrigger>
-                        <TabsTrigger value="inventory" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Inventory Master</TabsTrigger>
-                        <TabsTrigger value="transactions" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Stock Transactions</TabsTrigger>
-                        <TabsTrigger value="worker-credit" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Worker Credit</TabsTrigger>
-                        <TabsTrigger value="cost-centers" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Cost Centers</TabsTrigger>
-                    </TabsList>
-                    <div className="p-6">
-                        <TabsContent value="dashboard" className="mt-0">
-                            <StoreDashboard 
-                                onAddItem={() => setIsAddItemDialogOpen(true)}
-                                onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)}
-                                onViewTransactions={() => setActiveTab('transactions')}
-                            />
-                        </TabsContent>
-                        <TabsContent value="inventory" className="mt-0">
-                            <InventoryMasterView onAddItem={() => setIsAddItemDialogOpen(true)} />
-                        </TabsContent>
-                        <TabsContent value="transactions" className="mt-0">
-                            <StockTransactionsView onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)} />
-                        </TabsContent>
-                        <TabsContent value="worker-credit" className="mt-0">
-                            <WorkerCreditView />
-                        </TabsContent>
-                        <TabsContent value="cost-centers" className="mt-0">
-                            <CostCentersView />
-                        </TabsContent>
-                    </div>
-                </Tabs>
             </Card>
+            
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
+                    <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+                    <TabsTrigger value="inventory">Inventory Master</TabsTrigger>
+                    <TabsTrigger value="transactions">Stock Transactions</TabsTrigger>
+                    <TabsTrigger value="worker-credit">Worker Credit</TabsTrigger>
+                    <TabsTrigger value="cost-centers">Cost Centers</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="dashboard" className="mt-4 p-6 bg-card rounded-lg border shadow-md">
+                    <StoreDashboard 
+                        onAddItem={() => setIsAddItemDialogOpen(true)}
+                        onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)}
+                        onViewTransactions={() => setActiveTab('transactions')}
+                    />
+                </TabsContent>
+                <TabsContent value="inventory" className="mt-4 p-6 bg-card rounded-lg border shadow-md">
+                    <InventoryMasterView onAddItem={() => setIsAddItemDialogOpen(true)} />
+                </TabsContent>
+                <TabsContent value="transactions" className="mt-4 p-6 bg-card rounded-lg border shadow-md">
+                    <StockTransactionsView onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)} />
+                </TabsContent>
+                <TabsContent value="worker-credit" className="mt-4 p-6 bg-card rounded-lg border shadow-md">
+                    <WorkerCreditView />
+                </TabsContent>
+                <TabsContent value="cost-centers" className="mt-4 p-6 bg-card rounded-lg border shadow-md">
+                    <CostCentersView />
+                </TabsContent>
+            </Tabs>
         </div>
 
         <AddItemDialog open={isAddItemDialogOpen} onOpenChange={setIsAddItemDialogOpen} />
@@ -411,3 +410,4 @@ export default function StorePage() {
     </>
   );
 }
+
