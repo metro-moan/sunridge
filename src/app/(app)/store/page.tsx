@@ -19,7 +19,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 
@@ -88,6 +88,26 @@ const StoreDashboard = () => (
                     <Button onClick={() => alert('Action: Open form to record a new Inventory Transaction')}>Record New Issue</Button>
                     <Button variant="secondary" onClick={() => alert('Action: Open form to add a new Inventory Item')}>Add New Item</Button>
                     <Button variant="outline" onClick={() => alert('Action: Navigate to Transactions tab')}>View All Transactions</Button>
+                </div>
+            </div>
+            <div className="mt-8 pt-6 border-t border-border">
+                <h5 className="text-lg font-semibold text-foreground mb-3">Related Reports</h5>
+                <p className="text-muted-foreground text-sm mb-4">
+                    Quickly access detailed reports generated from store data in the Reports Hub.
+                </p>
+                <div className="flex flex-col items-start gap-2">
+                    <Button variant="link" className="p-0 h-auto text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for Cost Center Report')}>
+                        <FileText className="mr-2 h-4 w-4" />
+                        Cost Center Reports (Canteen, Creche, OVF)
+                    </Button>
+                    <Button variant="link" className="p-0 h-auto text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for Worker Payroll Deductions Report')}>
+                        <FileText className="mr-2 h-4 w-4" />
+                        Worker Payroll Deductions Report
+                    </Button>
+                    <Button variant="link" className="p-0 h-auto text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for Free Rations Tracking Report')}>
+                        <FileText className="mr-2 h-4 w-4" />
+                        Free Rations Tracking Report
+                    </Button>
                 </div>
             </div>
         </CardContent>
@@ -179,6 +199,12 @@ const StockTransactionsView = () => (
                     ))}
                 </TableBody>
             </Table>
+            <div className="flex justify-end mt-4">
+                <Button variant="link" className="text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for a general Transaction Log Report')}>
+                    View Comprehensive Transaction Reports
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </div>
         </CardContent>
     </Card>
 );
@@ -224,6 +250,12 @@ const WorkerCreditView = () => (
                     ))}
                 </TableBody>
             </Table>
+            <div className="flex justify-end mt-4">
+                <Button variant="link" className="text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for the Worker Payroll Deductions Report')}>
+                    Generate Worker Payroll Deductions Report
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </div>
         </CardContent>
     </Card>
 );
@@ -261,6 +293,12 @@ const CostCentersView = () => (
                     ))}
                 </TableBody>
             </Table>
+            <div className="flex justify-end mt-4">
+                <Button variant="link" className="text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for the Cost Center Report')}>
+                    View Cost Center Distribution Reports
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </div>
         </CardContent>
     </Card>
 );
