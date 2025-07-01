@@ -78,7 +78,7 @@ const StoreDashboard = () => (
                 <Card>
                     <CardHeader>
                         <CardDescription>Today's Transactions</CardDescription>
-                        <CardTitle className="text-3xl text-accent-foreground">{dashboardMetrics.todaysTransactions}</CardTitle>
+                        <CardTitle className="text-3xl text-accent">{dashboardMetrics.todaysTransactions}</CardTitle>
                     </CardHeader>
                 </Card>
             </div>
@@ -305,5 +305,3 @@ export default function StorePage() {
     </div>
   );
 }
-
-    
