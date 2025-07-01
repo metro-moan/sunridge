@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -340,16 +339,24 @@ export default function StorePage() {
 
   return (
     <>
-        <div className="space-y-8">
+        <div className="space-y-4">
             <div>
                 <h1 className="text-3xl font-bold font-headline tracking-tight">Store Management Hub</h1>
                 <p className="text-muted-foreground">
                     Oversee all store operations, from inventory tracking to internal distribution and worker credit.
                 </p>
             </div>
-
-            <Card>
-                <div className="px-6 py-3 flex flex-wrap items-center justify-between gap-4 border-b">
+            
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto p-1">
+                    <TabsTrigger value="dashboard" className="py-2 text-base font-semibold">Dashboard</TabsTrigger>
+                    <TabsTrigger value="inventory" className="py-2 text-base font-semibold">Inventory Master</TabsTrigger>
+                    <TabsTrigger value="transactions" className="py-2 text-base font-semibold">Stock Transactions</TabsTrigger>
+                    <TabsTrigger value="worker-credit" className="py-2 text-base font-semibold">Worker Credit</TabsTrigger>
+                    <TabsTrigger value="cost-centers" className="py-2 text-base font-semibold">Cost Centers</TabsTrigger>
+                </TabsList>
+                
+                <div className="mt-6 py-3 px-4 flex flex-wrap items-center justify-between gap-4 border bg-card rounded-lg shadow-sm">
                     <div className="flex items-center gap-3">
                         <Label htmlFor="op-period-select" className="font-semibold text-sm shrink-0">
                             Operational Period:
@@ -372,17 +379,7 @@ export default function StorePage() {
                         </Button>
                     </Link>
                 </div>
-            </Card>
             
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
-                    <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-                    <TabsTrigger value="inventory">Inventory Master</TabsTrigger>
-                    <TabsTrigger value="transactions">Stock Transactions</TabsTrigger>
-                    <TabsTrigger value="worker-credit">Worker Credit</TabsTrigger>
-                    <TabsTrigger value="cost-centers">Cost Centers</TabsTrigger>
-                </TabsList>
-
                 <TabsContent value="dashboard" className="mt-4 p-6 bg-card rounded-lg border shadow-md">
                     <StoreDashboard 
                         onAddItem={() => setIsAddItemDialogOpen(true)}
@@ -410,4 +407,3 @@ export default function StorePage() {
     </>
   );
 }
-
