@@ -175,7 +175,7 @@ export function Header() {
               </Tooltip>
           </TooltipProvider>
 
-          <Button variant="ghost" size="icon" className="shrink-0" onClick={() => setIsMessagesOpen(true)}>
+          <Button variant="ghost" size="icon" className="shrink-0" onClick={() => setIsMessagesOpen(prev => !prev)}>
             <Mail className="h-5 w-5" />
             <span className="sr-only">Messages</span>
           </Button>
