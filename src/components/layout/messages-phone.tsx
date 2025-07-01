@@ -64,23 +64,14 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
 
   return (
     <>
-        {/* Overlay */}
-        <div
-            className={cn(
-                "fixed inset-0 z-40 bg-black/20 transition-opacity",
-                open ? "opacity-100" : "opacity-0 pointer-events-none"
-            )}
-            onClick={() => onOpenChange(false)}
-        />
-        
-        {/* Phone component */}
+        {/* Phone component: No overlay, to allow interaction with main content */}
         <div
             ref={phoneRef}
             data-idle={isIdle}
             className={cn(
-                'fixed top-1/2 right-8 -translate-y-1/2 z-50 flex h-[calc(100vh-4rem)] max-h-[700px] w-[20rem] flex-col rounded-[2.5rem] border border-white/10 bg-card/60 shadow-2xl backdrop-blur-xl transition-all duration-500 ease-in-out',
-                'data-[idle=true]:opacity-50',
-                open ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0'
+                'fixed top-1/2 right-4 -translate-y-1/2 z-50 flex h-[calc(100vh-8rem)] max-h-[700px] w-[18rem] flex-col rounded-2xl border border-white/10 bg-card/60 shadow-2xl backdrop-blur-xl transition-all duration-500 ease-in-out',
+                'data-[idle=true]:opacity-50 data-[idle=true]:pointer-events-none',
+                open ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'
             )}
         >
             {/* Camera Punch-hole */}
