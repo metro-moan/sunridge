@@ -64,7 +64,7 @@
     --destructive-foreground: 0 0% 98%;
 
     --border: 220 10% 22%;     /* Harmonized cool dark gray border */
-    --input: 220 10% 22%;      /* Harmonized cool dark gray input */
+    --input: 220 10% 25%;      /* Lighter input background for dark mode */
     --ring: 190 50% 50%;
   }
 }
