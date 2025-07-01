@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -24,7 +25,10 @@ import {
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
-import { ArrowRight, FileText, PlusCircle } from 'lucide-react';
+import { ArrowRight, FileText, PlusCircle, History } from 'lucide-react';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
 
 // --- Mock Data (based on provided HTML and schemas) ---
 
@@ -34,16 +38,22 @@ const dashboardMetrics = {
     todaysTransactions: 34,
 };
 
+const operationalPeriods = [
+    { id: 'june-2025', name: 'June 2025 (Closed)' },
+    { id: 'july-2025', name: 'July 2025 (Current)' },
+    { id: 'august-2025', name: 'August 2025 (Upcoming)' },
+]
+
 const inventoryItems = [
-    { id: 'item1', name: 'Flour 2kg', category: 'Food Item', qty: 150, unit: 'kg', price: 'ZWL 250.00', reorderLevel: 50 },
-    { id: 'item2', name: 'Sugar 1kg', category: 'Food Item', qty: 20, unit: 'kg', price: 'ZWL 180.00', reorderLevel: 30 },
-    { id: 'item3', name: 'Cooking Oil 5L', category: 'Food Item', qty: 75, unit: 'Liters', price: 'ZWL 1200.00', reorderLevel: 20 },
+    { id: 'item1', name: 'Flour 2kg', category: 'Food Item', qty: 150, unit: 'kg', price: 'ZWL 250.00', reorderLevel: 50, periodStartQty: 100, periodEndQty: 150 },
+    { id: 'item2', name: 'Sugar 1kg', category: 'Food Item', qty: 20, unit: 'kg', price: 'ZWL 180.00', reorderLevel: 30, periodStartQty: 50, periodEndQty: 20 },
+    { id: 'item3', name: 'Cooking Oil 5L', category: 'Food Item', qty: 75, unit: 'Liters', price: 'ZWL 1200.00', reorderLevel: 20, periodStartQty: 60, periodEndQty: 75 },
 ];
 
 const stockTransactions = [
-    { id: 'txn1', dateTime: '2025-06-29 10:30', type: 'Issued to Canteen', item: 'Cooking Oil 5L', qty: 5, value: 'ZWL 1250.00', recipient: '-', costCenter: 'Canteen', recordedBy: 'Jane Doe' },
-    { id: 'txn2', dateTime: '2025-06-28 15:00', type: 'Incoming Purchase', item: 'Bread Loaf', qty: 100, value: 'ZWL 5000.00', recipient: '-', costCenter: '-', recordedBy: 'John Smith' },
-    { id: 'txn3', dateTime: '2025-06-27 09:00', type: 'Issued on Worker Credit', item: 'Sugar 1kg', qty: 2, value: 'ZWL 500.00', recipient: 'Alice Brown', costCenter: '-', recordedBy: 'Jane Doe' },
+    { id: 'txn1', dateTime: '2025-06-29 10:30', type: 'Issued to Canteen', item: 'Cooking Oil 5L', qty: 5, value: 'ZWL 1250.00', recipient: '-', costCenter: 'Canteen', recordedBy: 'Jane Doe', period: 'July 2025' },
+    { id: 'txn2', dateTime: '2025-06-28 15:00', type: 'Incoming Purchase', item: 'Bread Loaf', qty: 100, value: 'ZWL 5000.00', recipient: '-', costCenter: '-', recordedBy: 'John Smith', period: 'July 2025' },
+    { id: 'txn3', dateTime: '2025-06-27 09:00', type: 'Issued on Worker Credit', item: 'Sugar 1kg', qty: 2, value: 'ZWL 500.00', recipient: 'Alice Brown', costCenter: '-', recordedBy: 'Jane Doe', period: 'July 2025' },
 ];
 
 const workerCreditTransactions = [
@@ -141,8 +151,8 @@ const InventoryMasterView = ({ onAddItem }: { onAddItem: () => void; }) => (
                         <TableHead>Item Name</TableHead>
                         <TableHead>Category</TableHead>
                         <TableHead>Current Qty</TableHead>
-                        <TableHead>Unit</TableHead>
-                        <TableHead>Last Price</TableHead>
+                        <TableHead>Period Start Qty</TableHead>
+                        <TableHead>Period End Qty</TableHead>
                         <TableHead>Reorder Level</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -153,8 +163,8 @@ const InventoryMasterView = ({ onAddItem }: { onAddItem: () => void; }) => (
                             <TableCell className="font-medium">{item.name}</TableCell>
                             <TableCell>{item.category}</TableCell>
                             <TableCell className={cn(item.qty < item.reorderLevel && 'text-destructive')}>{item.qty}</TableCell>
-                            <TableCell>{item.unit}</TableCell>
-                            <TableCell>{item.price}</TableCell>
+                            <TableCell>{item.periodStartQty}</TableCell>
+                            <TableCell>{item.periodEndQty}</TableCell>
                             <TableCell>{item.reorderLevel}</TableCell>
                             <TableCell className="text-right">
                                 <Button variant="link" className="p-0 h-auto" onClick={() => alert(`Action: Edit item ${item.id}`)}>Edit</Button>
@@ -187,8 +197,7 @@ const StockTransactionsView = ({ onRecordTransaction }: { onRecordTransaction: (
                         <TableHead>Type</TableHead>
                         <TableHead>Item</TableHead>
                         <TableHead>Qty</TableHead>
-                        <TableHead>Value</TableHead>
-                        <TableHead>Recipient</TableHead>
+                        <TableHead>Period</TableHead>
                         <TableHead>Cost Center</TableHead>
                         <TableHead>Recorded By</TableHead>
                     </TableRow>
@@ -200,8 +209,7 @@ const StockTransactionsView = ({ onRecordTransaction }: { onRecordTransaction: (
                             <TableCell>{txn.type}</TableCell>
                             <TableCell className="font-medium">{txn.item}</TableCell>
                             <TableCell>{txn.qty}</TableCell>
-                            <TableCell>{txn.value}</TableCell>
-                            <TableCell>{txn.recipient}</TableCell>
+                            <TableCell>{txn.period}</TableCell>
                             <TableCell>{txn.costCenter}</TableCell>
                             <TableCell>{txn.recordedBy}</TableCell>
                         </TableRow>
@@ -326,6 +334,11 @@ export default function StorePage() {
     const [isRecordTransactionDialogOpen, setIsRecordTransactionDialogOpen] = useState(false);
     const [activeTab, setActiveTab] = useState("dashboard");
 
+    const handlePeriodChange = (periodId: string) => {
+        const period = operationalPeriods.find(p => p.id === periodId);
+        console.log(`Viewing data for Operational Period: ${period?.name}. (Data re-calculation/filtering not yet implemented, but would conceptually update tables below)`);
+    };
+
   return (
     <>
         <div className="space-y-8">
@@ -335,6 +348,30 @@ export default function StorePage() {
                     Oversee all store operations, from inventory tracking to internal distribution and worker credit.
                 </p>
             </div>
+
+            <Card>
+                <CardContent className="p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-4">
+                        <Label htmlFor="op-period-select" className="font-semibold">Current Operational Period</Label>
+                        <Select defaultValue="july-2025" onValueChange={handlePeriodChange}>
+                            <SelectTrigger id="op-period-select" className="w-[250px]">
+                                <SelectValue placeholder="Select a period" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {operationalPeriods.map(period => (
+                                    <SelectItem key={period.id} value={period.id}>{period.name}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                     <Link href="/operational-periods" passHref>
+                        <Button variant="outline">
+                            <History className="mr-2 h-4 w-4" />
+                            Manage Periods / Rollover
+                        </Button>
+                    </Link>
+                </CardContent>
+            </Card>
 
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
