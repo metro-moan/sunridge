@@ -16,6 +16,8 @@ import {
   Fuel,
   FerrisWheel,
   Beef,
+  ShieldCheck,
+  Truck,
 } from "lucide-react";
 
 export type NavItem = {
@@ -80,6 +82,16 @@ export const navItems: NavItem[] = [
   },
   { href: "/assets", icon: Tractor, label: "Assets" },
   { href: "/locations", icon: MapPin, label: "Locations" },
-  { href: "/people", icon: Users, label: "People" },
+  {
+    href: "/people",
+    icon: Users,
+    label: "People",
+    subItems: [
+      { href: "/people/team", icon: Users, label: "Team Members" },
+      { href: "/people/roles", icon: ShieldCheck, label: "Roles & Permissions" },
+      { href: "/people/customers", icon: UsersRound, label: "Customers" },
+      { href: "/people/suppliers", icon: Truck, label: "Suppliers" },
+    ],
+  },
   { href: "/reports", icon: LineChart, label: "Reports" },
 ];

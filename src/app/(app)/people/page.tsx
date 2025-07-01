@@ -1,14 +1,6 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+import { redirect } from 'next/navigation';
 
 export default function PeoplePage() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">People</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>People management content will go here.</p>
-      </CardContent>
-    </Card>
-  );
+  redirect('/people/team');
 }
