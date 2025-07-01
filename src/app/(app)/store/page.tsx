@@ -1,6 +1,6 @@
 
 'use client';
-
+import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -96,18 +96,24 @@ const StoreDashboard = () => (
                     Quickly access detailed reports generated from store data in the Reports Hub.
                 </p>
                 <div className="flex flex-col items-start gap-2">
-                    <Button variant="link" className="p-0 h-auto text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for Cost Center Report')}>
-                        <FileText className="mr-2 h-4 w-4" />
-                        Cost Center Reports (Canteen, Creche, OVF)
-                    </Button>
-                    <Button variant="link" className="p-0 h-auto text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for Worker Payroll Deductions Report')}>
-                        <FileText className="mr-2 h-4 w-4" />
-                        Worker Payroll Deductions Report
-                    </Button>
-                    <Button variant="link" className="p-0 h-auto text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for Free Rations Tracking Report')}>
-                        <FileText className="mr-2 h-4 w-4" />
-                        Free Rations Tracking Report
-                    </Button>
+                    <Link href="/reports?report=cost-center-summary" passHref>
+                        <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
+                            <FileText className="mr-2 h-4 w-4" />
+                            Cost Center Reports (Canteen, Creche, OVF)
+                        </Button>
+                    </Link>
+                    <Link href="/reports?report=payroll-deductions" passHref>
+                        <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
+                            <FileText className="mr-2 h-4 w-4" />
+                            Worker Payroll Deductions Report
+                        </Button>
+                    </Link>
+                     <Link href="/reports?report=free-rations-tracking" passHref>
+                        <Button variant="link" className="p-0 h-auto text-primary hover:text-primary/80 font-medium">
+                            <FileText className="mr-2 h-4 w-4" />
+                            Free Rations Tracking Report
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </CardContent>
@@ -200,10 +206,12 @@ const StockTransactionsView = () => (
                 </TableBody>
             </Table>
             <div className="flex justify-end mt-4">
-                <Button variant="link" className="text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for a general Transaction Log Report')}>
-                    View Comprehensive Transaction Reports
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                 <Link href="/reports?report=comprehensive-transaction-log" passHref>
+                    <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
+                        View Comprehensive Transaction Reports
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                </Link>
             </div>
         </CardContent>
     </Card>
@@ -251,10 +259,12 @@ const WorkerCreditView = () => (
                 </TableBody>
             </Table>
             <div className="flex justify-end mt-4">
-                <Button variant="link" className="text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for the Worker Payroll Deductions Report')}>
-                    Generate Worker Payroll Deductions Report
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                 <Link href="/reports?report=payroll-deductions" passHref>
+                    <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
+                        Generate Worker Payroll Deductions Report
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                </Link>
             </div>
         </CardContent>
     </Card>
@@ -294,10 +304,12 @@ const CostCentersView = () => (
                 </TableBody>
             </Table>
             <div className="flex justify-end mt-4">
-                <Button variant="link" className="text-accent hover:text-accent/80" onClick={() => alert('Navigate to Reports Hub for the Cost Center Report')}>
-                    View Cost Center Distribution Reports
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+                 <Link href="/reports?report=cost-center-distribution" passHref>
+                    <Button variant="link" className="text-primary hover:text-primary/80 font-medium">
+                        View Cost Center Distribution Reports
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                </Link>
             </div>
         </CardContent>
     </Card>

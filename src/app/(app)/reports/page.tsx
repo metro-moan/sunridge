@@ -1,7 +1,8 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Plus, BarChart, FileText, Settings, LineChart } from 'lucide-react';
@@ -80,6 +81,27 @@ const ViewReport = ({ report }: { report: SavedReport }) => (
   </Card>
 );
 
+const RequestedReportView = ({ reportName }: { reportName: string }) => (
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-headline flex items-center gap-3">
+          <FileText className="h-6 w-6" />
+          Requested Report: {reportName}
+        </CardTitle>
+        <CardDescription>
+          This is a placeholder for a requested report from another module.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="text-center text-muted-foreground py-8 space-y-2">
+            <p className="text-lg">The report "{reportName}" is not yet available.</p>
+            <p>This functionality will be implemented in a future phase of development.</p>
+        </div>
+      </CardContent>
+    </Card>
+);
+
+
 const ReportsPlaceholder = () => (
     <div className="flex h-full items-center justify-center p-8 text-center text-muted-foreground">
         <p>Select an option from the sidebar to view reports or analytics.</p>
@@ -89,8 +111,18 @@ const ReportsPlaceholder = () => (
 
 // --- Main Reports Page Component ---
 
-export default function ReportsPage() {
-  const [activeView, setActiveView] = useState('overview');
+function ReportsPageContent() {
+  const searchParams = useSearchParams();
+  const reportParam = searchParams.get('report');
+  
+  const getInitialView = () => reportParam ? 'requestedReport' : 'overview';
+  const getInitialReportName = () => {
+    if (!reportParam) return null;
+    return reportParam.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
+
+  const [activeView, setActiveView] = useState(getInitialView);
+  const [requestedReport, setRequestedReport] = useState(getInitialReportName);
   const [activeReportId, setActiveReportId] = useState<string | null>(null);
   const [savedReports, setSavedReports] = useState<SavedReport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -103,6 +135,16 @@ export default function ReportsPage() {
       setIsLoading(false);
     }, 750); // Simulate network delay
   }, []);
+  
+  // Effect to handle navigation changes via query params
+  useEffect(() => {
+    const newReportParam = searchParams.get('report');
+    if (newReportParam) {
+      setActiveView('requestedReport');
+      setRequestedReport(newReportParam.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+      setActiveReportId(null); // Deselect any saved report
+    }
+  }, [searchParams]);
 
   const handleNavClick = (view: string) => {
     setActiveView(view);
@@ -125,6 +167,8 @@ export default function ReportsPage() {
       case 'viewReport':
         const report = savedReports.find(r => r.id === activeReportId);
         return report ? <ViewReport report={report} /> : <ReportsPlaceholder />;
+      case 'requestedReport':
+        return requestedReport ? <RequestedReportView reportName={requestedReport} /> : <ReportsPlaceholder />;
       default:
         return <ReportsPlaceholder />;
     }
@@ -187,4 +231,13 @@ export default function ReportsPage() {
       </main>
     </div>
   );
+}
+
+
+export default function ReportsPage() {
+    return (
+        <Suspense fallback={<div>Loading reports...</div>}>
+            <ReportsPageContent />
+        </Suspense>
+    )
 }
