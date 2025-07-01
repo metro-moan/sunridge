@@ -1,6 +1,12 @@
-
 'use client';
+
 import Link from 'next/link';
+import { useState } from 'react';
+
+import { AddItemDialog } from '@/components/store/add-item-dialog';
+import { RecordTransactionDialog } from '@/components/store/record-transaction-dialog';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -17,11 +23,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { PlusCircle, FileText, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
+import { ArrowRight, FileText, PlusCircle } from 'lucide-react';
 
 // --- Mock Data (based on provided HTML and schemas) ---
 
@@ -56,7 +59,7 @@ const costCenters = [
 
 // --- Sub-components for Each Tab ---
 
-const StoreDashboard = () => (
+const StoreDashboard = ({ onRecordTransaction, onAddItem, onViewTransactions }: { onRecordTransaction: () => void; onAddItem: () => void; onViewTransactions: () => void; }) => (
     <Card>
         <CardHeader>
             <CardTitle>Store Overview</CardTitle>
@@ -78,16 +81,16 @@ const StoreDashboard = () => (
                 <Card>
                     <CardHeader>
                         <CardDescription>Today's Transactions</CardDescription>
-                        <CardTitle className="text-3xl text-accent">{dashboardMetrics.todaysTransactions}</CardTitle>
+                        <CardTitle className="text-3xl text-primary">{dashboardMetrics.todaysTransactions}</CardTitle>
                     </CardHeader>
                 </Card>
             </div>
             <div>
                 <h5 className="text-lg font-semibold text-foreground mb-3">Quick Actions</h5>
                 <div className="flex flex-wrap gap-4">
-                    <Button onClick={() => alert('Action: Open form to record a new Inventory Transaction')}>Record New Issue</Button>
-                    <Button variant="secondary" onClick={() => alert('Action: Open form to add a new Inventory Item')}>Add New Item</Button>
-                    <Button variant="outline" onClick={() => alert('Action: Navigate to Transactions tab')}>View All Transactions</Button>
+                    <Button onClick={onRecordTransaction}>Record New Issue</Button>
+                    <Button variant="secondary" onClick={onAddItem}>Add New Item</Button>
+                    <Button variant="outline" onClick={onViewTransactions}>View All Transactions</Button>
                 </div>
             </div>
             <div className="mt-8 pt-6 border-t border-border">
@@ -120,12 +123,12 @@ const StoreDashboard = () => (
     </Card>
 );
 
-const InventoryMasterView = () => (
+const InventoryMasterView = ({ onAddItem }: { onAddItem: () => void; }) => (
     <Card>
         <CardHeader>
             <div className="flex justify-between items-center">
                 <CardTitle>Inventory Master List</CardTitle>
-                <Button onClick={() => alert('Action: Open form to add a new Inventory Item')}>
+                <Button onClick={onAddItem}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Add New Item
                 </Button>
@@ -165,12 +168,12 @@ const InventoryMasterView = () => (
     </Card>
 );
 
-const StockTransactionsView = () => (
+const StockTransactionsView = ({ onRecordTransaction }: { onRecordTransaction: () => void; }) => (
     <Card>
         <CardHeader>
             <div className="flex justify-between items-center">
                 <CardTitle>Stock Transactions Log</CardTitle>
-                <Button onClick={() => alert('Action: Open form to record a new Inventory Transaction')}>
+                <Button onClick={onRecordTransaction}>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Record New Transaction
                 </Button>
@@ -319,39 +322,52 @@ const CostCentersView = () => (
 // --- Main Page Component ---
 
 export default function StorePage() {
+    const [isAddItemDialogOpen, setIsAddItemDialogOpen] = useState(false);
+    const [isRecordTransactionDialogOpen, setIsRecordTransactionDialogOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState("dashboard");
+
   return (
-    <div className="space-y-8">
-        <div>
-            <h1 className="text-3xl font-bold font-headline tracking-tight">Store Management Hub</h1>
-            <p className="text-muted-foreground">
-                Oversee all store operations, from inventory tracking to internal distribution and worker credit.
-            </p>
+    <>
+        <div className="space-y-8">
+            <div>
+                <h1 className="text-3xl font-bold font-headline tracking-tight">Store Management Hub</h1>
+                <p className="text-muted-foreground">
+                    Oversee all store operations, from inventory tracking to internal distribution and worker credit.
+                </p>
+            </div>
+
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
+                    <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+                    <TabsTrigger value="inventory">Inventory Master</TabsTrigger>
+                    <TabsTrigger value="transactions">Stock Transactions</TabsTrigger>
+                    <TabsTrigger value="worker-credit">Worker Credit</TabsTrigger>
+                    <TabsTrigger value="cost-centers">Cost Centers</TabsTrigger>
+                </TabsList>
+                <TabsContent value="dashboard" className="mt-6">
+                    <StoreDashboard 
+                        onAddItem={() => setIsAddItemDialogOpen(true)}
+                        onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)}
+                        onViewTransactions={() => setActiveTab('transactions')}
+                    />
+                </TabsContent>
+                <TabsContent value="inventory" className="mt-6">
+                    <InventoryMasterView onAddItem={() => setIsAddItemDialogOpen(true)} />
+                </TabsContent>
+                <TabsContent value="transactions" className="mt-6">
+                    <StockTransactionsView onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)} />
+                </TabsContent>
+                <TabsContent value="worker-credit" className="mt-6">
+                    <WorkerCreditView />
+                </TabsContent>
+                <TabsContent value="cost-centers" className="mt-6">
+                    <CostCentersView />
+                </TabsContent>
+            </Tabs>
         </div>
 
-        <Tabs defaultValue="dashboard" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
-                <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-                <TabsTrigger value="inventory">Inventory Master</TabsTrigger>
-                <TabsTrigger value="transactions">Stock Transactions</TabsTrigger>
-                <TabsTrigger value="worker-credit">Worker Credit</TabsTrigger>
-                <TabsTrigger value="cost-centers">Cost Centers</TabsTrigger>
-            </TabsList>
-            <TabsContent value="dashboard" className="mt-6">
-                <StoreDashboard />
-            </TabsContent>
-            <TabsContent value="inventory" className="mt-6">
-                <InventoryMasterView />
-            </TabsContent>
-            <TabsContent value="transactions" className="mt-6">
-                <StockTransactionsView />
-            </TabsContent>
-            <TabsContent value="worker-credit" className="mt-6">
-                <WorkerCreditView />
-            </TabsContent>
-            <TabsContent value="cost-centers" className="mt-6">
-                <CostCentersView />
-            </TabsContent>
-        </Tabs>
-    </div>
+        <AddItemDialog open={isAddItemDialogOpen} onOpenChange={setIsAddItemDialogOpen} />
+        <RecordTransactionDialog open={isRecordTransactionDialogOpen} onOpenChange={setIsRecordTransactionDialogOpen} />
+    </>
   );
 }
