@@ -69,7 +69,7 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
             ref={phoneRef}
             data-idle={isIdle}
             className={cn(
-                'fixed bottom-4 right-4 z-50 flex h-[calc(100vh-10rem)] max-h-[650px] w-[17rem] flex-col rounded-2xl border border-white/10 bg-card/60 shadow-2xl backdrop-blur-xl transition-all duration-500 ease-in-out',
+                'fixed bottom-4 right-4 z-50 flex h-[calc(100vh-10rem)] max-h-[618px] w-[16.15rem] flex-col rounded-2xl border border-white/10 bg-card/60 shadow-2xl backdrop-blur-xl transition-all duration-500 ease-in-out',
                 'data-[idle=true]:opacity-50 data-[idle=true]:pointer-events-none',
                 open ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'
             )}
@@ -78,7 +78,7 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
             <div className="absolute left-1/2 top-4 h-3 w-3 -translate-x-1/2 rounded-full bg-black/50 border border-white/10"></div>
             
             <header className="flex h-16 flex-shrink-0 items-center justify-between border-b border-white/10 px-6 pt-2">
-                <h3 className="font-headline text-lg font-bold">Messages</h3>
+                <h3 className="font-headline text-lg font-bold">Sunridge Admin</h3>
                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={() => onOpenChange(false)}>
                     <X className="h-5 w-5" />
                     <span className="sr-only">Close Messages</span>
