@@ -42,6 +42,7 @@ import { navItems } from "@/lib/data";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import React from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { MessagesPhone } from "./messages-phone";
 
 const MobileNavLink = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
@@ -88,6 +89,7 @@ const MobileNavLink = ({ item }: { item: NavItem }) => {
 export function Header() {
   const { setTheme, theme } = useTheme();
   const pathname = usePathname();
+  const [isMessagesOpen, setIsMessagesOpen] = React.useState(false);
   const currentPath =
     pathname.split("/").pop()?.replace("-", " ") || "Dashboard";
 
@@ -98,100 +100,103 @@ export function Header() {
   const allNavItems = [...navItems, { href: "/settings", icon: Settings, label: "Settings" }];
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-4 bg-background/80 px-4 shadow-sm backdrop-blur-sm sm:px-6">
-      <div className="flex items-center gap-4">
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button size="icon" variant="outline" className="sm:hidden">
-              <PanelLeft className="h-5 w-5" />
-              <span className="sr-only">Toggle Menu</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="sm:max-w-xs">
-            <nav className="grid gap-6 text-lg font-medium">
-              <Link
-                href="/dashboard"
-                className="group flex h-10 shrink-0 items-center justify-start gap-2"
-              >
-                <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110" />
-                <span className="text-xl font-bold font-headline">Sunridge Pro</span>
-              </Link>
-              {allNavItems.map((item) => (
-                <MobileNavLink key={item.label} item={item} />
-              ))}
-            </nav>
-          </SheetContent>
-        </Sheet>
-        <Breadcrumb className="hidden md:flex">
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link href="/dashboard" className="flex items-center gap-2">
-                  <Leaf className="h-7 w-7 text-primary" />
+    <>
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-4 bg-background/80 px-4 shadow-sm backdrop-blur-sm sm:px-6">
+        <div className="flex items-center gap-4">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button size="icon" variant="outline" className="sm:hidden">
+                <PanelLeft className="h-5 w-5" />
+                <span className="sr-only">Toggle Menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="sm:max-w-xs">
+              <nav className="grid gap-6 text-lg font-medium">
+                <Link
+                  href="/dashboard"
+                  className="group flex h-10 shrink-0 items-center justify-start gap-2"
+                >
+                  <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110" />
                   <span className="text-xl font-bold font-headline">Sunridge Pro</span>
                 </Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage className="font-headline capitalize">
-                {currentPath}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-
-      <div className="flex w-full flex-1 items-center justify-center">
-        <div className="w-full max-w-sm">
-            <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                    type="search"
-                    placeholder="Search..."
-                    className="w-full rounded-lg bg-background pl-8"
-                />
-            </div>
+                {allNavItems.map((item) => (
+                  <MobileNavLink key={item.label} item={item} />
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+          <Breadcrumb className="hidden md:flex">
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href="/dashboard" className="flex items-center gap-2">
+                    <Leaf className="h-7 w-7 text-primary" />
+                    <span className="text-xl font-bold font-headline">Sunridge Pro</span>
+                  </Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage className="font-headline capitalize">
+                  {currentPath}
+                </BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
         </div>
-      </div>
 
-      <div className="flex items-center gap-x-2">
-        <TooltipProvider delayDuration={0}>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                    <Button asChild variant="ghost" size="icon" className="shrink-0">
-                        <Link href="/system-definitions">
-                            <Clock className="h-5 w-5" />
-                            <span className="sr-only">System Definitions</span>
-                        </Link>
-                    </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                    <p>System Definitions</p>
-                </TooltipContent>
-            </Tooltip>
-        </TooltipProvider>
+        <div className="flex w-full flex-1 items-center justify-center">
+          <div className="w-full max-w-sm">
+              <div className="relative">
+                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input
+                      type="search"
+                      placeholder="Search..."
+                      className="w-full rounded-lg bg-background pl-8"
+                  />
+              </div>
+          </div>
+        </div>
 
-        <Button variant="ghost" size="icon" className="shrink-0">
-          <Mail className="h-5 w-5" />
-          <span className="sr-only">Messages</span>
-        </Button>
-        <Button variant="ghost" size="icon" className="shrink-0">
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Notifications</span>
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={toggleTheme}
-          className="shrink-0"
-        >
-          <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-        <UserNav />
-      </div>
-    </header>
+        <div className="flex items-center gap-x-2">
+          <TooltipProvider delayDuration={0}>
+              <Tooltip>
+                  <TooltipTrigger asChild>
+                      <Button asChild variant="ghost" size="icon" className="shrink-0">
+                          <Link href="/system-definitions">
+                              <Clock className="h-5 w-5" />
+                              <span className="sr-only">System Definitions</span>
+                          </Link>
+                      </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                      <p>System Definitions</p>
+                  </TooltipContent>
+              </Tooltip>
+          </TooltipProvider>
+
+          <Button variant="ghost" size="icon" className="shrink-0" onClick={() => setIsMessagesOpen(true)}>
+            <Mail className="h-5 w-5" />
+            <span className="sr-only">Messages</span>
+          </Button>
+          <Button variant="ghost" size="icon" className="shrink-0">
+            <Bell className="h-5 w-5" />
+            <span className="sr-only">Notifications</span>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="shrink-0"
+          >
+            <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
+          </Button>
+          <UserNav />
+        </div>
+      </header>
+      <MessagesPhone open={isMessagesOpen} onOpenChange={setIsMessagesOpen} />
+    </>
   );
 }
