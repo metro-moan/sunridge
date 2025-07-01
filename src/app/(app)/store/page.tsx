@@ -1,14 +1,309 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+'use client';
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { PlusCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+
+// --- Mock Data (based on provided HTML and schemas) ---
+
+const dashboardMetrics = {
+    totalUniqueItems: 125,
+    itemsBelowReorder: 8,
+    todaysTransactions: 34,
+};
+
+const inventoryItems = [
+    { id: 'item1', name: 'Flour 2kg', category: 'Food Item', qty: 150, unit: 'kg', price: 'ZWL 250.00', reorderLevel: 50 },
+    { id: 'item2', name: 'Sugar 1kg', category: 'Food Item', qty: 20, unit: 'kg', price: 'ZWL 180.00', reorderLevel: 30 },
+    { id: 'item3', name: 'Cooking Oil 5L', category: 'Food Item', qty: 75, unit: 'Liters', price: 'ZWL 1200.00', reorderLevel: 20 },
+];
+
+const stockTransactions = [
+    { id: 'txn1', dateTime: '2025-06-29 10:30', type: 'Issued to Canteen', item: 'Cooking Oil 5L', qty: 5, value: 'ZWL 1250.00', recipient: '-', costCenter: 'Canteen', recordedBy: 'Jane Doe' },
+    { id: 'txn2', dateTime: '2025-06-28 15:00', type: 'Incoming Purchase', item: 'Bread Loaf', qty: 100, value: 'ZWL 5000.00', recipient: '-', costCenter: '-', recordedBy: 'John Smith' },
+    { id: 'txn3', dateTime: '2025-06-27 09:00', type: 'Issued on Worker Credit', item: 'Sugar 1kg', qty: 2, value: 'ZWL 500.00', recipient: 'Alice Brown', costCenter: '-', recordedBy: 'Jane Doe' },
+];
+
+const workerCreditTransactions = [
+    { id: 'wc1', date: '2025-06-27', worker: 'Alice Brown', item: 'Sugar 1kg', qty: 2, value: 'ZWL 500.00', status: 'Pending' },
+    { id: 'wc2', date: '2025-06-25', worker: 'Bob White', item: 'Flour 2kg', qty: 1, value: 'ZWL 300.00', status: 'Invoiced to Payroll' },
+];
+
+const costCenters = [
+    { id: 'cc1', name: 'Canteen', description: 'On-site employee cafeteria' },
+    { id: 'cc2', name: 'Creche', description: 'Childcare facility for employees\' children' },
+    { id: 'cc3', name: 'OVF (Main Office)', description: 'Main office supplies and general use' },
+];
+
+// --- Sub-components for Each Tab ---
+
+const StoreDashboard = () => (
+    <Card>
+        <CardHeader>
+            <CardTitle>Store Overview</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardDescription>Total Unique Items</CardDescription>
+                        <CardTitle className="text-3xl">{dashboardMetrics.totalUniqueItems}</CardTitle>
+                    </CardHeader>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardDescription>Items Below Reorder Level</CardDescription>
+                        <CardTitle className="text-3xl text-destructive">{dashboardMetrics.itemsBelowReorder}</CardTitle>
+                    </CardHeader>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardDescription>Today's Transactions</CardDescription>
+                        <CardTitle className="text-3xl text-accent-foreground">{dashboardMetrics.todaysTransactions}</CardTitle>
+                    </CardHeader>
+                </Card>
+            </div>
+            <div>
+                <h5 className="text-lg font-semibold text-foreground mb-3">Quick Actions</h5>
+                <div className="flex flex-wrap gap-4">
+                    <Button onClick={() => alert('Action: Open form to record a new Inventory Transaction')}>Record New Issue</Button>
+                    <Button variant="secondary" onClick={() => alert('Action: Open form to add a new Inventory Item')}>Add New Item</Button>
+                    <Button variant="outline" onClick={() => alert('Action: Navigate to Transactions tab')}>View All Transactions</Button>
+                </div>
+            </div>
+        </CardContent>
+    </Card>
+);
+
+const InventoryMasterView = () => (
+    <Card>
+        <CardHeader>
+            <div className="flex justify-between items-center">
+                <CardTitle>Inventory Master List</CardTitle>
+                <Button onClick={() => alert('Action: Open form to add a new Inventory Item')}>
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Add New Item
+                </Button>
+            </div>
+        </CardHeader>
+        <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Item Name</TableHead>
+                        <TableHead>Category</TableHead>
+                        <TableHead>Current Qty</TableHead>
+                        <TableHead>Unit</TableHead>
+                        <TableHead>Last Price</TableHead>
+                        <TableHead>Reorder Level</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {inventoryItems.map((item) => (
+                        <TableRow key={item.id}>
+                            <TableCell className="font-medium">{item.name}</TableCell>
+                            <TableCell>{item.category}</TableCell>
+                            <TableCell className={cn(item.qty < item.reorderLevel && 'text-destructive')}>{item.qty}</TableCell>
+                            <TableCell>{item.unit}</TableCell>
+                            <TableCell>{item.price}</TableCell>
+                            <TableCell>{item.reorderLevel}</TableCell>
+                            <TableCell className="text-right">
+                                <Button variant="link" className="p-0 h-auto" onClick={() => alert(`Action: Edit item ${item.id}`)}>Edit</Button>
+                                <Button variant="link" className="p-0 h-auto text-destructive ml-4" onClick={() => alert(`Action: Delete item ${item.id}`)}>Delete</Button>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </CardContent>
+    </Card>
+);
+
+const StockTransactionsView = () => (
+    <Card>
+        <CardHeader>
+            <div className="flex justify-between items-center">
+                <CardTitle>Stock Transactions Log</CardTitle>
+                <Button onClick={() => alert('Action: Open form to record a new Inventory Transaction')}>
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Record New Transaction
+                </Button>
+            </div>
+        </CardHeader>
+        <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Date/Time</TableHead>
+                        <TableHead>Type</TableHead>
+                        <TableHead>Item</TableHead>
+                        <TableHead>Qty</TableHead>
+                        <TableHead>Value</TableHead>
+                        <TableHead>Recipient</TableHead>
+                        <TableHead>Cost Center</TableHead>
+                        <TableHead>Recorded By</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {stockTransactions.map((txn) => (
+                        <TableRow key={txn.id}>
+                            <TableCell>{txn.dateTime}</TableCell>
+                            <TableCell>{txn.type}</TableCell>
+                            <TableCell className="font-medium">{txn.item}</TableCell>
+                            <TableCell>{txn.qty}</TableCell>
+                            <TableCell>{txn.value}</TableCell>
+                            <TableCell>{txn.recipient}</TableCell>
+                            <TableCell>{txn.costCenter}</TableCell>
+                            <TableCell>{txn.recordedBy}</TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </CardContent>
+    </Card>
+);
+
+const WorkerCreditView = () => (
+    <Card>
+        <CardHeader>
+            <CardTitle>Worker Credit Purchases</CardTitle>
+            <CardDescription>View and manage items issued to workers on credit.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Date</TableHead>
+                        <TableHead>Worker</TableHead>
+                        <TableHead>Item</TableHead>
+                        <TableHead>Qty</TableHead>
+                        <TableHead>Credit Value</TableHead>
+                        <TableHead>Deduction Status</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {workerCreditTransactions.map((txn) => (
+                        <TableRow key={txn.id}>
+                            <TableCell>{txn.date}</TableCell>
+                            <TableCell className="font-medium">{txn.worker}</TableCell>
+                            <TableCell>{txn.item}</TableCell>
+                            <TableCell>{txn.qty}</TableCell>
+                            <TableCell>{txn.value}</TableCell>
+                            <TableCell>
+                                <Badge variant={txn.status === 'Pending' ? 'destructive' : 'secondary'}>
+                                    {txn.status}
+                                </Badge>
+                            </TableCell>
+                            <TableCell className="text-right">
+                                <Button variant="link" className="p-0 h-auto" onClick={() => alert(`Action: Mark as Invoiced for transaction ${txn.id}`)}>
+                                    Mark Invoiced
+                                </Button>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </CardContent>
+    </Card>
+);
+
+const CostCentersView = () => (
+    <Card>
+        <CardHeader>
+            <div className="flex justify-between items-center">
+                <CardTitle>Manage Cost Centers</CardTitle>
+                <Button onClick={() => alert('Action: Open form to add a new Cost Center')}>
+                    <PlusCircle className="mr-2 h-4 w-4" />
+                    Add New Cost Center
+                </Button>
+            </div>
+        </CardHeader>
+        <CardContent>
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Name</TableHead>
+                        <TableHead>Description</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {costCenters.map((cc) => (
+                        <TableRow key={cc.id}>
+                            <TableCell className="font-medium">{cc.name}</TableCell>
+                            <TableCell>{cc.description}</TableCell>
+                            <TableCell className="text-right">
+                                 <Button variant="link" className="p-0 h-auto" onClick={() => alert(`Action: Edit cost center ${cc.id}`)}>Edit</Button>
+                                <Button variant="link" className="p-0 h-auto text-destructive ml-4" onClick={() => alert(`Action: Delete cost center ${cc.id}`)}>Delete</Button>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                </TableBody>
+            </Table>
+        </CardContent>
+    </Card>
+);
+
+
+// --- Main Page Component ---
 
 export default function StorePage() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline">Store</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>Store management content will go here.</p>
-      </CardContent>
-    </Card>
+    <div className="space-y-8">
+        <div>
+            <h1 className="text-3xl font-bold font-headline tracking-tight">Store Management Hub</h1>
+            <p className="text-muted-foreground">
+                Oversee all store operations, from inventory tracking to internal distribution and worker credit.
+            </p>
+        </div>
+
+        <Tabs defaultValue="dashboard" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
+                <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
+                <TabsTrigger value="inventory">Inventory Master</TabsTrigger>
+                <TabsTrigger value="transactions">Stock Transactions</TabsTrigger>
+                <TabsTrigger value="worker-credit">Worker Credit</TabsTrigger>
+                <TabsTrigger value="cost-centers">Cost Centers</TabsTrigger>
+            </TabsList>
+            <TabsContent value="dashboard" className="mt-6">
+                <StoreDashboard />
+            </TabsContent>
+            <TabsContent value="inventory" className="mt-6">
+                <InventoryMasterView />
+            </TabsContent>
+            <TabsContent value="transactions" className="mt-6">
+                <StockTransactionsView />
+            </TabsContent>
+            <TabsContent value="worker-credit" className="mt-6">
+                <WorkerCreditView />
+            </TabsContent>
+            <TabsContent value="cost-centers" className="mt-6">
+                <CostCentersView />
+            </TabsContent>
+        </Tabs>
+    </div>
   );
 }
+
+    
