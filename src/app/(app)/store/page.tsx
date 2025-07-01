@@ -356,7 +356,7 @@ export default function StorePage() {
                     <TabsTrigger value="cost-centers" className="py-2 text-base font-semibold">Cost Centers</TabsTrigger>
                 </TabsList>
                 
-                <div className="mt-6 py-3 px-4 flex flex-wrap items-center justify-between gap-4 border bg-card rounded-lg shadow-sm">
+                <div className="mt-4 mb-4 flex flex-wrap items-center justify-between gap-4 px-1">
                     <div className="flex items-center gap-3">
                         <Label htmlFor="op-period-select" className="font-semibold text-sm shrink-0">
                             Operational Period:
