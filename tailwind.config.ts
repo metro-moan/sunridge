@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -85,11 +86,17 @@ export default {
             boxShadow: '0 0 25px 5px hsl(var(--primary) / 0.4)',
           },
         },
+        'bounce-in': {
+            '0%': { transform: 'scale(0.8)', opacity: '0.5' },
+            '50%': { transform: 'scale(1.1)', opacity: '1' },
+            '100%': { transform: 'scale(1)', opacity: '1' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+        'bounce-in': 'bounce-in 0.4s ease-out',
       },
     },
   },

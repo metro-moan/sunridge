@@ -91,7 +91,7 @@ export function Header() {
   const pathname = usePathname();
   const [isMessagesOpen, setIsMessagesOpen] = React.useState(false);
   const currentPath =
-    pathname.split("/").pop()?.replace("-", " ") || "Dashboard";
+    pathname.split("/").pop()?.replace(/-/g, " ") || "Dashboard";
 
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
@@ -116,7 +116,7 @@ export function Header() {
                   href="/dashboard"
                   className="group flex h-10 shrink-0 items-center justify-start gap-2"
                 >
-                  <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110" />
+                  <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110 animate-pulse-glow rounded-full" />
                   <span className="text-xl font-bold font-headline">Sunridge Pro</span>
                 </Link>
                 {allNavItems.map((item) => (
@@ -130,14 +130,14 @@ export function Header() {
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
                   <Link href="/dashboard" className="flex items-center gap-2">
-                    <Leaf className="h-7 w-7 text-primary" />
+                    <Leaf className="h-7 w-7 text-primary animate-pulse-glow rounded-full" />
                     <span className="text-xl font-bold font-headline">Sunridge Pro</span>
                   </Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage className="font-headline capitalize">
+                <BreadcrumbPage key={currentPath} className="font-headline capitalize animate-bounce-in">
                   {currentPath}
                 </BreadcrumbPage>
               </BreadcrumbItem>
