@@ -21,6 +21,7 @@ import {
   Briefcase,
   Store,
   ChevronDown,
+  Clock,
 } from "lucide-react";
 import {
   Breadcrumb,
@@ -40,6 +41,7 @@ import type { NavItem } from "@/lib/data";
 import { navItems } from "@/lib/data";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import React from "react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const MobileNavLink = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
@@ -154,6 +156,22 @@ export function Header() {
       </div>
 
       <div className="flex items-center gap-x-2">
+        <TooltipProvider delayDuration={0}>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button asChild variant="ghost" size="icon" className="shrink-0">
+                        <Link href="/operational-periods">
+                            <Clock className="h-5 w-5" />
+                            <span className="sr-only">Operational Periods</span>
+                        </Link>
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p>Operational Periods</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
+
         <Button variant="ghost" size="icon" className="shrink-0">
           <Mail className="h-5 w-5" />
           <span className="sr-only">Messages</span>

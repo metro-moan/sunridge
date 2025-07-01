@@ -16,7 +16,6 @@ import {
   Fuel,
   FerrisWheel,
   Beef,
-  Clock,
 } from "lucide-react";
 
 export type NavItem = {
@@ -83,5 +82,4 @@ export const navItems: NavItem[] = [
   { href: "/locations", icon: MapPin, label: "Locations" },
   { href: "/people", icon: Users, label: "People" },
   { href: "/reports", icon: LineChart, label: "Reports" },
-  { href: "/operational-periods", icon: Clock, label: "Operational Periods" },
 ];
