@@ -15,7 +15,7 @@ type PeopleNavItem = {
 };
 
 const peopleNavItems: PeopleNavItem[] = [
-  { href: '/people/team', label: 'Team Members', icon: Users },
+  { href: '/people/team', label: 'Personnel', icon: Users },
   { href: '/people/customers', label: 'Customers', icon: UsersRound },
   { href: '/people/suppliers', label: 'Suppliers', icon: Truck },
 ];
