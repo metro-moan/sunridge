@@ -86,12 +86,6 @@ export const navItems: NavItem[] = [
     href: "/people",
     icon: Users,
     label: "People",
-    subItems: [
-      { href: "/people/team", icon: Users, label: "Team Members" },
-      { href: "/people/roles", icon: ShieldCheck, label: "Roles & Permissions" },
-      { href: "/people/customers", icon: UsersRound, label: "Customers" },
-      { href: "/people/suppliers", icon: Truck, label: "Suppliers" },
-    ],
   },
   { href: "/reports", icon: LineChart, label: "Reports" },
 ];
