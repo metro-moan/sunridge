@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Plus, BarChart, FileText, Settings, LineChart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import CustomReportBuilder from '@/components/reports/custom-report-builder';
 
 // --- Mock Data and Types ---
 // In a real app, this would come from a Firestore query and Zod schema.
@@ -57,25 +58,6 @@ const AnalyticsDashboard = () => (
     <CardContent>
       <div className="text-center text-muted-foreground">
           <p>Analytics components will be displayed here.</p>
-      </div>
-    </CardContent>
-  </Card>
-);
-
-const CustomReportBuilder = () => (
-    <Card>
-    <CardHeader>
-      <CardTitle className="font-headline flex items-center gap-3">
-        <Settings className="h-6 w-6" />
-        Custom Report Builder
-      </CardTitle>
-      <CardDescription>
-        Design your own reports by selecting data sources, columns, and filters. This feature is coming soon.
-      </CardDescription>
-    </CardHeader>
-    <CardContent>
-       <div className="text-center text-muted-foreground">
-          <p>Report building tools will be available here.</p>
       </div>
     </CardContent>
   </Card>
