@@ -24,6 +24,7 @@ const mockPersonnel = [
     email: 'john.doe@sunridge.pro',
     department: 'Management',
     employmentStartDate: '2020-01-15',
+    idNumber: 'ID-JD-001',
   },
   {
     id: 'per2',
@@ -35,6 +36,7 @@ const mockPersonnel = [
     email: 'jane.smith@sunridge.pro',
     department: 'Operations',
     employmentStartDate: '2021-03-22',
+    idNumber: 'ID-JS-002',
   },
   {
     id: 'per3',
@@ -46,6 +48,7 @@ const mockPersonnel = [
     email: 'mike.ross@example.com',
     department: 'Crop Production',
     employmentStartDate: '2022-06-01',
+    idNumber: 'ID-MR-003',
   },
    {
     id: 'per4',
@@ -57,6 +60,7 @@ const mockPersonnel = [
     email: 'sam.green@sunridge.pro',
     department: 'Agronomy',
     employmentStartDate: '2019-11-10',
+    idNumber: 'ID-SG-004',
   },
 ];
 
@@ -165,6 +169,10 @@ export default function PersonnelPage() {
                         <div className="flex justify-between">
                             <span className="text-muted-foreground">Personnel #:</span>
                             <span className="font-medium">{selectedPersonnel.personnelNumber}</span>
+                        </div>
+                         <div className="flex justify-between">
+                            <span className="text-muted-foreground">ID Number:</span>
+                            <span className="font-medium">{selectedPersonnel.idNumber}</span>
                         </div>
                          <div className="flex justify-between">
                             <span className="text-muted-foreground">Email:</span>
