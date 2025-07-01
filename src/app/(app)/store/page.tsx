@@ -350,11 +350,13 @@ export default function StorePage() {
             </div>
 
             <Card>
-                <CardContent className="p-4 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-4">
-                        <Label htmlFor="op-period-select" className="font-semibold">Current Operational Period</Label>
+                <div className="px-6 py-3 flex flex-wrap items-center justify-between gap-4 border-b">
+                    <div className="flex items-center gap-3">
+                        <Label htmlFor="op-period-select" className="font-semibold text-sm shrink-0">
+                            Operational Period:
+                        </Label>
                         <Select defaultValue="july-2025" onValueChange={handlePeriodChange}>
-                            <SelectTrigger id="op-period-select" className="w-[250px]">
+                            <SelectTrigger id="op-period-select" className="w-[250px] h-9">
                                 <SelectValue placeholder="Select a period" />
                             </SelectTrigger>
                             <SelectContent>
@@ -365,42 +367,43 @@ export default function StorePage() {
                         </Select>
                     </div>
                      <Link href="/system-definitions" passHref>
-                        <Button variant="outline">
+                        <Button variant="outline" size="sm">
                             <History className="mr-2 h-4 w-4" />
                             Manage Periods / Rollover
                         </Button>
                     </Link>
-                </CardContent>
+                </div>
+                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+                    <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 h-auto rounded-none bg-transparent p-0">
+                        <TabsTrigger value="dashboard" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Dashboard</TabsTrigger>
+                        <TabsTrigger value="inventory" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Inventory Master</TabsTrigger>
+                        <TabsTrigger value="transactions" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Stock Transactions</TabsTrigger>
+                        <TabsTrigger value="worker-credit" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Worker Credit</TabsTrigger>
+                        <TabsTrigger value="cost-centers" className="py-4 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:shadow-none data-[state=active]:text-primary text-muted-foreground font-semibold hover:bg-muted/50">Cost Centers</TabsTrigger>
+                    </TabsList>
+                    <div className="p-6">
+                        <TabsContent value="dashboard" className="mt-0">
+                            <StoreDashboard 
+                                onAddItem={() => setIsAddItemDialogOpen(true)}
+                                onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)}
+                                onViewTransactions={() => setActiveTab('transactions')}
+                            />
+                        </TabsContent>
+                        <TabsContent value="inventory" className="mt-0">
+                            <InventoryMasterView onAddItem={() => setIsAddItemDialogOpen(true)} />
+                        </TabsContent>
+                        <TabsContent value="transactions" className="mt-0">
+                            <StockTransactionsView onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)} />
+                        </TabsContent>
+                        <TabsContent value="worker-credit" className="mt-0">
+                            <WorkerCreditView />
+                        </TabsContent>
+                        <TabsContent value="cost-centers" className="mt-0">
+                            <CostCentersView />
+                        </TabsContent>
+                    </div>
+                </Tabs>
             </Card>
-
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
-                    <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
-                    <TabsTrigger value="inventory">Inventory Master</TabsTrigger>
-                    <TabsTrigger value="transactions">Stock Transactions</TabsTrigger>
-                    <TabsTrigger value="worker-credit">Worker Credit</TabsTrigger>
-                    <TabsTrigger value="cost-centers">Cost Centers</TabsTrigger>
-                </TabsList>
-                <TabsContent value="dashboard" className="mt-6">
-                    <StoreDashboard 
-                        onAddItem={() => setIsAddItemDialogOpen(true)}
-                        onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)}
-                        onViewTransactions={() => setActiveTab('transactions')}
-                    />
-                </TabsContent>
-                <TabsContent value="inventory" className="mt-6">
-                    <InventoryMasterView onAddItem={() => setIsAddItemDialogOpen(true)} />
-                </TabsContent>
-                <TabsContent value="transactions" className="mt-6">
-                    <StockTransactionsView onRecordTransaction={() => setIsRecordTransactionDialogOpen(true)} />
-                </TabsContent>
-                <TabsContent value="worker-credit" className="mt-6">
-                    <WorkerCreditView />
-                </TabsContent>
-                <TabsContent value="cost-centers" className="mt-6">
-                    <CostCentersView />
-                </TabsContent>
-            </Tabs>
         </div>
 
         <AddItemDialog open={isAddItemDialogOpen} onOpenChange={setIsAddItemDialogOpen} />
