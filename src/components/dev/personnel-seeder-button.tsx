@@ -55,8 +55,10 @@ export function PersonnelSeederButton() {
 
   const handleSeed = async () => {
     setIsLoading(true);
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
     try {
-      const personnelCollectionPath = `artifacts/${__app_id}/public/data/personnel`;
+      const personnelCollectionPath = `artifacts/${appId}/public/data/personnel`;
       const personnelCollection = collection(db, personnelCollectionPath);
       
       const promises = dummyPersonnel.map(person => addDoc(personnelCollection, person));
@@ -68,13 +70,16 @@ export function PersonnelSeederButton() {
       });
     } catch (error: any) {
       if (error.code === 'permission-denied') {
-        const suggestedRule = `match /artifacts/${__app_id}/public/data/personnel/{documentId} {\n  allow read, write: if request.auth != null;\n}`;
         console.error(
           "Firestore Permission Error Detected!",
           "\n\nACTION REQUIRED: You need to update your Firestore Security Rules in the Firebase Console to allow write access to the 'personnel' collection.",
           "\n\nGo to Firebase Console -> Firestore Database -> Rules tab.",
           "\n\nAdd or modify the following rule (TEMPORARY - for seeding only):",
-          `\n\n\`\`\`\n${suggestedRule}\n\`\`\``,
+          "\n\n```",
+          `match /artifacts/${appId}/public/data/personnel/{documentId} {`,
+          `  allow read, write: if request.auth != null;`,
+          `}`,
+          `\n\`\`\``,
           "\n\nEnsure you are logged in when clicking the 'Seed Personnel Data' button.",
           "\n\nFull Error Details:",
           error
