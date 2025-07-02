@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -63,12 +64,32 @@ export function PersonnelSeederButton() {
         description: `${dummyPersonnel.length} personnel records added to Firestore.`,
       });
     } catch (error: any) {
-      console.error("Error seeding personnel data:", error);
-      toast({
-        variant: "destructive",
-        title: "Seeding Failed",
-        description: error.message || "Could not add personnel records. Check the console for details.",
-      });
+      if (error.code === 'permission-denied') {
+        const suggestedRule = `match /personnel/{documentId} {\n  allow read, write: if request.auth != null;\n}`;
+        console.error(
+          "Firestore Permission Error Detected!",
+          "\n\nACTION REQUIRED: You need to update your Firestore Security Rules in the Firebase Console to allow write access to the 'personnel' collection.",
+          "\n\nGo to Firebase Console -> Firestore Database -> Rules tab.",
+          "\n\nAdd or modify the following rule (TEMPORARY - for seeding only):",
+          `\n\n\`\`\`\n${suggestedRule}\n\`\`\``,
+          "\n\nEnsure you are logged in when clicking the 'Seed Personnel Data' button.",
+          "\n\nFull Error Details:",
+          error
+        );
+        toast({
+          variant: "destructive",
+          title: "Permission Denied",
+          description: "Could not add records. Please check the browser console for instructions on how to update Firestore rules.",
+        });
+      } else {
+        // Handle other errors
+        console.error("Error seeding personnel data:", error);
+        toast({
+          variant: "destructive",
+          title: "Seeding Failed",
+          description: error.message || "Could not add personnel records. Check the console for details.",
+        });
+      }
     } finally {
       setIsLoading(false);
     }
