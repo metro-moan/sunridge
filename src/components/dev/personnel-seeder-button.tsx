@@ -3,14 +3,11 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { db } from '@/lib/firebase';
+import { db, firebaseConfig } from '@/lib/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Database } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-
-// This tells TypeScript that __app_id is a global variable provided by the environment.
-declare const __app_id: string;
 
 // Dummy data based on src/lib/schemas/personnel.ts
 const dummyPersonnel = [
@@ -55,7 +52,7 @@ export function PersonnelSeederButton() {
 
   const handleSeed = async () => {
     setIsLoading(true);
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+    const appId = firebaseConfig.appId;
 
     try {
       const personnelCollectionPath = `artifacts/${appId}/public/data/personnel`;
