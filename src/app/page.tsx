@@ -12,21 +12,19 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!loading) {
-      if (user) {
-        // A user session exists.
-        // If the session prompt should be shown, redirect to login page where it will be displayed.
-        // Otherwise, proceed to the dashboard.
-        if (showSessionPrompt) {
-            router.replace('/login');
-        } else {
-            router.replace('/dashboard');
-        }
+      if (user && !showSessionPrompt) {
+        // User is fully authenticated, go to the dashboard.
+        router.replace('/dashboard');
       } else {
-        // No user, go to login.
+        // This covers two cases:
+        // 1. No user is logged in.
+        // 2. A user session was found, but the prompt needs to be shown.
+        // In both cases, the login page is the correct destination.
         router.replace('/login');
       }
     }
   }, [user, loading, showSessionPrompt, router]);
 
+  // Show a loading screen while the initial auth check and redirect logic runs.
   return <LoadingScreen />;
 }

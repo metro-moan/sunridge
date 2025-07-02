@@ -15,27 +15,34 @@ export default function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, loading, isLoggingOut } = useAuth();
+  const { user, loading, isLoggingOut, showSessionPrompt } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    // If auth state is not loading and there is no user, the user should not be here. Redirect to login.
-    // The case of a persisted session (`showSessionPrompt`) is handled by the root page router, not the layout.
-    if (!loading && !user) {
-      router.replace('/login');
+    // This effect is a robust guard for all protected routes.
+    // It waits until the auth state is fully resolved before making a decision.
+    if (!loading) {
+      if (!user || showSessionPrompt) {
+        // If there's no user, or if there's a user with a pending session prompt,
+        // the user is not fully authenticated for this layout. Redirect to login.
+        // The login page will handle showing the prompt or the login form.
+        router.replace('/login');
+      }
     }
-  }, [user, loading, router]);
+  }, [user, loading, showSessionPrompt, router]);
 
   if (isLoggingOut) {
     return <LoadingScreen message="Logging out..." />;
   }
 
-  // While loading or if no user, show loading screen to prevent flicker and unauthorized content.
-  if (loading || !user) {
+  // Show a loading screen while auth is pending, if there's no user,
+  // or if a session prompt is pending a user action. This prevents content flicker.
+  if (loading || !user || showSessionPrompt) {
     return <LoadingScreen message="Authenticating..."/>;
   }
 
-  // If authenticated, render the main app layout
+  // If we reach here, the user is authenticated and does not have a pending prompt.
+  // Render the main app layout.
   return (
     <AppProvider>
         <div className="w-full bg-muted/40">

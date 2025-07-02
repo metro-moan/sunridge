@@ -80,7 +80,7 @@ const LoginForm = () => {
     setLoading(true);
     try {
       await signInWithEmailPassword(values.email, values.password);
-      router.push('/dashboard');
+      // Let the main useEffect handle the redirect
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -116,7 +116,7 @@ const LoginForm = () => {
     setLoading(true);
     try {
       await signInWithGoogle();
-      router.push('/dashboard');
+      // Let the main useEffect handle the redirect
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -221,7 +221,7 @@ export default function LoginPage() {
 
     useEffect(() => {
         // This effect handles redirecting a user who has successfully authenticated
-        // but is still on the login page (e.g., after clicking "Continue Session").
+        // and does not need a session prompt (e.g., after an explicit login).
         if (!loading && user && !showSessionPrompt) {
             router.replace('/dashboard');
         }
@@ -234,6 +234,13 @@ export default function LoginPage() {
     if (showSessionPrompt && user) {
         return <SessionPrompt />;
     }
+    
+    // If there is no user, show the login form.
+    // Also handles the brief moment after logging out before a redirect might occur.
+    if (!user) {
+        return <LoginForm />;
+    }
 
-    return <LoginForm />;
+    // Fallback case: user exists, but we're waiting for the redirect effect to run.
+    return <LoadingScreen message="Redirecting..." />;
 }
