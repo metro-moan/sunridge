@@ -15,15 +15,19 @@ export default function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, loading } = useAuth();
+  const { user, loading, isLoggingOut, showSessionPrompt } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    // If auth state is not loading and there is no user, redirect to login
-    if (!loading && !user) {
+    // If auth state is not loading and there is no user or a session prompt is active, redirect to login
+    if (!loading && (!user || showSessionPrompt)) {
       router.replace('/login');
     }
-  }, [user, loading, router]);
+  }, [user, loading, showSessionPrompt, router]);
+
+  if (isLoggingOut) {
+    return <LoadingScreen message="Logging out..." />;
+  }
 
   // While loading or if no user, show loading screen to prevent flicker
   if (loading || !user) {

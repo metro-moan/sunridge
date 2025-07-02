@@ -1,7 +1,7 @@
 // src/app/(auth)/login/page.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -13,8 +13,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { signInWithEmailPassword, signInWithGoogle, requestPasswordReset } from '@/services/auth';
+import { signInWithEmailPassword, signInWithGoogle, requestPasswordReset, signOutUser } from '@/services/auth';
 import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/hooks/use-auth';
+import { LoadingScreen } from '@/components/layout/loading-screen';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -25,7 +29,44 @@ const resetSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email to reset your password.' }),
 });
 
-export default function LoginPage() {
+const SessionPrompt = () => {
+    const { user, setShowSessionPrompt } = useAuth();
+    const router = useRouter();
+    const [loading, setLoading] = useState(false);
+
+    const handleContinue = () => {
+        setShowSessionPrompt(false);
+        router.push('/dashboard');
+    }
+
+    const handleSwitchAccount = async () => {
+        setLoading(true);
+        await signOutUser();
+        // The onAuthStateChanged listener will handle state updates
+        // and this component will unmount.
+    }
+    
+    if (loading) return <LoadingScreen message="Signing out..."/>
+
+    return (
+         <Card className="w-full max-w-md shadow-2xl">
+            <CardHeader className="text-center">
+                <Avatar className="mx-auto h-20 w-20">
+                    <AvatarImage src={user?.photoURL || `https://placehold.co/100x100.png`} alt={user?.displayName || 'User'} data-ai-hint="person"/>
+                    <AvatarFallback>{user?.displayName?.charAt(0) || user?.email?.charAt(0) || 'U'}</AvatarFallback>
+                </Avatar>
+                <CardTitle className="mt-4 font-headline text-2xl">Welcome Back</CardTitle>
+                <CardDescription>{user?.displayName || user?.email}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                 <Button onClick={handleContinue} className="w-full">Continue Session</Button>
+                 <Button variant="outline" onClick={handleSwitchAccount} className="w-full">Use a Different Account</Button>
+            </CardContent>
+        </Card>
+    )
+}
+
+const LoginForm = () => {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
@@ -102,7 +143,7 @@ export default function LoginPage() {
   }
 
   return (
-    <Card className="w-full max-w-md shadow-2xl">
+      <Card className="w-full max-w-md shadow-2xl">
       <CardHeader className="text-center">
         <Leaf className="mx-auto h-12 w-12 text-primary" />
         <CardTitle className="mt-4 font-headline text-3xl">Welcome to Sunridge Pro</CardTitle>
@@ -172,5 +213,28 @@ export default function LoginPage() {
         </Button>
       </CardContent>
     </Card>
-  );
+  )
+}
+
+export default function LoginPage() {
+    const { user, loading, showSessionPrompt } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        // This effect handles redirecting a user who has successfully authenticated
+        // but is still on the login page (e.g., after clicking "Continue Session").
+        if (!loading && user && !showSessionPrompt) {
+            router.replace('/dashboard');
+        }
+    }, [user, loading, showSessionPrompt, router]);
+
+    if (loading) {
+        return <LoadingScreen message="Checking session..." />;
+    }
+
+    if (showSessionPrompt && user) {
+        return <SessionPrompt />;
+    }
+
+    return <LoginForm />;
 }

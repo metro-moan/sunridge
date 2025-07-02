@@ -20,14 +20,15 @@ import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
 export function UserNav() {
-  const { user } = useAuth();
+  const { user, setIsLoggingOut } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
   const handleLogout = async () => {
+    setIsLoggingOut(true); // Trigger the global loading screen
     try {
       await signOutUser();
-      router.push('/login');
+      // The onAuthStateChanged listener will redirect to /login
       toast({
         title: "Logged Out",
         description: "You have been successfully logged out.",
@@ -37,7 +38,8 @@ export function UserNav() {
             variant: "destructive",
             title: "Logout Failed",
             description: error.message || "An error occurred during logout."
-        })
+        });
+        setIsLoggingOut(false); // Turn off loading screen on error
     }
   };
 

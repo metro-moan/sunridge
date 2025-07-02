@@ -3,8 +3,20 @@
 
 import { useContext } from 'react';
 import { AuthContext } from '@/contexts/auth-context';
+import type { User } from 'firebase/auth';
+import type { Dispatch, SetStateAction } from 'react';
 
-export function useAuth() {
+interface AuthContextType {
+  user: User | null;
+  loading: boolean;
+  isLoggingOut: boolean;
+  setIsLoggingOut: Dispatch<SetStateAction<boolean>>;
+  showSessionPrompt: boolean;
+  setShowSessionPrompt: Dispatch<SetStateAction<boolean>>;
+}
+
+
+export function useAuth(): AuthContextType {
   const context = useContext(AuthContext);
   if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider');

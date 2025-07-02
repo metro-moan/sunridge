@@ -20,13 +20,13 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 export const firebaseConfig = {
-  apiKey: "I WILL REPLACE THIS",
-  authDomain: "I WILL REPLACE THIS",
+  apiKey: "AIzaSyDOV0pTkfZZUZswX_S4DOBvFTvuSq4TY3U",
+  authDomain: "sunridge-project.firebaseapp.com",
   projectId: "sunridge-project",
-  storageBucket: "I WILL REPLACE THIS",
-  messagingSenderId: "I WILL REPLACE THIS",
-  appId: "I WILL REPLACE THIS",
-  measurementId: "I WILL REPLACE THIS"
+  storageBucket: "sunridge-project.firebasestorage.app",
+  messagingSenderId: "1024559680050",
+  appId: "1:1024559680050:web:1074372a3fc86c77af0a2b",
+  measurementId: "G-9P9893N4TE"
 };
 
 // Initialize Firebase

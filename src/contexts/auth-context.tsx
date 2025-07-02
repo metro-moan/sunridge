@@ -1,13 +1,17 @@
 // src/contexts/auth-context.tsx
 'use client';
 
-import React, { createContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useState, useEffect, ReactNode, Dispatch, SetStateAction } from 'react';
 import type { User } from 'firebase/auth';
 import { onAuthChange, checkSessionPersistence } from '@/services/auth';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  isLoggingOut: boolean;
+  setIsLoggingOut: Dispatch<SetStateAction<boolean>>;
+  showSessionPrompt: boolean;
+  setShowSessionPrompt: Dispatch<SetStateAction<boolean>>;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -19,16 +23,31 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [showSessionPrompt, setShowSessionPrompt] = useState(false);
 
   useEffect(() => {
     let unsubscribe: (() => void) | undefined;
+    let isInitialAuth = true;
 
     const initializeAuth = async () => {
       try {
         await checkSessionPersistence();
         unsubscribe = onAuthChange((firebaseUser) => {
-          setUser(firebaseUser);
+          if (firebaseUser) {
+            // If it's the initial check and a user is found, show the prompt.
+            if (isInitialAuth) {
+              setShowSessionPrompt(true);
+            }
+            setUser(firebaseUser);
+          } else {
+            // If no user, clear all related state.
+            setUser(null);
+            setShowSessionPrompt(false);
+            setIsLoggingOut(false);
+          }
           setLoading(false);
+          isInitialAuth = false; // Subsequent changes are not initial.
         });
       } catch (error) {
         console.error("Failed to initialize auth persistence:", error);
@@ -46,7 +65,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   }, []);
 
-  const value = { user, loading };
+  const value = { user, loading, isLoggingOut, setIsLoggingOut, showSessionPrompt, setShowSessionPrompt };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
