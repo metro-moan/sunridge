@@ -1,5 +1,24 @@
-import { redirect } from 'next/navigation';
+// src/app/page.tsx
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/hooks/use-auth';
+import { LoadingScreen } from '@/components/layout/loading-screen';
 
 export default function HomePage() {
-  redirect('/dashboard');
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading) {
+      if (user) {
+        router.replace('/dashboard');
+      } else {
+        router.replace('/login');
+      }
+    }
+  }, [user, loading, router]);
+
+  return <LoadingScreen />;
 }

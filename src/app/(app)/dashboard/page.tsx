@@ -1,3 +1,6 @@
+// src/app/(app)/dashboard/page.tsx
+'use client';
+
 import { StatCard } from "@/components/dashboard/stat-card";
 import { SmartTipCard } from "@/components/dashboard/smart-tip-card";
 import {
@@ -18,6 +21,7 @@ import {
 import type { StatCard as StatCardData } from "@/components/dashboard/stat-card";
 import { Briefcase, DollarSign, Tractor, Users, UsersRound, Wrench } from "lucide-react";
 import { formatDistanceToNow } from 'date-fns';
+import { useAuth } from '@/hooks/use-auth';
 
 // Mock data based on farmAggregates.ts schema
 const aggregateStats: StatCardData[] = [
@@ -62,11 +66,22 @@ const ventureSummaries = [
 
 
 export default function DashboardPage() {
+  const { user } = useAuth();
+  
+  const getGreeting = () => {
+    const hours = new Date().getHours();
+    if (hours < 12) return "Good Morning";
+    if (hours < 18) return "Good Afternoon";
+    return "Good Evening";
+  }
+
+  const displayName = user?.displayName || 'User';
+
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold font-headline tracking-tight">
-          Good Morning, Sunridge!
+          {getGreeting()}, {displayName}!
         </h1>
         <p className="text-muted-foreground">
           Here's a snapshot of your farm's performance and key summaries.
