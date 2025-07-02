@@ -43,8 +43,6 @@ const analytics = typeof window !== 'undefined' ? getAnalytics(app) : undefined;
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-console.log("Firebase initialized with Auth and Firestore from firebase.ts!");
-
 // Export services and common auth utilities
 export {
   app,
