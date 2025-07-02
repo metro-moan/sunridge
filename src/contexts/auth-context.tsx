@@ -8,8 +8,9 @@ import { onAuthChange, checkSessionPersistence } from '@/services/auth';
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  isLoggingOut: boolean;
-  setIsLoggingOut: Dispatch<SetStateAction<boolean>>;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  loadingMessage: string;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
   showSessionPrompt: boolean;
   setShowSessionPrompt: Dispatch<SetStateAction<boolean>>;
 }
@@ -23,7 +24,7 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState('Checking session...');
   const [showSessionPrompt, setShowSessionPrompt] = useState(false);
 
   useEffect(() => {
@@ -44,9 +45,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
             // If no user, clear all related state.
             setUser(null);
             setShowSessionPrompt(false);
-            setIsLoggingOut(false);
           }
           setLoading(false);
+          setLoadingMessage('Authenticating...'); // Reset message for future loads
           isInitialAuth = false; // Subsequent changes are not initial.
         });
       } catch (error) {
@@ -65,7 +66,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   }, []);
 
-  const value = { user, loading, isLoggingOut, setIsLoggingOut, showSessionPrompt, setShowSessionPrompt };
+  const value = { user, loading, setLoading, loadingMessage, setLoadingMessage, showSessionPrompt, setShowSessionPrompt };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

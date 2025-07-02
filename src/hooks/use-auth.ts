@@ -9,8 +9,9 @@ import type { Dispatch, SetStateAction } from 'react';
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  isLoggingOut: boolean;
-  setIsLoggingOut: Dispatch<SetStateAction<boolean>>;
+  setLoading: Dispatch<SetStateAction<boolean>>;
+  loadingMessage: string;
+  setLoadingMessage: Dispatch<SetStateAction<string>>;
   showSessionPrompt: boolean;
   setShowSessionPrompt: Dispatch<SetStateAction<boolean>>;
 }

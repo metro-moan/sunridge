@@ -15,7 +15,7 @@ export default function AppLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, loading, isLoggingOut, showSessionPrompt } = useAuth();
+  const { user, loading, showSessionPrompt, loadingMessage } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -31,14 +31,10 @@ export default function AppLayout({
     }
   }, [user, loading, showSessionPrompt, router]);
 
-  if (isLoggingOut) {
-    return <LoadingScreen message="Logging out..." />;
-  }
-
   // Show a loading screen while auth is pending, if there's no user,
   // or if a session prompt is pending a user action. This prevents content flicker.
   if (loading || !user || showSessionPrompt) {
-    return <LoadingScreen message="Authenticating..."/>;
+    return <LoadingScreen message={loadingMessage}/>;
   }
 
   // If we reach here, the user is authenticated and does not have a pending prompt.

@@ -30,23 +30,18 @@ const resetSchema = z.object({
 });
 
 const SessionPrompt = () => {
-    const { user, setShowSessionPrompt } = useAuth();
-    const [loading, setLoading] = useState(false);
+    const { user, setShowSessionPrompt, setLoading, setLoadingMessage } = useAuth();
 
     const handleContinue = () => {
         setShowSessionPrompt(false);
-        // The useEffect in LoginPage will now handle the redirect.
     }
 
     const handleSwitchAccount = async () => {
+        setLoadingMessage("Signing out...");
         setLoading(true);
         await signOutUser();
-        // The onAuthStateChanged listener will handle state updates
-        // and this component will unmount, causing LoginPage to show the login form.
     }
     
-    if (loading) return <LoadingScreen message="Signing out..."/>
-
     return (
          <Card className="w-full max-w-md shadow-2xl">
             <CardHeader className="text-center">
@@ -66,9 +61,8 @@ const SessionPrompt = () => {
 }
 
 const LoginForm = () => {
-  const router = useRouter();
   const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
+  const { loading, setLoading, setLoadingMessage } = useAuth();
   const [isResetView, setIsResetView] = useState(false);
 
   const form = useForm({
@@ -77,22 +71,22 @@ const LoginForm = () => {
   });
 
   const handleLogin = async (values: z.infer<typeof loginSchema>) => {
+    setLoadingMessage("Logging in...");
     setLoading(true);
     try {
       await signInWithEmailPassword(values.email, values.password);
-      // Let the main useEffect handle the redirect
     } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Login Failed',
         description: error.message || 'An unknown error occurred.',
       });
-    } finally {
       setLoading(false);
     }
   };
   
   const handlePasswordReset = async (values: z.infer<typeof resetSchema>) => {
+      setLoadingMessage("Sending reset link...");
       setLoading(true);
       try {
         await requestPasswordReset(values.email);
@@ -113,17 +107,16 @@ const LoginForm = () => {
   }
 
   const handleGoogleLogin = async () => {
+    setLoadingMessage("Signing in with Google...");
     setLoading(true);
     try {
       await signInWithGoogle();
-      // Let the main useEffect handle the redirect
     } catch (error: any) {
       toast({
         variant: 'destructive',
         title: 'Google Login Failed',
         description: error.message || 'An unknown error occurred.',
       });
-    } finally {
       setLoading(false);
     }
   };
@@ -216,31 +209,26 @@ const LoginForm = () => {
 }
 
 export default function LoginPage() {
-    const { user, loading, showSessionPrompt } = useAuth();
+    const { user, loading, showSessionPrompt, loadingMessage } = useAuth();
     const router = useRouter();
 
     useEffect(() => {
-        // This effect handles redirecting a user who has successfully authenticated
-        // and does not need a session prompt (e.g., after an explicit login).
         if (!loading && user && !showSessionPrompt) {
             router.replace('/dashboard');
         }
     }, [user, loading, showSessionPrompt, router]);
 
     if (loading) {
-        return <LoadingScreen message="Checking session..." />;
+        return <LoadingScreen message={loadingMessage} />;
     }
 
     if (showSessionPrompt && user) {
         return <SessionPrompt />;
     }
     
-    // If there is no user, show the login form.
-    // Also handles the brief moment after logging out before a redirect might occur.
     if (!user) {
         return <LoginForm />;
     }
 
-    // Fallback case: user exists, but we're waiting for the redirect effect to run.
     return <LoadingScreen message="Redirecting..." />;
 }
