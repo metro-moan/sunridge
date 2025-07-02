@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { cn, singularize } from '@/lib/utils';
 import { Tractor, ArrowLeft } from 'lucide-react';
-import { useAppContext } from '@/contexts/app-context';
+import { useAppDispatch } from '@/contexts/app-context'; // Updated hook
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 // This is the "dedicated page" view, displayed when isDetailView is true.
@@ -39,7 +39,9 @@ function AssetDetailView({ asset, onBack }: { asset: Category; onBack: () => voi
 
 // This is the main page component.
 export default function AssetsPage() {
-  const { setAddNewButtonText, setIsOverviewPage } = useAppContext();
+  // This component now only consumes the dispatch functions, which are stable.
+  // It will no longer re-render when the context state changes.
+  const { setAddNewButtonText, setIsOverviewPage } = useAppDispatch();
 
   const [isDetailView, setIsDetailView] = useState(false);
   const [selectedAsset, setSelectedAsset] = useState<Category | null>(null);

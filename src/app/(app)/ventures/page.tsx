@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { cn, singularize } from '@/lib/utils';
 import { Briefcase, ArrowLeft } from 'lucide-react';
-import { useAppContext } from '@/contexts/app-context';
+import { useAppDispatch } from '@/contexts/app-context'; // Updated hook
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 // This is the "dedicated page" view.
@@ -39,7 +39,7 @@ function VentureDetailView({ venture, onBack }: { venture: Category; onBack: () 
 
 // This is the main page component.
 export default function VenturesPage() {
-  const { setAddNewButtonText, setIsOverviewPage } = useAppContext();
+  const { setAddNewButtonText, setIsOverviewPage } = useAppDispatch();
   const [isDetailView, setIsDetailView] = useState(false);
   const [selectedVenture, setSelectedVenture] = useState<Category | null>(null);
   const [notes, setNotes] = useState<Record<string, string[]>>({});

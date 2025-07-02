@@ -4,7 +4,7 @@
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useAppContext } from "@/contexts/app-context";
+import { useAppState } from "@/contexts/app-context"; // Updated hook
 import {
   Tooltip,
   TooltipContent,
@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/tooltip";
 
 export function AddNewButton() {
-  const { addNewButtonText, isOverviewPage } = useAppContext();
+  // This component now only consumes the state, so it will re-render when the text changes.
+  const { addNewButtonText, isOverviewPage } = useAppState(); 
   
   const handleClick = () => {
     // This is a placeholder for the actual "Add New" functionality.
