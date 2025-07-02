@@ -31,19 +31,18 @@ const resetSchema = z.object({
 
 const SessionPrompt = () => {
     const { user, setShowSessionPrompt } = useAuth();
-    const router = useRouter();
     const [loading, setLoading] = useState(false);
 
     const handleContinue = () => {
         setShowSessionPrompt(false);
-        router.push('/dashboard');
+        // The useEffect in LoginPage will now handle the redirect.
     }
 
     const handleSwitchAccount = async () => {
         setLoading(true);
         await signOutUser();
         // The onAuthStateChanged listener will handle state updates
-        // and this component will unmount.
+        // and this component will unmount, causing LoginPage to show the login form.
     }
     
     if (loading) return <LoadingScreen message="Signing out..."/>
