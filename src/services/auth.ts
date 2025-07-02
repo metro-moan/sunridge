@@ -12,7 +12,7 @@ import {
   setPersistence,
   browserLocalPersistence,
   sendPasswordResetEmail,
-  updateProfile,
+  updateProfile as firebaseUpdateProfile, // Aliased to prevent naming conflicts
 } from '@/lib/firebase';
 import type { User, UserCredential } from 'firebase/auth';
 
@@ -47,7 +47,7 @@ export async function signUpUser(email: string, password: string): Promise<UserC
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     // You can update the user's profile here if needed, e.g., with a display name
-    await updateProfile(userCredential.user, {
+    await firebaseUpdateProfile(userCredential.user, { // Use aliased import
         displayName: email.split('@')[0] || 'New User',
     });
     return userCredential;
@@ -89,7 +89,7 @@ export async function signInWithGoogle(): Promise<UserCredential> {
         return result;
     } catch (error) {
         console.error("Error signing in with Google:", error);
-        throw error; // Re-throw the error for the component to handle
+        throw error; // Re-throw the component to handle
     }
 }
 
@@ -117,5 +117,25 @@ export async function requestPasswordReset(email: string): Promise<void> {
   } catch (error) {
     console.error("Error sending password reset email:", error);
     throw error;
+  }
+}
+
+/**
+ * Updates a user's profile in Firebase Authentication (e.g., displayName, photoURL).
+ * This function wraps the Firebase Auth `updateProfile` method.
+ * @param user The Firebase User object (usually `auth.currentUser`).
+ * @param profileUpdates An object containing the profile properties to update (e.g., { displayName: 'New Name' }).
+ * @returns A Promise that resolves when the profile is updated.
+ */
+export async function updateProfile(user: User, profileUpdates: { displayName?: string | null; photoURL?: string | null; }) {
+  try {
+    // Ensure a user object is provided
+    if (!user) {
+      throw new Error("No authenticated user found to update profile.");
+    }
+    await firebaseUpdateProfile(user, profileUpdates);
+  } catch (error) {
+    console.error('Error updating Firebase Auth profile:', error);
+    throw error; // Re-throw to be handled by the calling component
   }
 }
