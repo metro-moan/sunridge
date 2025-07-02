@@ -175,7 +175,7 @@ export default function CustomersSection() {
                 <CardTitle>Farm Customers</CardTitle>
                 <CardDescription>Manage all farm customers and client records.</CardDescription>
             </div>
-            <CustomerDialog onSave={handleSave}>
+            <CustomerDialog onSave={handleSaveCustomer}>
                 <Button>
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Add New Customer
@@ -210,7 +210,7 @@ export default function CustomersSection() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <CustomerDialog customer={customer} onSave={handleSave}>
+                    <CustomerDialog customer={customer} onSave={handleSaveCustomer}>
                        <Button variant="ghost" size="icon">
                             <MoreHorizontal className="h-4 w-4" />
                         </Button>
