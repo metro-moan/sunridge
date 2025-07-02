@@ -1,9 +1,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import {
-  DollarSign,
   Tractor,
-  UsersRound,
   Package,
   Home,
   Briefcase,
@@ -16,8 +14,6 @@ import {
   Fuel,
   FerrisWheel,
   Beef,
-  ShieldCheck,
-  Truck,
 } from "lucide-react";
 
 export type NavItem = {
@@ -63,12 +59,10 @@ export const mockCategories: Record<CategoryType, Category[]> = {
   ],
 };
 
-// Helper to generate slugs for URLs
-const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
-
 // --- Dynamically Generated Navigation Items ---
 // This builds the navigation structure based on the mockCategories data.
 export const navItems: NavItem[] = [
+  { href: "/dashboard", icon: Home, label: "Dashboard" },
   { href: "/store", icon: Store, label: "Store" },
   {
     href: "/ventures",
