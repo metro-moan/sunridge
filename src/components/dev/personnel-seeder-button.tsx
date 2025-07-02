@@ -9,6 +9,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Database } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
+// This tells TypeScript that __app_id is a global variable provided by the environment.
+declare const __app_id: string;
+
 // Dummy data based on src/lib/schemas/personnel.ts
 const dummyPersonnel = [
   {
@@ -53,8 +56,8 @@ export function PersonnelSeederButton() {
   const handleSeed = async () => {
     setIsLoading(true);
     try {
-      // NOTE: Using 'personnel' as the collection path, which is the standard for client-side access.
-      const personnelCollection = collection(db, 'personnel');
+      const personnelCollectionPath = `artifacts/${__app_id}/public/data/personnel`;
+      const personnelCollection = collection(db, personnelCollectionPath);
       
       const promises = dummyPersonnel.map(person => addDoc(personnelCollection, person));
       await Promise.all(promises);
@@ -65,7 +68,7 @@ export function PersonnelSeederButton() {
       });
     } catch (error: any) {
       if (error.code === 'permission-denied') {
-        const suggestedRule = `match /personnel/{documentId} {\n  allow read, write: if request.auth != null;\n}`;
+        const suggestedRule = `match /artifacts/${__app_id}/public/data/personnel/{documentId} {\n  allow read, write: if request.auth != null;\n}`;
         console.error(
           "Firestore Permission Error Detected!",
           "\n\nACTION REQUIRED: You need to update your Firestore Security Rules in the Firebase Console to allow write access to the 'personnel' collection.",
