@@ -1,10 +1,10 @@
-
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/use-auth';
 
 const IDLE_TIMEOUT_MS = 15000; // 15 seconds
 const CLOSE_DELAY_MS = 5000;  // 5 seconds after idle
@@ -19,6 +19,8 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
   const idleTimerRef = useRef<NodeJS.Timeout>();
   const closeTimerRef = useRef<NodeJS.Timeout>();
   const phoneRef = useRef<HTMLDivElement>(null);
+  const { user } = useAuth();
+  const displayName = user?.displayName || 'Sunridge Admin';
 
   useEffect(() => {
     const startIdleTimer = () => {
@@ -78,7 +80,7 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
             <div className="absolute left-1/2 top-4 h-3 w-3 -translate-x-1/2 rounded-full bg-black/50 border border-white/10"></div>
             
             <header className="flex h-16 flex-shrink-0 items-center justify-between border-b border-white/10 px-6 pt-2">
-                <h3 className="font-headline text-lg font-bold">Sunridge Admin</h3>
+                <h3 className="font-headline text-lg font-bold truncate">{displayName}</h3>
                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={() => onOpenChange(false)}>
                     <X className="h-5 w-5" />
                     <span className="sr-only">Close Messages</span>
