@@ -22,6 +22,9 @@ import type { StatCard as StatCardData } from "@/components/dashboard/stat-card"
 import { Briefcase, DollarSign, Tractor, Users, UsersRound, Wrench } from "lucide-react";
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/hooks/use-auth';
+// --- TEMPORARY: Import for seeder button ---
+import { PersonnelSeederButton } from '@/components/dev/personnel-seeder-button';
+// --- END TEMPORARY ---
 
 // Mock data based on farmAggregates.ts schema
 const aggregateStats: StatCardData[] = [
@@ -132,6 +135,9 @@ export default function DashboardPage() {
           <SmartTipCard />
         </div>
       </div>
+      {/* --- TEMPORARY: Seeder button for development --- */}
+      <PersonnelSeederButton />
+      {/* --- END TEMPORARY --- */}
     </div>
   );
 }
