@@ -13,8 +13,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { signInWithEmailPassword, signInWithGoogle, requestPasswordReset, signOutUser } from '@/services/auth';
-import { Separator } from '@/components/ui/separator';
+import { signInWithEmailPassword, requestPasswordReset, signOutUser } from '@/services/auth';
 import { useAuth } from '@/hooks/use-auth';
 import { LoadingScreen } from '@/components/layout/loading-screen';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -106,21 +105,6 @@ const LoginForm = () => {
       }
   }
 
-  const handleGoogleLogin = async () => {
-    setLoadingMessage("Signing in with Google...");
-    setLoading(true);
-    try {
-      await signInWithGoogle();
-    } catch (error: any) {
-      toast({
-        variant: 'destructive',
-        title: 'Google Login Failed',
-        description: error.message || 'An unknown error occurred.',
-      });
-      setLoading(false);
-    }
-  };
-
   const onSubmit = (values: any) => {
     if (isResetView) {
         handlePasswordReset(values);
@@ -191,18 +175,6 @@ const LoginForm = () => {
                 {isResetView ? "Back to Login" : "Forgot Password?"}
             </Button>
         </div>
-
-        <Separator className="my-6" />
-
-        <div className="text-center text-sm text-muted-foreground mb-4">Or sign in with</div>
-        <Button variant="outline" className="w-full" onClick={handleGoogleLogin} disabled={loading}>
-          {loading ? (
-             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          ) : (
-             <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512"><path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 126 21.2 173.4 58.2l-67.2 64.7C324.5 97.4 289.3 80 248 80c-82.6 0-150 67.4-150 150s67.4 150 150 150c94.5 0 135.3-72.2 138.8-106.3H248v-85.3h236.1c2.3 12.7 3.9 26.9 3.9 41.4z"></path></svg>
-          )}
-          Google
-        </Button>
       </CardContent>
     </Card>
   )
