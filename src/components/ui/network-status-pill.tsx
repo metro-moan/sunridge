@@ -36,6 +36,8 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
 
   useEffect(() => {
     const updateStatus = () => {
+      if (typeof navigator === 'undefined') return;
+
       if (!navigator.onLine) {
         setNetworkStatus({
           text: 'Offline',
@@ -96,7 +98,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
   }, []);
 
   const handleSync = () => {
-    if (!navigator.onLine) return;
+    if (networkStatus.text === 'Offline' || isSyncing) return;
     setIsSyncing(true);
     setTimeout(() => {
       setIsSyncing(false);
@@ -105,7 +107,6 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
 
   const handleSearchIconClick = () => {
     if (isSearchExpanded) {
-        // If already expanded, maybe submit search or just blur
         inputRef.current?.blur();
     } else {
         setIsSearchExpanded(true);
@@ -139,7 +140,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
             <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 shrink-0"
+                className="h-8 w-8 shrink-0 rounded-full"
                 onClick={handleSearchIconClick}
             >
                 <Search className="h-4 w-4" />
@@ -171,7 +172,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-8 w-8 shrink-0"
+                className="h-8 w-8 shrink-0 rounded-full"
                 onClick={handleSync}
                 disabled={isSyncing || text === 'Offline'}
               >
