@@ -173,7 +173,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 className={cn(
                   'h-full flex-1 bg-transparent border-0 text-base placeholder:text-muted-foreground',
                   'rounded-full',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-background',
+                  'focus:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-background',
                   'transition-all duration-300 ease-in-out',
                   isSearchExpanded ? 'w-full opacity-100 pl-2' : 'w-0 p-0 opacity-0'
                 )}
