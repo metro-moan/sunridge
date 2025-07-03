@@ -30,7 +30,7 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
   const closeTimerRef = useRef<NodeJS.Timeout>();
   const phoneRef = useRef<HTMLDivElement>(null);
   const { user } = useAuth();
-  const headerTitle = "Messages";
+  const headerTitle = user?.displayName || user?.email || "Messages";
 
   useEffect(() => {
     const startIdleTimer = () => {
