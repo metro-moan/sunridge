@@ -93,14 +93,14 @@ export default {
         },
         'glow-green': {
             '0%': { boxShadow: '0 0 0px 0px hsla(140, 70%, 50%, 0)' },
-            '40%': { boxShadow: '0 0 20px 4px hsla(140, 70%, 50%, 0.5)' },
-            '80%': { boxShadow: '0 0 20px 4px hsla(140, 70%, 50%, 0.5)' },
+            '10%': { boxShadow: '0 0 20px 4px hsla(140, 70%, 50%, 0.5)' },
+            '90%': { boxShadow: '0 0 20px 4px hsla(140, 70%, 50%, 0.5)' },
             '100%': { boxShadow: '0 0 0px 0px hsla(140, 70%, 50%, 0)' },
         },
         'glow-red': {
             '0%': { boxShadow: '0 0 0px 0px hsl(var(--destructive) / 0)' },
-            '40%': { boxShadow: '0 0 20px 4px hsl(var(--destructive) / 0.5)' },
-            '80%': { boxShadow: '0 0 20px 4px hsl(var(--destructive) / 0.5)' },
+            '10%': { boxShadow: '0 0 20px 4px hsl(var(--destructive) / 0.5)' },
+            '90%': { boxShadow: '0 0 20px 4px hsl(var(--destructive) / 0.5)' },
             '100%': { boxShadow: '0 0 0px 0px hsl(var(--destructive) / 0)' },
         },
       },
