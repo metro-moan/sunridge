@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef } from 'react';
@@ -45,7 +46,7 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
   return (
     <div
       className={cn(
-        'relative flex items-center justify-end transition-all duration-300 ease-in-out',
+        'relative flex items-center justify-end transition-[width] duration-500 ease-in-out',
         isExpanded ? 'w-full max-w-[250px]' : 'w-8',
         className
       )}
@@ -67,7 +68,8 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
         onFocus={handleFocus}
         onBlur={handleBlur}
         className={cn(
-          'h-8 rounded-lg bg-background transition-all duration-300 ease-in-out',
+          'h-8 rounded-lg bg-background transition-[padding,opacity] duration-300 ease-in-out',
+          'focus-visible:ring-1 focus-visible:ring-muted-foreground/70 focus-visible:ring-offset-0',
           isExpanded ? 'w-full pl-8 opacity-100' : 'w-0 pl-0 opacity-0 pointer-events-none'
         )}
       />
