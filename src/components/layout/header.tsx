@@ -41,7 +41,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import React from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { MessagesPhone } from "./messages-phone";
-import { ExpandableSearch } from "@/components/ui/expandable-search";
+import { NetworkStatusPill } from "../ui/network-status-pill";
 
 const MobileNavLink = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
@@ -145,7 +145,7 @@ export function Header() {
         </div>
 
         <div className="flex w-full flex-1 items-center justify-center">
-          <ExpandableSearch onSearchChange={(query) => console.log('Search query:', query)} />
+          <NetworkStatusPill onSearch={(query) => console.log('Search query:', query)} />
         </div>
 
         <div className="flex items-center gap-x-2">
