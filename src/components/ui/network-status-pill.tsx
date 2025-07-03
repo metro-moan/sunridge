@@ -26,6 +26,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
   const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'success' | 'error'>('idle');
   
   const [networkStatus, setNetworkStatus] = useState<NetworkStatus>({
     text: 'Online',
@@ -98,10 +99,22 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
   }, []);
 
   const handleSync = () => {
-    if (networkStatus.text === 'Offline' || isSyncing) return;
+    if (isSyncing) return;
+
+    if (networkStatus.text === 'Offline') {
+      setSyncStatus('error');
+      setTimeout(() => setSyncStatus('idle'), 1500); // Reset after animation
+      return;
+    }
+
     setIsSyncing(true);
+    setSyncStatus('idle'); // Reset any previous glow
+
+    // Simulate sync success
     setTimeout(() => {
       setIsSyncing(false);
+      setSyncStatus('success');
+      setTimeout(() => setSyncStatus('idle'), 1500); // Reset after animation
     }, 2000); // Simulate sync duration
   };
 
@@ -133,6 +146,10 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
         className={cn(
           'relative flex h-10 items-center justify-between rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out',
           isSearchExpanded ? 'w-[300px] justify-start' : 'w-auto',
+           {
+            'animate-glow-green': syncStatus === 'success',
+            'animate-glow-red': syncStatus === 'error',
+          },
           className
         )}
       >
@@ -207,4 +224,3 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     </TooltipProvider>
   );
 }
-
