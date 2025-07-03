@@ -14,7 +14,7 @@ interface NetworkStatusPillProps {
   placeholder?: string;
 }
 
-type NetworkStatus = {
+type NetworkStatusType = {
   text: 'Fast' | 'Moderate' | 'Slow' | 'Offline' | 'Online';
   Icon: React.ElementType;
   color: string;
@@ -28,7 +28,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
   const inputRef = useRef<HTMLInputElement>(null);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'success' | 'error'>('idle');
   
-  const [networkStatus, setNetworkStatus] = useState<NetworkStatus>({
+  const [networkStatus, setNetworkStatus] = useState<NetworkStatusType>({
     text: 'Online',
     Icon: Wifi,
     color: 'text-green-500',
@@ -61,7 +61,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
       }
 
       const { effectiveType, downlink = 0, rtt = 0 } = connection;
-      let text: NetworkStatus['text'] = 'Fast';
+      let text: NetworkStatusType['text'] = 'Fast';
       let color = 'text-green-500';
 
       if (downlink < 1.5 || rtt > 500 || effectiveType === '2g') {
@@ -171,7 +171,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 onFocus={() => setIsSearchExpanded(true)}
                 onBlur={handleBlur}
                 className={cn(
-                    'h-8 bg-transparent border-0 ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all duration-300 ease-in-out',
+                    'h-8 bg-transparent border-0 rounded-full ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all duration-300 ease-in-out',
                     isSearchExpanded ? 'w-full opacity-100 pl-1' : 'w-0 opacity-0 p-0'
                 )}
             />
