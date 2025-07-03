@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Input } from '@/components/ui/input';
@@ -18,7 +18,6 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [query, setQuery] = useState('');
-  const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFocus = () => {
@@ -26,7 +25,7 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
   };
 
   const handleBlur = () => {
-    if (!query.trim()) {
+    if (query.trim() === '') {
       setIsExpanded(false);
     }
   };
@@ -42,26 +41,9 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
       onSearchChange(e.target.value);
     }
   };
-  
-  // Collapse on click outside
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        if (!query.trim()) {
-            setIsExpanded(false);
-        }
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [containerRef, query]);
-
 
   return (
     <div
-      ref={containerRef}
       className={cn(
         'relative flex items-center justify-end transition-all duration-300 ease-in-out',
         isExpanded ? 'w-full max-w-sm' : 'w-10',
@@ -70,9 +52,9 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
     >
       <Search
         className={cn(
-          'absolute h-5 w-5 text-muted-foreground transition-colors duration-300',
-           isExpanded ? 'left-3' : 'left-1/2 -translate-x-1/2',
-           !isExpanded && 'cursor-pointer hover:text-foreground'
+          'absolute h-5 w-5 text-muted-foreground transition-all duration-300',
+          isExpanded ? 'left-3' : 'left-1/2 -translate-x-1/2',
+          !isExpanded && 'cursor-pointer hover:text-foreground'
         )}
         onClick={!isExpanded ? handleSearchIconClick : undefined}
       />
