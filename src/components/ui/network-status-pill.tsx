@@ -144,7 +144,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     <TooltipProvider>
       <div
         className={cn(
-          'relative flex h-10 items-center justify-between rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out',
+          'relative flex h-10 items-center justify-between rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background',
           isSearchExpanded ? 'w-[300px]' : 'w-auto',
            {
             'animate-glow-green': syncStatus === 'success',
@@ -153,7 +153,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
           className
         )}
       >
-        <div className="flex flex-1 items-center">
+        <div className="flex flex-1 items-center h-full">
             <Button
                 variant="ghost"
                 size="icon"
@@ -171,11 +171,9 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 onFocus={() => setIsSearchExpanded(true)}
                 onBlur={handleBlur}
                 className={cn(
-                    // Base styles for a seamless input
-                    'h-full flex-1 border-0 bg-transparent text-base ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0',
-                    'transition-all duration-300 ease-in-out placeholder:text-muted-foreground',
-                    // Conditionally apply styles for expansion
-                    isSearchExpanded ? 'opacity-100 pl-2' : 'w-0 p-0 opacity-0'
+                  'h-full flex-1 bg-transparent border-0 rounded-full text-base placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0',
+                  'transition-all duration-300 ease-in-out',
+                  isSearchExpanded ? 'opacity-100 pl-2' : 'w-0 p-0 opacity-0'
                 )}
             />
         </div>
