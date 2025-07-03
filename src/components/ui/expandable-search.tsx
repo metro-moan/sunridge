@@ -46,14 +46,14 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
     <div
       className={cn(
         'relative flex items-center justify-end transition-all duration-300 ease-in-out',
-        isExpanded ? 'w-full max-w-xs' : 'w-9',
+        isExpanded ? 'w-full max-w-[250px]' : 'w-8',
         className
       )}
     >
       <Search
         className={cn(
-          'absolute h-5 w-5 text-muted-foreground transition-all duration-300',
-          isExpanded ? 'left-3' : 'left-1/2 -translate-x-1/2',
+          'absolute h-4 w-4 text-muted-foreground transition-all duration-300',
+          isExpanded ? 'left-2' : 'left-1/2 -translate-x-1/2',
           !isExpanded && 'cursor-pointer hover:text-foreground'
         )}
         onClick={!isExpanded ? handleSearchIconClick : undefined}
@@ -67,8 +67,8 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
         onFocus={handleFocus}
         onBlur={handleBlur}
         className={cn(
-          'h-9 rounded-lg bg-background transition-all duration-300 ease-in-out',
-          isExpanded ? 'w-full pl-10 opacity-100' : 'w-0 pl-0 opacity-0 pointer-events-none'
+          'h-8 rounded-lg bg-background transition-all duration-300 ease-in-out',
+          isExpanded ? 'w-full pl-8 opacity-100' : 'w-0 pl-0 opacity-0 pointer-events-none'
         )}
       />
     </div>
