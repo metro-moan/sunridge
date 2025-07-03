@@ -2,11 +2,11 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Cloud, Wifi, WifiOff, Loader2 } from 'lucide-react';
+import { Cloud, Wifi, WifiOff, Loader2, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { ExpandableSearch } from './expandable-search';
+import { Input } from '@/components/ui/input';
 
 interface NetworkStatusPillProps {
   onSearch?: (query: string) => void;
@@ -21,9 +21,12 @@ type NetworkStatus = {
   details: string;
 };
 
-export function NetworkStatusPill({ onSearch, className, placeholder }: NetworkStatusPillProps) {
+export function NetworkStatusPill({ onSearch, className, placeholder = 'Search...' }: NetworkStatusPillProps) {
   const [isSyncing, setIsSyncing] = useState(false);
   const [isSearchExpanded, setIsSearchExpanded] = useState(false);
+  const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  
   const [networkStatus, setNetworkStatus] = useState<NetworkStatus>({
     text: 'Online',
     Icon: Wifi,
@@ -100,21 +103,66 @@ export function NetworkStatusPill({ onSearch, className, placeholder }: NetworkS
     }, 2000); // Simulate sync duration
   };
 
+  const handleSearchIconClick = () => {
+    if (isSearchExpanded) {
+        // If already expanded, maybe submit search or just blur
+        inputRef.current?.blur();
+    } else {
+        setIsSearchExpanded(true);
+        inputRef.current?.focus();
+    }
+  };
+  
+  const handleBlur = () => {
+    if (query.trim() === '') {
+      setIsSearchExpanded(false);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setQuery(e.target.value);
+    onSearch?.(e.target.value);
+  };
+
   const { Icon, text, color, details } = networkStatus;
 
   return (
     <TooltipProvider>
       <div
         className={cn(
-          'relative flex h-10 items-center justify-center rounded-full bg-muted/60 p-1 pl-2.5 shadow-md backdrop-blur-sm transition-all duration-300 ease-in-out',
-          isSearchExpanded ? 'bg-background' : 'hover:bg-muted',
+          'relative flex h-10 items-center justify-between rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out',
+          isSearchExpanded ? 'w-[300px] justify-start' : 'w-auto',
           className
         )}
       >
+        <div className="flex items-center">
+            <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 shrink-0"
+                onClick={handleSearchIconClick}
+            >
+                <Search className="h-4 w-4" />
+            </Button>
+            <Input
+                ref={inputRef}
+                type="search"
+                placeholder={isSearchExpanded ? placeholder : ''}
+                value={query}
+                onChange={handleChange}
+                onFocus={() => setIsSearchExpanded(true)}
+                onBlur={handleBlur}
+                className={cn(
+                    'h-8 bg-transparent border-0 ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all duration-300 ease-in-out',
+                    isSearchExpanded ? 'w-full opacity-100 pl-1' : 'w-0 opacity-0 p-0'
+                )}
+            />
+        </div>
+
         <div
           className={cn(
-            'flex items-center gap-1.5 transition-all duration-300',
-            isSearchExpanded ? 'w-0 opacity-0' : 'w-auto opacity-100'
+            'flex shrink-0 items-center gap-1.5 transition-opacity duration-200',
+            isSearchExpanded ? 'opacity-0' : 'opacity-100 pr-2'
           )}
         >
           {/* Sync Button */}
@@ -154,13 +202,6 @@ export function NetworkStatusPill({ onSearch, className, placeholder }: NetworkS
             <TooltipContent>{details}</TooltipContent>
           </Tooltip>
         </div>
-
-        {/* Search Bar */}
-        <ExpandableSearch
-          onSearchChange={onSearch}
-          placeholder={placeholder}
-          onExpandChange={setIsSearchExpanded}
-        />
       </div>
     </TooltipProvider>
   );
