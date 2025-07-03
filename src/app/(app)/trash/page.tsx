@@ -1,18 +1,6 @@
-
 'use client';
 
-import { useState, useEffect } from 'react';
-import {
-  collection,
-  onSnapshot,
-  doc,
-  getDoc,
-  setDoc,
-  deleteDoc,
-  query,
-  orderBy,
-} from 'firebase/firestore';
-import { db, firebaseConfig } from '@/lib/firebase';
+import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
 
@@ -60,78 +48,53 @@ type TrashItem = {
   };
 };
 
+// Mock data for demonstration purposes
+const mockTrashItems: TrashItem[] = [
+  {
+    id: 'trash1',
+    displayName: 'Old Tractor',
+    originalCollection: 'assets',
+    originalDocId: 'asset123',
+    deletedAt: new Date(new Date().setDate(new Date().getDate() - 2)),
+    deletedBy: 'user_abc',
+    deletedByName: 'Sunridge Admin',
+    metadata: {
+      originalDocumentData: { assetName: 'Old Tractor', assetType: 'Heavy Machinery', id: 'asset123' },
+    },
+  },
+  {
+    id: 'trash2',
+    displayName: 'Inactive Supplier Co.',
+    originalCollection: 'suppliers',
+    originalDocId: 'supplier456',
+    deletedAt: new Date(new Date().setDate(new Date().getDate() - 5)),
+    deletedBy: 'user_def',
+    deletedByName: 'Jane Doe',
+    metadata: {
+      originalDocumentData: { supplierName: 'Inactive Supplier Co.', categories: ['Parts'], id: 'supplier456' },
+    },
+  },
+  {
+    id: 'trash3',
+    displayName: 'Duplicate Personnel Record',
+    originalCollection: 'personnel',
+    originalDocId: 'personnel789',
+    deletedAt: new Date(new Date().setDate(new Date().getDate() - 10)),
+    deletedBy: 'system',
+    deletedByName: 'System',
+    metadata: {
+      originalDocumentData: { fullName: 'Duplicate Person', id: 'personnel789' },
+    },
+  },
+];
+
 export default function TrashPage() {
-  const [trashItems, setTrashItems] = useState<TrashItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [trashItems, setTrashItems] = useState<TrashItem[]>(mockTrashItems);
+  const [isLoading, setIsLoading] = useState(false); // No longer loading from Firestore initially
   const { toast } = useToast();
 
-  useEffect(() => {
-    if (!firebaseConfig.appId) {
-        console.error("Firebase App ID is not available.");
-        setIsLoading(false);
-        return;
-    }
-
-    const trashCollectionPath = `artifacts/${firebaseConfig.appId}/public/data/trash`;
-    const q = query(collection(db, trashCollectionPath), orderBy('deletedAt', 'desc'));
-
-    const unsubscribe = onSnapshot(
-      q,
-      async (querySnapshot) => {
-        const items: TrashItem[] = [];
-        const userPromises: Promise<void>[] = [];
-
-        querySnapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          const item: TrashItem = {
-            id: docSnap.id,
-            displayName: data.displayName,
-            originalCollection: data.originalCollection,
-            originalDocId: data.originalDocId,
-            deletedAt: data.deletedAt.toDate(),
-            deletedBy: data.deletedBy,
-            metadata: data.metadata,
-          };
-
-          // Fetch user name for 'deletedBy'
-          if (data.deletedBy) {
-            // Path structure based on previous user management implementation
-            const userDocPath = `artifacts/${firebaseConfig.appId}/users/${data.deletedBy}/users/${data.deletedBy}`;
-            const userDocRef = doc(db, userDocPath);
-            const promise = getDoc(userDocRef).then((userSnap) => {
-              if (userSnap.exists()) {
-                item.deletedByName = userSnap.data().username || data.deletedBy;
-              } else {
-                item.deletedByName = data.deletedBy; // Fallback to ID
-              }
-            }).catch(err => {
-              console.error(`Failed to fetch user ${data.deletedBy}`, err);
-              item.deletedByName = data.deletedBy; // Fallback on error
-            });
-            userPromises.push(promise);
-          } else {
-             item.deletedByName = "System";
-          }
-          items.push(item);
-        });
-
-        await Promise.all(userPromises);
-        setTrashItems(items);
-        setIsLoading(false);
-      },
-      (error) => {
-        console.error('Error fetching trash items:', error);
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: 'Could not fetch trash items.',
-        });
-        setIsLoading(false);
-      }
-    );
-
-    return () => unsubscribe();
-  }, [toast]);
+  // The useEffect for Firestore connection has been removed.
+  // The page now works with local mock data.
 
   const handleRestore = async (item: TrashItem) => {
     if (!item.metadata?.originalDocumentData) {
@@ -142,49 +105,32 @@ export default function TrashPage() {
       });
       return;
     }
+    
+    // Simulate restoring by logging to console and removing from local state
+    console.log('Simulating Restore...');
+    console.log('Item to restore:', item.displayName);
+    console.log('Original Collection:', item.originalCollection);
+    console.log('Original Data:', item.metadata.originalDocumentData);
+    
+    setTrashItems(prevItems => prevItems.filter(i => i.id !== item.id));
 
-    try {
-      const originalPath = `artifacts/${firebaseConfig.appId}/public/data/${item.originalCollection}`;
-      const originalDocRef = doc(db, originalPath, item.originalDocId);
-
-      // Restore the original document
-      await setDoc(originalDocRef, item.metadata.originalDocumentData);
-
-      // Delete the entry from trash
-      const trashDocRef = doc(db, `artifacts/${firebaseConfig.appId}/public/data/trash`, item.id);
-      await deleteDoc(trashDocRef);
-
-      toast({
-        title: 'Success',
-        description: `"${item.displayName}" has been restored.`,
-      });
-    } catch (error) {
-      console.error('Error restoring item:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Restore Failed',
-        description: 'An error occurred while restoring the item.',
-      });
-    }
+    toast({
+      title: 'Success (Simulated)',
+      description: `"${item.displayName}" has been restored.`,
+    });
   };
 
   const handlePermanentDelete = async (item: TrashItem) => {
-    try {
-      const trashDocRef = doc(db, `artifacts/${firebaseConfig.appId}/public/data/trash`, item.id);
-      await deleteDoc(trashDocRef);
+    // Simulate permanent delete by logging and removing from local state
+    console.log('Simulating Permanent Delete...');
+    console.log('Item to delete:', item.displayName);
 
-      toast({
-        title: 'Success',
-        description: `"${item.displayName}" has been permanently deleted.`,
-      });
-    } catch (error) {
-      console.error('Error deleting item permanently:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Delete Failed',
-        description: 'An error occurred while deleting the item.',
-      });
-    }
+    setTrashItems(prevItems => prevItems.filter(i => i.id !== item.id));
+
+    toast({
+      title: 'Success (Simulated)',
+      description: `"${item.displayName}" has been permanently deleted.`,
+    });
   };
   
   const renderSkeleton = () => (
