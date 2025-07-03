@@ -153,7 +153,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
           className
         )}
       >
-        <div className="flex flex-1 items-center h-full">
+        <div className={cn('flex flex-1 items-center h-full', isSearchExpanded && 'w-full')}>
             <Button
                 variant="ghost"
                 size="icon"
@@ -171,9 +171,11 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 onFocus={() => setIsSearchExpanded(true)}
                 onBlur={handleBlur}
                 className={cn(
-                  'h-full flex-1 bg-transparent border-0 text-base placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0',
+                  'h-full flex-1 bg-transparent border-0 text-base placeholder:text-muted-foreground',
+                  'rounded-full',
+                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-background',
                   'transition-all duration-300 ease-in-out',
-                  isSearchExpanded ? 'opacity-100 pl-2' : 'w-0 p-0 opacity-0'
+                  isSearchExpanded ? 'w-full opacity-100 pl-2' : 'w-0 p-0 opacity-0'
                 )}
             />
         </div>
