@@ -10,6 +10,11 @@ interface LoadingScreenProps {
 }
 
 export function LoadingScreen({ show = true, message }: LoadingScreenProps) {
+  const displayText =
+    message === 'Checking session...' || !message
+      ? 'Oudtshoorn Van Farming (Pvt) Ltd'
+      : message;
+
   return (
     <div
       className={cn(
@@ -21,7 +26,7 @@ export function LoadingScreen({ show = true, message }: LoadingScreenProps) {
         <Leaf className="h-12 w-12 text-primary animate-spin" />
       </div>
       <p className="mt-6 text-xl font-bold text-foreground">
-        {message || 'Oudtshoorn Van Farming (Pvt) Ltd'}
+        {displayText}
       </p>
     </div>
   );
