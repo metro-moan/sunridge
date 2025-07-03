@@ -207,3 +207,4 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     </TooltipProvider>
   );
 }
+
