@@ -10,7 +10,6 @@ import {
   Mail,
   Package,
   PanelLeft,
-  Search,
   Settings,
   Tractor,
   Users,
@@ -32,7 +31,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { UserNav } from "@/components/layout/user-nav";
 import { usePathname } from "next/navigation";
@@ -43,6 +41,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import React from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { MessagesPhone } from "./messages-phone";
+import { ExpandableSearch } from "@/components/ui/expandable-search";
 
 const MobileNavLink = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
@@ -146,16 +145,7 @@ export function Header() {
         </div>
 
         <div className="flex w-full flex-1 items-center justify-center">
-          <div className="w-full max-w-sm">
-              <div className="relative">
-                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input
-                      type="search"
-                      placeholder="Search..."
-                      className="w-full rounded-lg bg-background pl-8"
-                  />
-              </div>
-          </div>
+          <ExpandableSearch onSearchChange={(query) => console.log('Search query:', query)} />
         </div>
 
         <div className="flex items-center gap-x-2">
