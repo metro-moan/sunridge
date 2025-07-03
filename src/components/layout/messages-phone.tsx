@@ -44,7 +44,7 @@ const mockMessages = [
 const ChatView = ({ chatUser, onBack, currentUser }: { chatUser: any, onBack: () => void, currentUser: any }) => {
     return (
         <div className="flex flex-col h-full">
-            <header className="flex-shrink-0 flex items-center gap-3 px-3 h-16 border-b border-white/10">
+            <header className="flex-shrink-0 flex items-center gap-3 px-3 h-16 border-b border-white/10 pt-2">
                 <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full" onClick={onBack}>
                     <ArrowLeft className="h-5 w-5" />
                 </Button>
