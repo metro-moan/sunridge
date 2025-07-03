@@ -47,7 +47,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
             setShowSessionPrompt(false);
           }
           setLoading(false);
-          setLoadingMessage('Authenticating...'); // Reset message for future loads
           isInitialAuth = false; // Subsequent changes are not initial.
         });
       } catch (error) {

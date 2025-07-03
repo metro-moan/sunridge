@@ -25,7 +25,7 @@ export function UserNav() {
   const { toast } = useToast();
 
   const handleLogout = async () => {
-    setLoadingMessage("Logging out...");
+    setLoadingMessage("Signing out...");
     setLoading(true);
     try {
       await signOutUser();
