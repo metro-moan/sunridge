@@ -3,13 +3,50 @@
 
 import { Leaf } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useState, useEffect } from 'react';
 
 interface LoadingScreenProps {
   show?: boolean;
   message?: string;
 }
 
+const helpfulTips = [
+    "This may take a moment on slower connections.",
+    "Preparing your farm management dashboard...",
+    "Securing your session, please wait.",
+    "Tip: Use the search bar in the header for quick access.",
+];
+
 export function LoadingScreen({ show = true, message }: LoadingScreenProps) {
+  const [tip, setTip] = useState('');
+
+  useEffect(() => {
+    let tipTimer: NodeJS.Timeout | undefined;
+    let interval: NodeJS.Timeout | undefined;
+
+    if (show) {
+      // Show the first tip after 3 seconds
+      tipTimer = setTimeout(() => {
+        let currentIndex = 0;
+        setTip(helpfulTips[currentIndex]);
+
+        // Cycle through tips every 5 seconds thereafter
+        interval = setInterval(() => {
+          currentIndex = (currentIndex + 1) % helpfulTips.length;
+          setTip(helpfulTips[currentIndex]);
+        }, 5000);
+
+      }, 3000);
+    }
+
+    // Cleanup timers on unmount or when `show` becomes false
+    return () => {
+      if (tipTimer) clearTimeout(tipTimer);
+      if (interval) clearInterval(interval);
+      setTip(''); // Reset tip when loading is done
+    };
+  }, [show]);
+
   const displayText =
     message === 'Checking session...' || !message
       ? 'Oudtshoorn Van Farming (Pvt) Ltd'
@@ -28,6 +65,11 @@ export function LoadingScreen({ show = true, message }: LoadingScreenProps) {
       <p className="mt-6 text-xl font-bold text-foreground">
         {displayText}
       </p>
+      {tip && (
+        <p key={tip} className="mt-4 text-sm text-muted-foreground animate-bounce-in">
+          {tip}
+        </p>
+      )}
     </div>
   );
 }
