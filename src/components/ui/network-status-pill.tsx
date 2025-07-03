@@ -18,6 +18,7 @@ type NetworkStatusType = {
   text: 'Fast' | 'Moderate' | 'Slow' | 'Offline' | 'Online';
   Icon: React.ElementType;
   color: string;
+  ringColorClass: string; // This will hold the ring color class
   details: string;
 };
 
@@ -32,6 +33,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     text: 'Online',
     Icon: Wifi,
     color: 'text-green-500',
+    ringColorClass: 'focus-visible:ring-green-500',
     details: 'Connection status not available.',
   });
 
@@ -44,6 +46,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
           text: 'Offline',
           Icon: WifiOff,
           color: 'text-destructive',
+          ringColorClass: 'focus-visible:ring-destructive',
           details: 'Your device is currently offline.',
         });
         return;
@@ -55,6 +58,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
           text: 'Online',
           Icon: Wifi,
           color: 'text-green-500',
+          ringColorClass: 'focus-visible:ring-green-500',
           details: 'Connection status is stable.',
         });
         return;
@@ -63,19 +67,23 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
       const { effectiveType, downlink = 0, rtt = 0 } = connection;
       let text: NetworkStatusType['text'] = 'Fast';
       let color = 'text-green-500';
+      let ringColorClass = 'focus-visible:ring-green-500';
 
       if (downlink < 1.5 || rtt > 500 || effectiveType === '2g') {
         text = 'Slow';
         color = 'text-yellow-500';
+        ringColorClass = 'focus-visible:ring-yellow-500';
       } else if (downlink < 5 || rtt > 200 || effectiveType === '3g') {
         text = 'Moderate';
         color = 'text-yellow-500';
+        ringColorClass = 'focus-visible:ring-yellow-500';
       }
 
       setNetworkStatus({
         text,
         Icon: Wifi,
         color,
+        ringColorClass,
         details: `Speed: ${text} | Downlink: ${downlink} Mbps | RTT: ${rtt} ms`,
       });
     };
@@ -119,14 +127,19 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
   };
 
   const handleSearchIconClick = () => {
-    if (isSearchExpanded) {
-        inputRef.current?.blur();
-    } else {
-        setIsSearchExpanded(true);
-        inputRef.current?.focus();
-    }
+    setIsSearchExpanded(prev => !prev);
   };
   
+  useEffect(() => {
+    if (isSearchExpanded) {
+        inputRef.current?.focus();
+    } else {
+        inputRef.current?.blur();
+        setQuery(''); // Clear query when collapsing
+        onSearch?.(''); // Propagate cleared query
+    }
+  }, [isSearchExpanded, onSearch]);
+
   const handleBlur = () => {
     if (query.trim() === '') {
       setIsSearchExpanded(false);
@@ -138,7 +151,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     onSearch?.(e.target.value);
   };
 
-  const { Icon, text, color, details } = networkStatus;
+  const { Icon, text, color, details, ringColorClass } = networkStatus;
 
   return (
     <TooltipProvider>
@@ -168,12 +181,11 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 placeholder={isSearchExpanded ? placeholder : ''}
                 value={query}
                 onChange={handleChange}
-                onFocus={() => setIsSearchExpanded(true)}
                 onBlur={handleBlur}
                 className={cn(
                   'h-full flex-1 bg-transparent border-0 text-base placeholder:text-muted-foreground',
-                  'rounded-full',
-                  'focus:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:ring-offset-background',
+                  'p-0 rounded-full focus:outline-none focus-visible:ring-1',
+                  ringColorClass, // Using the dynamic class here
                   'transition-all duration-300 ease-in-out',
                   isSearchExpanded ? 'w-full opacity-100 pl-2' : 'w-0 p-0 opacity-0'
                 )}
