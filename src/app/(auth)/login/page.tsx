@@ -36,7 +36,7 @@ const SessionPrompt = () => {
     }
 
     const handleSwitchAccount = async () => {
-        setLoadingMessage("Signing out...");
+        setLoadingMessage("Logging out...");
         setLoading(true);
         await signOutUser();
     }
