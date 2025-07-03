@@ -111,7 +111,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
 
     if (networkStatus.text === 'Offline') {
       setSyncStatus('error');
-      setTimeout(() => setSyncStatus('idle'), 2500); // Reset after animation
+      setTimeout(() => setSyncStatus('idle'), 7000); // Reset after animation
       return;
     }
 
@@ -122,8 +122,8 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     setTimeout(() => {
       setIsSyncing(false);
       setSyncStatus('success');
-      setTimeout(() => setSyncStatus('idle'), 2500); // Reset after animation
-    }, 2000); // Simulate sync duration
+      setTimeout(() => setSyncStatus('idle'), 7000); // Reset after animation
+    }, 1000); // Simulate sync duration
   };
 
   const handleSearchIconClick = () => {
