@@ -145,7 +145,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
       <div
         className={cn(
           'relative flex h-10 items-center justify-between rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out',
-          isSearchExpanded ? 'w-[300px] justify-start' : 'w-auto',
+          isSearchExpanded ? 'w-[300px]' : 'w-auto',
            {
             'animate-glow-green': syncStatus === 'success',
             'animate-glow-red': syncStatus === 'error',
@@ -153,7 +153,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
           className
         )}
       >
-        <div className="flex items-center">
+        <div className="flex flex-1 items-center">
             <Button
                 variant="ghost"
                 size="icon"
@@ -171,8 +171,11 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 onFocus={() => setIsSearchExpanded(true)}
                 onBlur={handleBlur}
                 className={cn(
-                    'h-8 bg-transparent border-0 rounded-full ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 transition-all duration-300 ease-in-out',
-                    isSearchExpanded ? 'w-full opacity-100 pl-1' : 'w-0 opacity-0 p-0'
+                    // Base styles for a seamless input
+                    'h-full flex-1 border-0 bg-transparent text-base ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0',
+                    'transition-all duration-300 ease-in-out placeholder:text-muted-foreground',
+                    // Conditionally apply styles for expansion
+                    isSearchExpanded ? 'opacity-100 pl-2' : 'w-0 p-0 opacity-0'
                 )}
             />
         </div>
@@ -180,7 +183,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
         <div
           className={cn(
             'flex shrink-0 items-center gap-1.5 transition-opacity duration-200',
-            isSearchExpanded ? 'opacity-0' : 'opacity-100 pr-2'
+            isSearchExpanded ? 'opacity-0' : 'opacity-100'
           )}
         >
           {/* Sync Button */}
