@@ -42,6 +42,7 @@ import React from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { MessagesPhone } from "./messages-phone";
 import { NetworkStatusPill } from "../ui/network-status-pill";
+import { ScrollArea } from "../ui/scroll-area";
 
 const MobileNavLink = ({ item }: { item: NavItem }) => {
   const pathname = usePathname();
@@ -109,19 +110,21 @@ export function Header() {
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="sm:max-w-xs">
-              <nav className="grid gap-6 text-lg font-medium">
-                <Link
-                  href="/dashboard"
-                  className="group flex h-10 shrink-0 items-center justify-start gap-2"
-                >
-                  <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110 animate-pulse-glow rounded-full" />
-                  <span className="text-xl font-bold font-headline">Sunridge Pro</span>
-                </Link>
-                {allNavItems.map((item) => (
-                  <MobileNavLink key={item.label} item={item} />
-                ))}
-              </nav>
+            <SheetContent side="left" className="sm:max-w-xs p-0">
+              <ScrollArea className="h-full">
+                <nav className="grid gap-6 text-lg font-medium p-6">
+                  <Link
+                    href="/dashboard"
+                    className="group flex h-10 shrink-0 items-center justify-start gap-2"
+                  >
+                    <Leaf className="h-7 w-7 text-primary transition-all group-hover:scale-110 animate-pulse-glow rounded-full" />
+                    <span className="text-xl font-bold font-headline">Sunridge Pro</span>
+                  </Link>
+                  {allNavItems.map((item) => (
+                    <MobileNavLink key={item.label} item={item} />
+                  ))}
+                </nav>
+              </ScrollArea>
             </SheetContent>
           </Sheet>
           <Breadcrumb className="hidden md:flex">
@@ -144,15 +147,15 @@ export function Header() {
           </Breadcrumb>
         </div>
 
-        <div className="flex w-full flex-1 items-center justify-center">
+        <div className="hidden w-full flex-1 items-center justify-center md:flex">
           <NetworkStatusPill onSearch={(query) => console.log('Search query:', query)} />
         </div>
 
-        <div className="flex items-center gap-x-2">
+        <div className="flex items-center gap-x-1 md:gap-x-2">
           <TooltipProvider delayDuration={0}>
               <Tooltip>
                   <TooltipTrigger asChild>
-                      <Button asChild variant="ghost" size="icon" className="shrink-0">
+                      <Button asChild variant="ghost" size="icon" className="hidden shrink-0 md:inline-flex">
                           <Link href="/system-definitions">
                               <Clock className="h-5 w-5" />
                               <span className="sr-only">System Definitions</span>
@@ -165,7 +168,7 @@ export function Header() {
               </Tooltip>
           </TooltipProvider>
 
-          <Button variant="ghost" size="icon" className="shrink-0" onClick={() => setIsMessagesOpen(prev => !prev)}>
+          <Button variant="ghost" size="icon" className="hidden shrink-0 md:inline-flex" onClick={() => setIsMessagesOpen(prev => !prev)}>
             <Mail className="h-5 w-5" />
             <span className="sr-only">Messages</span>
           </Button>

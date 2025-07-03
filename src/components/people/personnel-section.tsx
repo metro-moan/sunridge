@@ -84,12 +84,12 @@ export default function PersonnelSection() {
     <>
         <Card>
         <CardHeader>
-            <div className="flex justify-between items-start">
+            <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
                 <div>
                     <CardTitle>Farm Personnel</CardTitle>
                     <CardDescription>Manage all staff, including farm workers and system users.</CardDescription>
                 </div>
-                <Button onClick={() => { setSelectedPersonnel(null); setIsAddDialogOpen(true); }}>
+                <Button onClick={() => { setSelectedPersonnel(null); setIsAddDialogOpen(true); }} className="w-full md:w-auto">
                     <PlusCircle className="mr-2 h-4 w-4" />
                     Add New Personnel
                 </Button>
@@ -99,7 +99,7 @@ export default function PersonnelSection() {
             </div>
         </CardHeader>
         <CardContent>
-            <div className="border rounded-lg">
+            <div className="border rounded-lg overflow-x-auto">
             <Table>
                 <TableHeader>
                 <TableRow>

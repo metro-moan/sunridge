@@ -84,7 +84,7 @@ export default function VenturesPage() {
 
   return (
     <div className={cn(
-        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out h-[calc(100vh-104px)]",
+        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out md:h-[calc(100vh-104px)]",
         isDetailView && "md:grid-cols-[100px_1fr]"
       )}>
       <aside className="flex flex-col overflow-hidden">

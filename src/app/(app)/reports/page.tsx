@@ -178,7 +178,7 @@ function ReportsPageContent() {
   const navLinkClasses = "justify-start text-left w-full px-3 py-2 text-foreground/80 hover:bg-muted hover:text-foreground transition-colors text-base font-medium";
 
   return (
-    <div className="grid md:grid-cols-[280px_1fr] h-[calc(100vh-80px)] gap-6">
+    <div className="grid md:grid-cols-[280px_1fr] md:h-[calc(100vh-80px)] gap-6">
       {/* Sidebar */}
       <aside className="bg-card p-4 flex flex-col shadow-sm rounded-lg">
         <h2 className="text-2xl font-bold text-primary mb-6 font-headline">Reports Hub</h2>

@@ -95,12 +95,12 @@ export default function CustomersSection() {
     <>
       <Card>
         <CardHeader>
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
               <div>
                   <CardTitle>Farm Customers</CardTitle>
                   <CardDescription>Manage all farm customers and client records.</CardDescription>
               </div>
-              <Button onClick={() => { setSelectedCustomer(null); setIsAddDialogOpen(true); }}>
+              <Button onClick={() => { setSelectedCustomer(null); setIsAddDialogOpen(true); }} className="w-full md:w-auto">
                   <PlusCircle className="mr-2 h-4 w-4" />
                   Add New Customer
               </Button>
@@ -110,7 +110,7 @@ export default function CustomersSection() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="border rounded-lg">
+          <div className="border rounded-lg overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
