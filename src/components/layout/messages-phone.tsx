@@ -2,11 +2,13 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { X, Users, Megaphone, LifeBuoy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Separator } from '@/components/ui/separator';
+import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 
 const IDLE_TIMEOUT_MS = 15000; // 15 seconds
 const CLOSE_DELAY_MS = 5000;  // 5 seconds after idle
@@ -16,13 +18,23 @@ interface MessagesPhoneProps {
   onOpenChange: (open: boolean) => void;
 }
 
-// Mock data for other users. In a real app, this would come from a presence system.
+// Mock data for other users.
 const mockUsers = [
   { id: 'user2', name: 'Jane Doe', email: 'jane.d@sunridge.pro', status: 'online' },
   { id: 'user3', name: 'John Smith', email: 'john.s@sunridge.pro', status: 'offline' },
   { id: 'user4', name: null, email: 'new.user@sunridge.pro', status: 'online' },
   { id: 'user5', name: 'Samantha Green', email: 'sam.g@sunridge.pro', status: 'offline' },
 ];
+
+// New mock data for groups
+const mockGroups = [
+  { id: 'group1', name: 'Dairy Team', members: 3, lastMessage: 'Meeting at 2pm.'},
+  { id: 'group2', name: 'Harvest Crew', members: 8, lastMessage: 'North field is ready.'},
+]
+
+// Default support contact
+const supportContact = { id: 'support', name: 'Support', email: 'support@sunridge.pro', status: 'online' };
+
 
 export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
   const [isIdle, setIsIdle] = useState(false);
@@ -98,7 +110,75 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
             </header>
 
             <main className="flex-1 overflow-y-auto">
-                <div className="p-4 space-y-1">
+                 {/* Action buttons for New Group and Broadcast */}
+                <TooltipProvider>
+                    <div className="p-2 flex justify-around border-b border-white/10">
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" className="flex-1 flex-col h-auto p-2">
+                                    <Users className="h-5 w-5" />
+                                    <span className="text-xs mt-1">New Group</span>
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent side="bottom"><p>Create a new group chat</p></TooltipContent>
+                        </Tooltip>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <Button variant="ghost" className="flex-1 flex-col h-auto p-2">
+                                    <Megaphone className="h-5 w-5" />
+                                    <span className="text-xs mt-1">Broadcast</span>
+                                </Button>
+                            </TooltipTrigger>
+                            <TooltipContent side="bottom"><p>Send a message to all users</p></TooltipContent>
+                        </Tooltip>
+                    </div>
+                </TooltipProvider>
+
+                {/* Support Contact */}
+                <div className="p-4 py-2 space-y-1">
+                    <button key={supportContact.id} className="w-full flex items-center gap-3 text-left p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                        <div className="relative">
+                            <Avatar className="h-10 w-10 border-2 border-primary/50">
+                                <AvatarFallback><LifeBuoy /></AvatarFallback>
+                            </Avatar>
+                             <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-card" />
+                        </div>
+                        <div className="flex-1">
+                            <p className="font-semibold truncate text-sm">{supportContact.name}</p>
+                            <p className="text-xs text-muted-foreground">Online</p>
+                        </div>
+                    </button>
+                </div>
+                
+                <Separator className="my-1 bg-white/10" />
+
+                {/* Group Chats */}
+                <div className="px-4 pt-2">
+                     <h4 className="px-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Groups</h4>
+                </div>
+                <div className="p-4 pt-2 space-y-1">
+                     {mockGroups.map(group => (
+                        <button key={group.id} className="w-full flex items-center gap-3 text-left p-2 rounded-lg hover:bg-muted/50 transition-colors">
+                           <div className="relative">
+                                <Avatar className="h-10 w-10">
+                                    <AvatarFallback>{group.name.charAt(0).toUpperCase()}</AvatarFallback>
+                                </Avatar>
+                            </div>
+                            <div className="flex-1 overflow-hidden">
+                                <p className="font-semibold truncate text-sm">{group.name}</p>
+                                <p className="text-xs text-muted-foreground truncate">{group.lastMessage}</p>
+                            </div>
+                        </button>
+                     ))}
+                </div>
+
+                <Separator className="my-1 bg-white/10" />
+
+                 {/* Direct Messages */}
+                 <div className="px-4 pt-2">
+                     <h4 className="px-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Direct Messages</h4>
+                </div>
+                <div className="p-4 pt-2 space-y-1">
                     {mockUsers.map(chatUser => (
                         <button key={chatUser.id} className="w-full flex items-center gap-3 text-left p-2 rounded-lg hover:bg-muted/50 transition-colors">
                             <div className="relative">
@@ -110,7 +190,7 @@ export function MessagesPhone({ open, onOpenChange }: MessagesPhoneProps) {
                                     <span className="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-500 ring-2 ring-card" />
                                 )}
                             </div>
-                            <div className="flex-1">
+                            <div className="flex-1 overflow-hidden">
                                 <p className="font-semibold truncate text-sm">{chatUser.name || chatUser.email}</p>
                                 <p className="text-xs text-muted-foreground">{chatUser.status === 'online' ? 'Active now' : 'Offline'}</p>
                             </div>
