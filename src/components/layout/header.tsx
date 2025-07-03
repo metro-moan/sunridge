@@ -155,7 +155,7 @@ export function Header() {
           <TooltipProvider delayDuration={0}>
               <Tooltip>
                   <TooltipTrigger asChild>
-                      <Button asChild variant="ghost" size="icon" className="hidden shrink-0 md:inline-flex">
+                      <Button asChild variant="ghost" size="icon" className="hidden shrink-0 rounded-full md:inline-flex">
                           <Link href="/system-definitions">
                               <Clock className="h-5 w-5" />
                               <span className="sr-only">System Definitions</span>
@@ -168,11 +168,11 @@ export function Header() {
               </Tooltip>
           </TooltipProvider>
 
-          <Button variant="ghost" size="icon" className="hidden shrink-0 md:inline-flex" onClick={() => setIsMessagesOpen(prev => !prev)}>
+          <Button variant="ghost" size="icon" className="hidden shrink-0 rounded-full md:inline-flex" onClick={() => setIsMessagesOpen(prev => !prev)}>
             <Mail className="h-5 w-5" />
             <span className="sr-only">Messages</span>
           </Button>
-          <Button variant="ghost" size="icon" className="shrink-0">
+          <Button variant="ghost" size="icon" className="shrink-0 rounded-full">
             <Bell className="h-5 w-5" />
             <span className="sr-only">Notifications</span>
           </Button>
@@ -180,7 +180,7 @@ export function Header() {
             variant="ghost"
             size="icon"
             onClick={toggleTheme}
-            className="shrink-0"
+            className="shrink-0 rounded-full"
           >
             <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
             <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
