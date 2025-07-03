@@ -4,14 +4,13 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { SettingsSidebar } from '@/components/settings/settings-sidebar';
 import ProfileSettings from '@/components/settings/profile-settings';
-import SecuritySettings from '@/components/settings/security-settings';
 import UserManagementSettings from '@/components/settings/user-management-settings';
 import NotificationsSettings from '@/components/settings/notifications-settings';
 import IntegrationsSettings from '@/components/settings/integrations-settings';
 import SettingsPlaceholder from '@/components/settings/placeholder';
 import CategoryManagementSettings from '@/components/settings/category-management-settings';
 
-type SettingsComponent = 'profile' | 'security' | 'userManagement' | 'notifications' | 'integrations' | 'categoryManagement' | null;
+type SettingsComponent = 'profile' | 'userManagement' | 'notifications' | 'integrations' | 'categoryManagement' | null;
 
 function SettingsPageContent() {
   const searchParams = useSearchParams();
@@ -33,8 +32,6 @@ function SettingsPageContent() {
     switch (activeComponent) {
       case 'profile':
         return <ProfileSettings />;
-      case 'security':
-        return <SecuritySettings />;
       case 'userManagement':
         return <UserManagementSettings />;
       case 'notifications':

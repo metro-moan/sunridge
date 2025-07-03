@@ -76,12 +76,6 @@ export function UserNav() {
               <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
             </DropdownMenuItem>
           </Link>
-          <Link href="/settings?tab=security" passHref>
-            <DropdownMenuItem>
-              Security
-              <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          </Link>
           <Link href="/settings?tab=userManagement" passHref>
             <DropdownMenuItem>
               Manage Users
