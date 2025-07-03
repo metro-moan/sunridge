@@ -144,7 +144,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
     <TooltipProvider>
       <div
         className={cn(
-          'relative flex h-10 items-center justify-between rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background',
+          'relative flex h-10 items-center rounded-full bg-muted/60 p-1 shadow-md backdrop-blur-sm transition-[width] duration-300 ease-in-out',
           isSearchExpanded ? 'w-[300px]' : 'w-auto',
            {
             'animate-glow-green': syncStatus === 'success',
@@ -171,7 +171,7 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
                 onFocus={() => setIsSearchExpanded(true)}
                 onBlur={handleBlur}
                 className={cn(
-                  'h-full flex-1 bg-transparent border-0 rounded-full text-base placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0',
+                  'h-full flex-1 bg-transparent border-0 text-base placeholder:text-muted-foreground focus-visible:ring-0 focus-visible:ring-offset-0',
                   'transition-all duration-300 ease-in-out',
                   isSearchExpanded ? 'opacity-100 pl-2' : 'w-0 p-0 opacity-0'
                 )}
@@ -180,8 +180,8 @@ export function NetworkStatusPill({ onSearch, className, placeholder = 'Search..
 
         <div
           className={cn(
-            'flex shrink-0 items-center gap-1.5 transition-opacity duration-200',
-            isSearchExpanded ? 'opacity-0' : 'opacity-100'
+            'flex shrink-0 items-center gap-1.5',
+            isSearchExpanded && 'hidden'
           )}
         >
           {/* Sync Button */}
