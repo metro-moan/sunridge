@@ -80,44 +80,40 @@ export const AssetListView = ({ category, onSelectItem, onAddItem, onBack }: Ass
     }, [category.id]);
     
     return (
-        <div className="space-y-6">
-            <Breadcrumb>
-                <BreadcrumbList>
-                    <BreadcrumbItem><BreadcrumbLink onClick={onBack} className="capitalize cursor-pointer">Assets</BreadcrumbLink></BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                    <BreadcrumbItem><BreadcrumbPage>{category.name}</BreadcrumbPage></BreadcrumbItem>
-                </BreadcrumbList>
-            </Breadcrumb>
-             <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
+        <Card>
+            <CardHeader>
+                <div className="flex flex-row items-center justify-between">
                     <div>
                         <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>
                         <CardDescription>A list of all items in this category.</CardDescription>
                     </div>
-                    <Button onClick={onAddItem}><PlusCircle className="mr-2 h-4 w-4" /> Add New Item</Button>
-                </CardHeader>
-                <CardContent>
-                {isLoading ? <Skeleton className="h-24 w-full" /> : error ? <div className="text-destructive">{error}</div> : (
-                    <div className="rounded-lg border">
-                        <Table>
-                            <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Description</TableHead><TableHead className="text-right">Quantity</TableHead></TableRow></TableHeader>
-                            <TableBody>
-                                {items.length > 0 ? items.map(item => (
-                                    <TableRow key={item.id} onClick={() => onSelectItem(item.id)} className="cursor-pointer">
-                                        <TableCell className="font-medium hover:underline text-primary">{item.name}</TableCell>
-                                        <TableCell>{item.description}</TableCell>
-                                        <TableCell className="text-right">{item.quantity}</TableCell>
-                                    </TableRow>
-                                )) : (
-                                    <TableRow><TableCell colSpan={3} className="text-center h-24">No items found in this category.</TableCell></TableRow>
-                                )}
-                            </TableBody>
-                        </Table>
+                     <div className="flex gap-2">
+                        <Button variant="outline" onClick={onBack}><ArrowLeft className="mr-2 h-4 w-4" /> Back to Overview</Button>
+                        <Button onClick={onAddItem}><PlusCircle className="mr-2 h-4 w-4" /> Add New Item</Button>
                     </div>
-                )}
-                </CardContent>
-            </Card>
-        </div>
+                </div>
+            </CardHeader>
+            <CardContent>
+            {isLoading ? <Skeleton className="h-24 w-full" /> : error ? <div className="text-destructive">{error}</div> : (
+                <div className="rounded-lg border">
+                    <Table>
+                        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Description</TableHead><TableHead className="text-right">Quantity</TableHead></TableRow></TableHeader>
+                        <TableBody>
+                            {items.length > 0 ? items.map(item => (
+                                <TableRow key={item.id} onClick={() => onSelectItem(item.id)} className="cursor-pointer">
+                                    <TableCell className="font-medium hover:underline text-primary">{item.name}</TableCell>
+                                    <TableCell>{item.description}</TableCell>
+                                    <TableCell className="text-right">{item.quantity}</TableCell>
+                                </TableRow>
+                            )) : (
+                                <TableRow><TableCell colSpan={3} className="text-center h-24">No items found in this category.</TableCell></TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
+            )}
+            </CardContent>
+        </Card>
     )
 }
 

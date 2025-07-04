@@ -58,7 +58,10 @@ export default function AssetsPage() {
   };
   const handleBack = () => {
     if (view === 'detail') setView('list');
-    else if (view === 'list') setView('overview');
+    else if (view === 'list' || view === 'overview') {
+        setSelectedAsset(null); // Deselect asset to go back to initial state
+        setView('overview');
+    }
     else if (view === 'form' && currentItemId) setView('detail');
     else if (view === 'form' && !currentItemId) setView('list');
     else setView('overview');
@@ -82,9 +85,9 @@ export default function AssetsPage() {
     
     switch (view) {
         case 'list':
-            return <AssetListView category={selectedAsset} onSelectItem={handleViewDetail} onAddItem={handleAddItem} onBack={handleBack} />;
+            return <AssetListView category={selectedAsset} onSelectItem={handleViewDetail} onAddItem={handleAddItem} onBack={() => setView('overview')} />;
         case 'detail':
-            return <AssetDetailView category={selectedAsset} itemId={currentItemId!} onEdit={handleEditItem} onBack={handleBack} />;
+            return <AssetDetailView category={selectedAsset} itemId={currentItemId!} onEdit={handleEditItem} onBack={() => setView('list')} />;
         case 'form':
             return <AssetFormView category={selectedAsset} itemId={currentItemId} onSave={handleSave} onCancel={handleBack} isEditing={isEditing} />;
         case 'overview':
@@ -93,13 +96,15 @@ export default function AssetsPage() {
     }
   }
 
+  const isShrunk = view !== 'overview';
 
   return (
     <div className={cn(
-        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out md:h-[calc(100vh-104px)]"
+        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out md:h-[calc(100vh-104px)]",
+        isShrunk && 'md:grid-cols-[100px_1fr]'
       )}>
       <aside className="flex flex-col overflow-hidden">
-        <h2 className="text-xl font-bold font-headline mb-4 px-3">All Asset Categories</h2>
+        <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isShrunk && "sr-only")}>All Asset Categories</h2>
         <ScrollArea className="flex-1">
           <div className="flex flex-col gap-1 pr-4">
             {mockCategories.Assets.map((asset) => (
@@ -108,12 +113,13 @@ export default function AssetsPage() {
                 variant="ghost"
                 className={cn(
                   'justify-start gap-3 px-3 w-full',
-                  selectedAsset?.id === asset.id && 'bg-accent text-accent-foreground'
+                  selectedAsset?.id === asset.id && 'bg-accent text-accent-foreground',
+                  isShrunk && 'justify-center'
                 )}
                 onClick={() => handleAssetSelection(asset)}
               >
                 <asset.icon className="h-5 w-5 text-muted-foreground" />
-                <span className="truncate">{asset.name}</span>
+                <span className={cn("truncate", isShrunk && "sr-only")}>{asset.name}</span>
               </Button>
             ))}
           </div>

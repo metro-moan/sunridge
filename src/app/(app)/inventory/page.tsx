@@ -59,7 +59,10 @@ export default function InventoryPage() {
   };
   const handleBack = () => {
     if (view === 'detail') setView('list');
-    else if (view === 'list') setView('overview');
+    else if (view === 'list' || view === 'overview') {
+        setSelectedInventory(null);
+        setView('overview');
+    }
     else if (view === 'form' && currentItemId) setView('detail');
     else if (view === 'form' && !currentItemId) setView('list');
     else setView('overview');
@@ -83,9 +86,9 @@ export default function InventoryPage() {
     
     switch (view) {
         case 'list':
-            return <InventoryListView category={selectedInventory} onSelectItem={handleViewDetail} onAddItem={handleAddItem} onBack={handleBack} />;
+            return <InventoryListView category={selectedInventory} onSelectItem={handleViewDetail} onAddItem={handleAddItem} onBack={() => setView('overview')} />;
         case 'detail':
-            return <InventoryDetailView category={selectedInventory} itemId={currentItemId!} onEdit={handleEditItem} onBack={handleBack} />;
+            return <InventoryDetailView category={selectedInventory} itemId={currentItemId!} onEdit={handleEditItem} onBack={() => setView('list')} />;
         case 'form':
             return <InventoryFormView category={selectedInventory} itemId={currentItemId} onSave={handleSave} onCancel={handleBack} isEditing={isEditing} />;
         case 'overview':
@@ -94,13 +97,15 @@ export default function InventoryPage() {
     }
   }
 
+  const isShrunk = view !== 'overview';
 
   return (
     <div className={cn(
-        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out md:h-[calc(100vh-104px)]"
+        "grid md:grid-cols-[280px_1fr] gap-8 transition-all duration-300 ease-in-out md:h-[calc(100vh-104px)]",
+        isShrunk && "md:grid-cols-[100px_1fr]"
       )}>
       <aside className="flex flex-col overflow-hidden">
-        <h2 className="text-xl font-bold font-headline mb-4 px-3">All Inventory Categories</h2>
+        <h2 className={cn("text-xl font-bold font-headline mb-4 px-3", isShrunk && "sr-only")}>All Inventory Categories</h2>
         <ScrollArea className="flex-1">
           <div className="flex flex-col gap-1 pr-4">
             {mockCategories.Inventory.map((item) => (
@@ -109,12 +114,13 @@ export default function InventoryPage() {
                 variant="ghost"
                 className={cn(
                   'justify-start gap-3 px-3 w-full',
-                  selectedInventory?.id === item.id && 'bg-accent text-accent-foreground'
+                  selectedInventory?.id === item.id && 'bg-accent text-accent-foreground',
+                  isShrunk && 'justify-center'
                 )}
                 onClick={() => handleInventorySelection(item)}
               >
                 <item.icon className="h-5 w-5 text-muted-foreground" />
-                <span className="truncate">{item.name}</span>
+                <span className={cn("truncate", isShrunk && "sr-only")}>{item.name}</span>
               </Button>
             ))}
           </div>
