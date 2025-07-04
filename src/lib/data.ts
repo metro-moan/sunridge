@@ -28,6 +28,7 @@ export type Category = {
   id: string;
   name: string;
   icon: LucideIcon;
+  slug: string; // URL-friendly identifier
 };
 
 export type CategoryType = 'Inventory' | 'Assets' | 'Locations' | 'Ventures';
@@ -38,24 +39,24 @@ export const categoryTypes: CategoryType[] = ['Inventory', 'Assets', 'Locations'
 // In a real application, this data would be fetched from Firestore.
 export const mockCategories: Record<CategoryType, Category[]> = {
   Inventory: [
-    { id: 'inv1', name: 'Fuel Supplies', icon: Fuel },
-    { id: 'inv2', name: 'Fertilizers', icon: Sprout },
-    { id: 'inv3', name: 'Animal Feed', icon: Beef },
+    { id: 'inv1', name: 'Fuel Supplies', icon: Fuel, slug: 'fuel-supplies' },
+    { id: 'inv2', name: 'Fertilizers', icon: Sprout, slug: 'fertilizers' },
+    { id: 'inv3', name: 'Animal Feed', icon: Beef, slug: 'animal-feed' },
   ],
   Assets: [
-    { id: 'ast1', name: 'Heavy Machinery', icon: Tractor },
-    { id: 'ast2', name: 'Irrigation Equipment', icon: FerrisWheel }, // Using a placeholder
-    { id: 'ast3', name: 'Farm Buildings', icon: Building },
+    { id: 'ast1', name: 'Heavy Machinery', icon: Tractor, slug: 'heavy-machinery' },
+    { id: 'ast2', name: 'Irrigation Equipment', icon: FerrisWheel, slug: 'irrigation-equipment' },
+    { id: 'ast3', name: 'Farm Buildings', icon: Building, slug: 'farm-buildings' },
   ],
   Locations: [
-    { id: 'loc1', name: 'North Field', icon: MapPin },
-    { id: 'loc2', name: 'Dairy Barn', icon: MapPin },
-    { id: 'loc3', name: 'Cold Storage 1', icon: MapPin },
+    { id: 'loc1', name: 'North Field', icon: MapPin, slug: 'north-field' },
+    { id: 'loc2', name: 'Dairy Barn', icon: MapPin, slug: 'dairy-barn' },
+    { id: 'loc3', name: 'Cold Storage 1', icon: MapPin, slug: 'cold-storage-1' },
   ],
   Ventures: [
-    { id: 'ven1', name: 'Poultry Operations', icon: Briefcase },
-    { id: 'ven2', name: 'Crop Production', icon: Sprout },
-    { id: 'ven3', name: 'Apiary', icon: Briefcase },
+    { id: 'ven1', name: 'Poultry Operations', icon: Briefcase, slug: 'poultry-operations' },
+    { id: 'ven2', name: 'Crop Production', icon: Sprout, slug: 'crop-production' },
+    { id: 'ven3', name: 'Apiary', icon: Briefcase, slug: 'apiary' },
   ],
 };
 
